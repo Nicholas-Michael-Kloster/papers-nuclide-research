@@ -1069,6 +1069,11 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # Emit GitHub Pages custom domain CNAME and .nojekyll inside papers-nuclide-research dist/ ONLY
+    custom_host = site_url.replace("https://", "").replace("http://", "").split("/", 1)[0]
+    (DIST_DIR / "CNAME").write_text(f"{custom_host}\n", encoding="utf-8")
+    (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
     # Cloudflare Pages custom headers (strict CSP, zero external CDNs, explicit application/pdf)
     (DIST_DIR / "_headers").write_text(
         "/*\n"
