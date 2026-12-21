@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://papers.nuclide-research.com/sitemap.xml

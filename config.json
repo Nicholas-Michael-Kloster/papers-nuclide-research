@@ -1,0 +1,66 @@
+{
+  "site_url": "https://papers.nuclide-research.com",
+  "main_site_url": "https://www.nuclide-research.com",
+  "institution": "Nuclide Research",
+  "author": {
+    "name": "Nicholas Michael Kloster",
+    "citation_author": "Kloster, Nicholas Michael",
+    "alternate_name": "Nick Kloster",
+    "email_author": "nicholas.kloster@nuclide-research.com",
+    "email_research": "research@nuclide-research.com",
+    "email_security": "security@nuclide-research.com",
+    "orcid_id": "",
+    "same_as": [
+      "https://www.nuclide-research.com",
+      "https://github.com/Nicholas-Michael-Kloster",
+      "https://medium.com/@zellkernel",
+      "https://x.com/nicholasplus",
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11"
+    ]
+  },
+  "sources": {
+    "manifest": "/home/cowboy/teamwork_projects/medium_paper_publisher/manifest.json",
+    "posts_dir": "/home/cowboy/teamwork_projects/medium_paper_publisher/posts",
+    "medium_ledger": "/home/cowboy/teamwork_projects/medium_paper_publisher/ledger.json",
+    "research_papers_repo": "/home/cowboy/research/research-papers"
+  },
+  "pdf_policy": {
+    "max_bytes": 4900000,
+    "cover_sheet_paper_ids": [
+      "01",
+      "02",
+      "03",
+      "13",
+      "14",
+      "15",
+      "16",
+      "31",
+      "37",
+      "38"
+    ],
+    "redact_ip_paper_ids": [
+      "02"
+    ],
+    "strip_confidential_paper_ids": [
+      "14"
+    ]
+  },
+  "date_overrides": {
+    "CTM": "2026/03/22"
+  },
+  "month_default_dates": {
+    "March 2026": "2026/03/15",
+    "November 2026": "2026/11/15",
+    "December 2026": "2026/12/01"
+  },
+  "dois": {},
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}

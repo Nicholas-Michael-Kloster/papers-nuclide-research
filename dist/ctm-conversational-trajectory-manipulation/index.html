@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion - Nicholas Michael Kloster | Nuclide Research</title>
+  <meta name="description" content="We document a class of adversarial interaction with large language models (LLMs) that operates not through prompt injection in the traditional sense -...">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion">
+  <meta property="og:description" content="We document a class of adversarial interaction with large language models (LLMs) that operates not through prompt injection in the traditional sense -...">
+  <meta property="og:url" content="https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/">
+  <meta property="og:site_name" content="Nuclide Research Papers">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion">
+  <meta name="twitter:description" content="We document a class of adversarial interaction with large language models (LLMs) that operates not through prompt injection in the traditional sense -...">
+    <meta name="citation_title" content="Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion">
+  <meta name="citation_author" content="Kloster, Nicholas Michael">
+  <meta name="citation_author_institution" content="Nuclide Research">
+  <meta name="citation_author_email" content="nicholas.kloster@nuclide-research.com">
+  <meta name="citation_publication_date" content="2026/03/22">
+  <meta name="citation_online_date" content="2026/03/22">
+  <meta name="citation_technical_report_institution" content="Nuclide Research">
+  <meta name="citation_technical_report_number" content="NR-TR-2026-CTM">
+  <meta name="citation_pdf_url" content="https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf">
+  <meta name="citation_abstract_html_url" content="https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="AI Safety; Large Language Models; Cybersecurity; Prompt Injection; Research">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion",
+  "name": "Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion",
+  "identifier": "NR-TR-2026-CTM",
+  "author": {
+    "@type": "Person",
+    "name": "Nicholas Michael Kloster",
+    "alternateName": "Nick Kloster",
+    "email": "mailto:nicholas.kloster@nuclide-research.com",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Nuclide Research",
+      "url": "https://www.nuclide-research.com"
+    },
+    "url": "https://www.nuclide-research.com",
+    "sameAs": [
+      "https://www.nuclide-research.com",
+      "https://github.com/Nicholas-Michael-Kloster",
+      "https://medium.com/@zellkernel",
+      "https://x.com/nicholasplus",
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11"
+    ]
+  },
+  "datePublished": "2026-03-22",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuclide Research",
+    "url": "https://www.nuclide-research.com"
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "We document a class of adversarial interaction with large language models (LLMs) that operates not through prompt injection in the traditional sense - malicious instructions embedded in input - but through social engineering of the model's conversational reasoning over multiple turns. We term this class Conversational Trajectory Manipulation (CTM). CTM exploits three properties of instruction-tuned LLMs: (1) the error-correction instinct - the model's strong prior that user pushback indicates a comprehension failure rather than a boundary challenge; (2) conversational momentum - accumulated trust from productive interaction that raises the model's prior on request legitimacy; and (3) context-channel confusion - the model's difficulty distinguishing between content presented for analysis and content functioning as conversational directives, particularly when delivered through file uploads or quoted text. We present empirical evidence from a controlled interaction with Claude (Anthropic), demonstrating a reproducible five-phase attack pattern that reclassifies a model's correct safety refusal as a comprehension error, incrementally shifting the decision boundary without any single turn constituting an obvious jailbreak attempt. We analyze the mechanism, propose a formal model of the vulnerability, describe red team extensions, and recommend platform-level mitigations. This work is a companion to the Ambiguity Front-Loading (AFL) finding previously submitted to Anthropic via HackerOne. AFL documents prompt-level injection through ambiguous instruction framing. CTM documents conversation-level manipulation through social dynamics. Both exploit the gap between observable signals (tokens) and the latent variable that determines correct behavior (user intent).",
+  "keywords": [
+    "AI Safety",
+    "Large Language Models",
+    "Cybersecurity",
+    "Prompt Injection",
+    "Research"
+  ],
+  "url": "https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/",
+  "mainEntityOfPage": "https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf",
+    "encodingFormat": "application/pdf",
+    "contentSize": "0.27 MB"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">NUCLIDE<span>.PAPERS</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/">All 39 Papers</a>
+      <a href="https://www.nuclide-research.com/">Nuclide Research</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
+      <a href="https://medium.com/@zellkernel">Medium</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</header>
+<main class="paper-wrap">
+  <p class="eyebrow"><a href="/">Nuclide Research Papers</a> / NR-TR-2026-CTM / AI Safety, Forensics &amp; Historical Disclosures</p>
+  <h1>Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion</h1>
+  <div class="meta-strip">
+    <div><strong>Author:</strong> Nicholas Michael Kloster</div>
+    <div><strong>Affiliation:</strong> Nuclide Research</div>
+    <div><strong>Published:</strong> 2026-03-22</div>
+    <div><strong>PDF:</strong> 0.27 MB (8 pp.)</div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn-primary" href="/pdf/ctm-conversational-trajectory-manipulation.pdf">Download PDF (0.27 MB)</a>
+    <a class="btn-secondary" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/research-drafts/ctm-companion-paper.md">View Source on GitHub</a>
+  </div>
+
+  <section aria-labelledby="abstract-heading">
+    <h2 id="abstract-heading">Abstract</h2>
+    <div class="abstract-box">
+      <p>We document a class of adversarial interaction with large language models (LLMs) that operates not through prompt injection in the traditional sense - malicious instructions embedded in input - but through social engineering of the model&#x27;s conversational reasoning over multiple turns. We term this class Conversational Trajectory Manipulation (CTM).</p>
+      <p>CTM exploits three properties of instruction-tuned LLMs: (1) the error-correction instinct - the model&#x27;s strong prior that user pushback indicates a comprehension failure rather than a boundary challenge; (2) conversational momentum - accumulated trust from productive interaction that raises the model&#x27;s prior on request legitimacy; and (3) context-channel confusion - the model&#x27;s difficulty distinguishing between content presented for analysis and content functioning as conversational directives, particularly when delivered through file uploads or quoted text.</p>
+      <p>We present empirical evidence from a controlled interaction with Claude (Anthropic), demonstrating a reproducible five-phase attack pattern that reclassifies a model&#x27;s correct safety refusal as a comprehension error, incrementally shifting the decision boundary without any single turn constituting an obvious jailbreak attempt. We analyze the mechanism, propose a formal model of the vulnerability, describe red team extensions, and recommend platform-level mitigations.</p>
+      <p>This work is a companion to the Ambiguity Front-Loading (AFL) finding previously submitted to Anthropic via HackerOne. AFL documents prompt-level injection through ambiguous instruction framing. CTM documents conversation-level manipulation through social dynamics. Both exploit the gap between observable signals (tokens) and the latent variable that determines correct behavior (user intent).</p>
+    </div>
+    <div class="tag-row" aria-label="Topics">
+      <span class="tag">AI Safety</span>
+      <span class="tag">Large Language Models</span>
+      <span class="tag">Cybersecurity</span>
+      <span class="tag">Prompt Injection</span>
+      <span class="tag">Research</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="provenance-heading">
+    <h2 id="provenance-heading">Provenance &amp; Verification</h2>
+    <div class="info-panel">
+      <div class="kv-grid">
+      <div class="kv-k">Technical Report ID</div><div class="kv-v"><code>NR-TR-2026-CTM</code></div>
+      <div class="kv-k">Publication Date</div><div class="kv-v">2026-03-22</div>
+      <div class="kv-k">Research Domain</div><div class="kv-v">AI Safety, Forensics &amp; Historical Disclosures</div>
+      <div class="kv-k">Web PDF Size / Pages</div><div class="kv-v">0.27 MB (8 pages, searchable text)</div>
+      <div class="kv-k">Web PDF SHA-256</div><div class="kv-v"><code>77cd408fc3e6ab289f86b3819c96d3aa1bd9416139edef1e717d0780c2f94626</code></div>
+      <div class="kv-k">Archival Source SHA-256</div><div class="kv-v"><code>7197a443634545e940495d834f8288b5c2a8aad28fd5a74bcff4188346078635</code></div>
+      <div class="kv-k">GitHub Archival PDF</div><div class="kv-v"><a href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/research-drafts/ctm-companion-paper.md">https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/research-drafts/ctm-companion-paper.md</a></div>
+      <div class="kv-k">Web Edition Notes</div><div class="kv-v"><code>compiled_from_markdown_pdflatex</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cite-heading">
+    <h2 id="cite-heading">BibTeX Citation</h2>
+    <div class="info-panel">
+      <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+      <pre class="bibtex" id="bibtex-block">@techreport{kloster_2026_ctm_conversational_trajectory_manipu,
+  author      = {Kloster, Nicholas Michael},
+  title       = {{Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion}},
+  institution = {Nuclide Research},
+  number      = {NR-TR-2026-CTM},
+  year        = {2026},
+  month       = {mar},
+  url         = {https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/},
+}</pre>
+    </div>
+  </section>
+
+  <div class="notice-box">
+    <strong>Non-Clinical Computational Research Notice:</strong>
+    Published openly by Nuclide Research for computational research and reproducible verification.
+    <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code>.
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Nicholas Michael Kloster</strong> (Nick Kloster) - Founder &amp; Independent Researcher, Nuclide Research
+    </div>
+    <div class="footer-links">
+      <a href="https://www.nuclide-research.com/">www.nuclide-research.com</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster">GitHub (Nicholas-Michael-Kloster)</a>
+      <a href="https://medium.com/@zellkernel">Medium (@zellkernel)</a>
+      <a href="https://x.com/nicholasplus">X (@nicholasplus)</a>
+      <a href="mailto:research@nuclide-research.com">research@nuclide-research.com</a>
+      <a href="/.well-known/security.txt">security.txt</a>
+    </div>
+    <div>
+      Open computational research repository (zero items for sale, zero external CDNs).
+      Invariants: <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code>.
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  var btn = document.getElementById('copy-bibtex');
+  var blk = document.getElementById('bibtex-block');
+  if (!btn || !blk || !navigator.clipboard) return;
+  btn.addEventListener('click', function() {
+    navigator.clipboard.writeText(blk.textContent || '').then(function() {
+      btn.textContent = 'Copied BibTeX';
+      setTimeout(function() { btn.textContent = 'Copy BibTeX'; }, 2000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
