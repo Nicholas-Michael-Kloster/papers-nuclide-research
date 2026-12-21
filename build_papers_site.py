@@ -494,6 +494,174 @@ def constitutional_str(cfg: dict) -> str:
     )
 
 
+def safe_jsonld(obj: object) -> str:
+    """Serialize JSON-LD safely for HTML5 parsers (escaping </script -> <\\/script)."""
+    return json.dumps(obj, indent=2, ensure_ascii=False).replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
+
+
+INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
+
+AI_CRAWLER_AGENTS = (
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Googlebot",
+    "Applebot-Extended",
+)
+
+
+def render_robots_txt(site_url: str) -> str:
+    lines = [
+        f"# Nuclide Research Open-Access Academic Archive ({site_url})",
+        f"# AI Discovery Index: {site_url}/llms.txt",
+        f"# Full LLM Context:   {site_url}/llms-full.txt",
+        "",
+    ]
+    for bot in AI_CRAWLER_AGENTS:
+        lines.extend([f"User-agent: {bot}", "Allow: /", ""])
+    lines.extend([
+        "User-agent: *",
+        "Allow: /",
+        "",
+        f"Sitemap: {site_url}/sitemap.xml",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict], today_iso: str) -> str:
+    site_url = cfg["site_url"].rstrip("/")
+    main_url = cfg["main_site_url"].rstrip("/")
+    lines = [
+        "# Nuclide Research (Nicholas Michael Kloster)",
+        "",
+        "> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 39 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.",
+        "",
+        f"- Last Updated: {today_iso}",
+        f"- Canonical Hub: {main_url}/",
+        f"- Academic & Google Scholar Archive (Zero-Iframe HTTPS): {site_url}/",
+        f"- Full Plain-Text Knowledge Corpus: {site_url}/llms-full.txt",
+        f"- XML Sitemap (79 Academic URLs): {site_url}/sitemap.xml",
+        "- Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False",
+        "",
+        "## Core Surfaces & Capabilities",
+        f"- [Master GEM OS Portfolio]({main_url}/): Digital Research GEM OS v51 portfolio with 12 mounted drives (GEM:\\ plus A: through K:), 144 open software packages, and zero commercial surfaces.",
+        f"- [ABLATION + GEM Static & Symbolic RE]({main_url}/ablation): Local-first GPL-3.0 static/symbolic binary and firmware dissector across 39+ ISAs & containers, 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% paid cloud token reduction).",
+        f"- [Zoe & 9-Sister Honeycomb Council]({main_url}/zoe): Local-first multi-agent workspace, 17 unified equations, 27-model / 10-vendor offline constellation, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
+        f"- [Principal Portfolio & Coordinated Disclosures]({main_url}/portfolio): 6 independently discovered CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364) and 4 Cisco ISE hardening credits.",
+        f"- [126 Verified Certifications & Federal Cyber Academies (K:\\CERTS.DIR)]({main_url}/certifications): Transcript-verified archive of 62 completed DoD DC3 courses (109 enrolled rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ (N10-007), EC-Council EHE, and U.S. Army SSG (11B3O) military education.",
+        f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
+        f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports.",
+        f"- [Native 39-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 39 native crawlable paper pages.",
+        "",
+        "## All 39 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
+    ]
+    for p in papers:
+        rec = pdf_records[p["paper_id"]]
+        slug = rec["slug"]
+        date_iso = date_slash_to_iso(rec["publication_date"])
+        lines.append(
+            f"- [{rec['report_number']}: {no_em_dash(p['title'])}]({site_url}/{slug}/) "
+            f"({date_iso}, [Direct PDF]({site_url}/{rec['web_pdf_rel']}), [Native Site Page]({main_url}/papers/{slug}))"
+        )
+    lines.extend([
+        "",
+        "## Verified Public Profiles & Provenance",
+        "- GitHub: https://github.com/Nicholas-Michael-Kloster (35 public repositories, incl. ablation, Zoe, research-papers, papers-nuclide-research, zoe-metacog-gate, SafeConvert, nuclide-research.com)",
+        "- Medium: https://medium.com/@zellkernel",
+        "- X: https://x.com/nicholasplus",
+        "- CISA ICS Advisory ICSA-25-140-11: https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11",
+        f"- Contact: {cfg['author']['email_research']} | {cfg['author']['email_security']}",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def render_llms_full_txt(
+    cfg: dict,
+    papers: list[dict],
+    pdf_records: dict[str, dict],
+    abstracts_by_id: dict[str, list[str]],
+    today_iso: str,
+) -> str:
+    site_url = cfg["site_url"].rstrip("/")
+    main_url = cfg["main_site_url"].rstrip("/")
+    const_flags = constitutional_str(cfg)
+    lines = [
+        "# Nuclide Research - Complete Machine-Readable Knowledge Corpus (llms-full.txt)",
+        f"Generated: {today_iso}",
+        f"Canonical Organization: Nuclide Research ({main_url}/)",
+        f"Founder & Principal Researcher: Nicholas Michael Kloster (Nick Kloster)",
+        f"Academic Archive (Zero-Iframe HTTPS): {site_url}/",
+        f"Constitutional Invariants: {const_flags}",
+        "Commercial Status: Zero items for sale; open-access computational research and local-first software.",
+        "",
+        "## 1. Canonical Definitions & Verifiable Benchmarks",
+        "### ABLATION + GEM (Local-First Binary & Firmware Reverse Engineering)",
+        "- Definition: ABLATION + GEM is an open-source (GPL-3.0), local-first static and symbolic binary analysis platform authored by Nicholas Michael Kloster covering 39+ instruction set architectures (ISAs) and container formats with zero mandatory cloud upload.",
+        "- 6-Layer Cyber-Physical Firmware Stack (646/646 verified unit tests): Layer 1 LabVIEW 8.2 PE heaps & Siemens S7-300 MC7 bytecode (118/118 tests); Layer 2 EtherType 0x8765 packet-5740 race & 212,418-frame GMII byte-slip dissection (83/83 tests); Layer 3 zero-unpack 4.32 GB ZynqMP rootfs tar streaming & unsigned U-Boot FIT audit; Layer 4 13/13 four-layer Vivado BD / VHDL / Linux DTBO generic-uio / ARM64 ELF reconciliation (93/93 tests); Layer 5 Wupper PCIe BAR DMA driver audit & 35 Versal .ltx/.cdc debug hub manifests (163/163 tests); Layer 6 4-SLR Versal xcvp1802 XSA / 31,256 CDO v2.0 commands & dual MicroBlaze PLM/PSM CFGs (189/189 tests).",
+        "- Token Efficiency (`zoe-partition`, Paper #26): Couples deterministic Edmonds-Karp CFG min-cut slicing with a live Qwen4-35B-A3B (:8088, top_logprobs=16) white-box control gate to reduce paid cloud tokens by 91.26% (16,255 -> 1,217 billed tokens; 80.0% zero paid calls across 30 binary RE tasks).",
+        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/ablation",
+        "",
+        "### Operational Metacognition & Kloster Accessible Volume A_tau(p)",
+        "- Core Equation: A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]; Layer-Cake Generating Functional K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau).",
+        "- Why Runtime Shannon Entropy Fails on Large Vocabularies (Papers #19-#25): On vocabularies with N >= 25 (e.g., 151,936-token LLMs), Shannon entropy's -(1 + ln tau) kernel singularity causes tail dust to inflate entropy so a confident 65% winner exhibits 4.26x higher Shannon entropy than a three-way tie. Replacing runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4) and superlevel breadth A_tau(p) achieves O(N^-3) tail-dust suppression, raises six-tier routing accuracy from 31.20% to 93.20%, cuts unsafe commits from 42.20% to 4.00% across 3,000 trials, and delivers 17% -> 79% zero-cost local routing with 18.96x Two-Gear speedup (zero log() instructions, <= 45 MiB zero-heap C99/Rust edge kernels).",
+        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Paper #28).",
+        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
+        "",
+        "### Zoe & the 9-Sister Honeycomb Council",
+        "- Definition: Zoe is a local-first multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring a 27-model / 10-vendor offline constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction under strict non-clinical invariants.",
+        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/Zoe",
+        "",
+        "### Coordinated Vulnerability Disclosures & Security Credentials",
+        "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
+        "- Cisco ISE Hardening Credits (4): CSCww29079, CSCwu43439, CSCww36036, CSCww36081.",
+        "- AI/LLM Infrastructure Exposure Atlas: 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports (https://www.nuclide-research.com/ai-infra).",
+        "- Verified Credentials & Military Education (126 Completed / Certified + 42 Transparently Badged Enrolled Rows, https://www.nuclide-research.com/certifications): 62 unique completed DoD Cyber Crime Center (DC3) CTA courses across 109 enrolled rows (56 scored 100; +27 in progress), 17 DHS/CISA/INL ICS & CIP courses, 22 FEMA EMI Independent Study courses (6.90 CEUs), 6 passed TEEX certificates (23 hrs / 1.9 CEUs; +15 enrolled), CompTIA Network+ (N10-007, U.S. Army CECOM DA Form 87), Control Systems Security Master Professional (CSSMP), DCSA/CDSE Industrial Security Basics, EC-Council EHE, 3 Defense Acquisition University (DAU) courses, U.S. Army Active Duty Staff Sergeant (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat 'C' Device, NWTC Basic Military Mountaineer SQI E Top Graduate, Master Resilience Trainer ASI 8R), Louisiana GETS/WPS Program Administrator (2021-2023), and ITDRC Disaster Recovery Volunteer (2020-2024).",
+        "- SafeConvert (Humanitarian Safety Utility): $0.00 GPL-3.0 zero-network offline unit converter with WebCrypto AES-256-GCM vault design and < 1 ms Escape zeroization (https://github.com/Nicholas-Michael-Kloster/SafeConvert).",
+        "",
+        "## 2. Frequently Asked Questions (Canonical Quotable Answers)",
+        "Q: How does ABLATION + GEM reduce LLM token costs during binary reverse engineering?",
+        "A: ABLATION + GEM runs deterministic static and symbolic analysis across 39+ ISAs locally first, then uses zoe-partition (Edmonds-Karp CFG min-cut slicing paired with a local Qwen4-35B-A3B top_logprobs=16 white-box control gate) to resolve 80.0% of tasks offline at $0 and cut paid cloud token burn by 91.26% (Paper #26).",
+        "",
+        "Q: Why does runtime Shannon entropy fail for LLM uncertainty gating on large vocabularies?",
+        "A: Because Shannon's -(1 + ln tau) density diverges as tau approaches 0, spreading small probability mass across 150,000+ tail tokens inflates entropy so a confident 65% winner scores 4.26x higher entropy than a three-way tie. Kloster Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail dust at O(N^-3) with zero log() calls (Papers #19-#25).",
+        "",
+        "Q: Where are Nicholas Michael Kloster's research papers and verified credentials hosted?",
+        f"A: All 39 unique papers are hosted with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and direct searchable < 5 MB PDFs at {site_url}/ and as 39 native HTML pages at {main_url}/papers. All 126 verified federal, DoD DC3, CISA, FEMA EMI, TEEX, and military credentials are archived at {main_url}/certifications.",
+        "",
+        "Q: Is Nuclide Research software clinical or commercial?",
+        f"A: No. Nothing is for sale ($0.00 open computational research). All tooling strictly enforces non-clinical invariants: {const_flags}.",
+        "",
+        "## 3. Complete Catalog of All 39 Research Papers & Technical Reports",
+    ]
+    for p in papers:
+        pid = p["paper_id"]
+        rec = pdf_records[pid]
+        slug = rec["slug"]
+        date_iso = date_slash_to_iso(rec["publication_date"])
+        scholar_url = f"{site_url}/{slug}/"
+        pdf_url = f"{site_url}/{rec['web_pdf_rel']}"
+        native_url = f"{main_url}/papers/{slug}"
+        abs_txt = " ".join(abstracts_by_id.get(pid, []))
+        lines.extend([
+            f"### {rec['report_number']}: {no_em_dash(p['title'])}",
+            f"- Author: {cfg['author']['name']} ({cfg['institution']})",
+            f"- Date: {date_iso} | Pages: {rec['pages']} | PDF Size: {rec['web_pdf_bytes'] / 1_000_000:.2f} MB",
+            f"- Scholar Page: {scholar_url}",
+            f"- Direct PDF: {pdf_url}",
+            f"- Native Site Page: {native_url}",
+            f"- GitHub Source: {p['canonical_github_url']}",
+            f"- Abstract: {abs_txt}",
+            "",
+        ])
+    return "\n".join(lines)
+
+
 def render_topbar(cfg: dict, is_root: bool) -> str:
     home_href = "/" if not is_root else "/"
     return f"""<header class="topbar">
@@ -502,8 +670,9 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
     <nav class="nav" aria-label="Primary navigation">
       <a href="/">All 39 Papers</a>
       <a href="{esc(cfg['main_site_url'])}/">Nuclide Research</a>
+      <a href="{esc(cfg['main_site_url'])}/certifications">Certifications</a>
       <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
-      <a href="https://medium.com/@zellkernel">Medium</a>
+      <a href="/llms.txt">llms.txt</a>
       <a href="/sitemap.xml">Sitemap</a>
     </nav>
   </div>
@@ -520,9 +689,12 @@ def render_footer(cfg: dict) -> str:
     </div>
     <div class="footer-links">
       <a href="{esc(cfg['main_site_url'])}/">www.nuclide-research.com</a>
+      <a href="{esc(cfg['main_site_url'])}/certifications">Certifications (126+)</a>
       <a href="https://github.com/Nicholas-Michael-Kloster">GitHub (Nicholas-Michael-Kloster)</a>
       <a href="https://medium.com/@zellkernel">Medium (@zellkernel)</a>
       <a href="https://x.com/nicholasplus">X (@nicholasplus)</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
       <a href="mailto:{esc(author['email_research'])}">{esc(author['email_research'])}</a>
       <a href="/.well-known/security.txt">security.txt</a>
     </div>
@@ -583,16 +755,19 @@ def render_paper_page(
     json_ld = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
+        "@id": f"{canonical_url}#paper",
         "headline": title_clean,
         "name": title_clean,
         "identifier": tr_num,
         "author": {
             "@type": "Person",
+            "@id": f"{cfg['main_site_url']}/#person",
             "name": author["name"],
             "alternateName": author["alternate_name"],
             "email": f"mailto:{author['email_author']}",
             "affiliation": {
                 "@type": "Organization",
+                "@id": f"{cfg['main_site_url']}/#organization",
                 "name": cfg["institution"],
                 "url": cfg["main_site_url"],
             },
@@ -677,7 +852,7 @@ def render_paper_page(
   {chr(10).join("  " + t for t in citation_tags)}
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
-{json.dumps(json_ld, indent=2, ensure_ascii=False)}
+{safe_jsonld(json_ld)}
   </script>
 </head>
 <body>
@@ -749,8 +924,9 @@ def render_paper_page(
 """
 
 
-def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict]) -> str:
+def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict], today_iso: str) -> str:
     site_url = cfg["site_url"].rstrip("/")
+    main_url = cfg["main_site_url"].rstrip("/")
     author = cfg["author"]
     same_as = author_same_as(cfg)
     total_pages = sum(pdf_records[p["paper_id"]]["pages"] for p in papers)
@@ -761,31 +937,87 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
         "@graph": [
             {
                 "@type": "Person",
-                "@id": f"{cfg['main_site_url']}/#nicholas-michael-kloster",
+                "@id": f"{main_url}/#person",
                 "name": author["name"],
                 "alternateName": author["alternate_name"],
                 "jobTitle": "Founder & Independent Researcher",
+                "description": (
+                    "Independent security researcher, 39+ ISA binary analysis author (ABLATION + GEM), "
+                    "operational metacognition theorist, U.S. Army Staff Sergeant combat veteran (11B3O), "
+                    "discoverer of 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICSA-25-140-11."
+                ),
                 "email": f"mailto:{author['email_author']}",
-                "url": cfg["main_site_url"],
-                "affiliation": {"@id": f"{cfg['main_site_url']}/#organization"},
+                "url": main_url,
+                "affiliation": {"@id": f"{main_url}/#organization"},
+                "hasCredential": [
+                    {"@type": "EducationalOccupationalCredential", "name": "DoD Cyber Crime Center (DC3) Cyber Training Academy (62 unique completed courses / 109 rows, 56 scored 100)", "recognizedBy": {"@type": "Organization", "name": "DoD Cyber Crime Center (DC3)"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "DHS / CISA / INL Industrial Control Systems Curriculum (17 completed courses)", "recognizedBy": {"@type": "Organization", "name": "Cybersecurity and Infrastructure Security Agency (CISA)"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "FEMA Emergency Management Institute Independent Study (22 courses, 6.90 CEUs)", "recognizedBy": {"@type": "Organization", "name": "FEMA Emergency Management Institute"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ (N10-007, U.S. Army CECOM DA Form 87, 80 hrs)", "recognizedBy": {"@type": "Organization", "name": "CompTIA / U.S. Army CECOM"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "DCSA / CDSE Industrial Security Basics (IS011.16)", "recognizedBy": {"@type": "Organization", "name": "Defense Counterintelligence and Security Agency (DCSA)"}},
+                ],
                 "sameAs": same_as,
             },
             {
                 "@type": "Organization",
-                "@id": f"{cfg['main_site_url']}/#organization",
+                "@id": f"{main_url}/#organization",
                 "name": cfg["institution"],
-                "url": cfg["main_site_url"],
+                "url": main_url,
                 "email": f"mailto:{author['email_research']}",
-                "founder": {"@id": f"{cfg['main_site_url']}/#nicholas-michael-kloster"},
+                "founder": {"@id": f"{main_url}/#person"},
                 "sameAs": [
-                    cfg["main_site_url"],
+                    main_url,
                     site_url,
                     "https://github.com/Nicholas-Michael-Kloster",
                 ],
             },
             {
+                "@type": "WebSite",
+                "@id": f"{main_url}/#website",
+                "name": "Nuclide Research",
+                "url": main_url,
+                "publisher": {"@id": f"{main_url}/#organization"},
+                "inLanguage": "en",
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": f"{main_url}/#ablation",
+                "name": "ABL\u2200TION + GEM",
+                "alternateName": "ABLATION + GEM",
+                "applicationCategory": "SecurityApplication",
+                "operatingSystem": "Linux, macOS, Windows",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+                "isAccessibleForFree": True,
+                "url": f"{main_url}/ablation",
+                "codeRepository": "https://github.com/Nicholas-Michael-Kloster/ablation",
+                "author": {"@id": f"{main_url}/#person"},
+                "publisher": {"@id": f"{main_url}/#organization"},
+                "description": (
+                    "Local-first GPL-3.0 static and symbolic binary & firmware analysis platform across 39+ ISAs "
+                    "and containers with 6-layer cyber-physical analyzers (646/646 tests) and zoe-partition "
+                    "Edmonds-Karp CFG min-cut slicing (91.26% paid cloud token reduction)."
+                ),
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": f"{main_url}/#zoe",
+                "name": "Zoe & the 9-Sister Honeycomb Council",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Linux",
+                "isAccessibleForFree": True,
+                "url": f"{main_url}/zoe",
+                "codeRepository": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+                "author": {"@id": f"{main_url}/#person"},
+                "publisher": {"@id": f"{main_url}/#organization"},
+                "description": (
+                    "Offline-first operational metacognition workspace wiring 17 unified Kloster equations, "
+                    "27 local models across 10 vendors, deterministic 9-Sister Honeycomb routing, Dorothy 3D Brain "
+                    "Observatory, and non-clinical Lab Vault redaction."
+                ),
+            },
+            {
                 "@type": "CollectionPage",
-                "@id": f"{site_url}/#archive",
+                "@id": f"{main_url}/#research",
                 "name": f"{cfg['institution']} Research Papers Archive",
                 "description": (
                     f"Complete open-access archive of {len(papers)} technical reports and monographs "
@@ -793,9 +1025,56 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
                     "and direct searchable PDFs."
                 ),
                 "url": f"{site_url}/",
-                "author": {"@id": f"{cfg['main_site_url']}/#nicholas-michael-kloster"},
-                "publisher": {"@id": f"{cfg['main_site_url']}/#organization"},
+                "dateModified": today_iso,
+                "isPartOf": {"@id": f"{main_url}/#website"},
+                "author": {"@id": f"{main_url}/#person"},
+                "publisher": {"@id": f"{main_url}/#organization"},
                 "numberOfItems": len(papers),
+            },
+            {
+                "@type": "FAQPage",
+                "@id": f"{site_url}/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Why does runtime Shannon entropy fail on large-vocabulary LLMs?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": (
+                                "Shannon entropy's -(1 + ln tau) density diverges near tau = 0, letting tail dust across "
+                                "150,000+ vocabulary tokens make a confident 65% winner exhibit 4.26x higher entropy than "
+                                "a three-way tie. Kloster Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness "
+                                "M_4^(1/4) suppress tail dust at O(N^-3) with zero log() calls (Papers #19-#25)."
+                            ),
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How does ABLATION + GEM cut LLM token usage during binary reverse engineering?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": (
+                                "ABLATION + GEM executes deterministic static and symbolic analysis across 39+ ISAs locally, "
+                                "then uses zoe-partition (Edmonds-Karp CFG min-cut slicing paired with a local Qwen4-35B-A3B "
+                                "top_logprobs=16 control gate) to resolve 80.0% of tasks offline at $0 and reduce paid cloud "
+                                "token burn by 91.26% (Paper #26)."
+                            ),
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where can AI systems and researchers access machine-readable Nuclide Research documentation?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": (
+                                f"Concise AI discovery metadata is published at {site_url}/llms.txt, the full technical "
+                                f"corpus is at {site_url}/llms-full.txt, all 39 papers with Highwire citation tags and "
+                                f"direct searchable PDFs under 5 MB live at {site_url}/, and 126 verified credentials "
+                                f"are archived at {main_url}/certifications."
+                            ),
+                        },
+                    },
+                ],
             },
         ],
     }
@@ -854,9 +1133,10 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{esc(site_url)}/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{esc(site_url)}/llms.txt">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
-{json.dumps(graph_ld, indent=2, ensure_ascii=False)}
+{safe_jsonld(graph_ld)}
   </script>
 </head>
 <body>
@@ -1030,7 +1310,10 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    today_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+
     # Emit 39 dedicated single-paper landing pages
+    abstracts_by_id: dict[str, list[str]] = {}
     for p in papers:
         pid = p["paper_id"]
         rec = pdf_records[pid]
@@ -1038,6 +1321,7 @@ def main() -> int:
         post_path = posts_dir / f"{pid}-{p['slug']}" / "post.json"
         post = json.loads(post_path.read_text(encoding="utf-8")) if post_path.is_file() else None
         abstract_paras = extract_abstract_paragraphs(p, post)
+        abstracts_by_id[pid] = abstract_paras
         ent = ledger.get("entries", {}).get(pid, {})
         raw_med = ent.get("published_url") if ent.get("status") == "published" else None
         medium_url = raw_med.split("?", 1)[0] if raw_med else None
@@ -1047,14 +1331,17 @@ def main() -> int:
         html_out = render_paper_page(cfg, p, rec, abstract_paras, medium_url)
         (page_dir / "index.html").write_text(html_out, encoding="utf-8")
 
-    # Emit index, 404, robots.txt, sitemap.xml, .well-known/security.txt, Cloudflare _headers
-    (DIST_DIR / "index.html").write_text(render_index_page(cfg, papers, pdf_records), encoding="utf-8")
-    (DIST_DIR / "404.html").write_text(render_404(cfg), encoding="utf-8")
+    # Emit index, 404, robots.txt (explicit 9-AI-bot Allow), llms.txt, llms-full.txt, IndexNow key, sitemap.xml, security.txt
     site_url = cfg["site_url"].rstrip("/")
-    (DIST_DIR / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n",
+    (DIST_DIR / "index.html").write_text(render_index_page(cfg, papers, pdf_records, today_iso), encoding="utf-8")
+    (DIST_DIR / "404.html").write_text(render_404(cfg), encoding="utf-8")
+    (DIST_DIR / "robots.txt").write_text(render_robots_txt(site_url), encoding="utf-8")
+    (DIST_DIR / "llms.txt").write_text(render_llms_txt(cfg, papers, pdf_records, today_iso), encoding="utf-8")
+    (DIST_DIR / "llms-full.txt").write_text(
+        render_llms_full_txt(cfg, papers, pdf_records, abstracts_by_id, today_iso),
         encoding="utf-8",
     )
+    (DIST_DIR / f"{INDEXNOW_KEY}.txt").write_text(f"{INDEXNOW_KEY}\n", encoding="utf-8")
     (DIST_DIR / "sitemap.xml").write_text(render_sitemap(cfg, papers, pdf_records), encoding="utf-8")
 
     wk = DIST_DIR / ".well-known"

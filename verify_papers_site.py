@@ -145,8 +145,20 @@ def main() -> int:
             except Exception as exc:
                 errors.append(f"Invalid JSON-LD in {page_file}: {exc}")
 
-    # Verify root index.html, robots.txt, sitemap.xml, security.txt, _headers, style.css
-    for req_file in ("index.html", "404.html", "robots.txt", "sitemap.xml", "_headers", "assets/style.css", ".well-known/security.txt", "SHA256SUMS.papers"):
+    # Verify root index.html, robots.txt, llms.txt, llms-full.txt, IndexNow key, sitemap.xml, security.txt, _headers, style.css
+    for req_file in (
+        "index.html",
+        "404.html",
+        "robots.txt",
+        "llms.txt",
+        "llms-full.txt",
+        "nuclide-indexnow-2026-4a9c7e1b8f0d.txt",
+        "sitemap.xml",
+        "_headers",
+        "assets/style.css",
+        ".well-known/security.txt",
+        "SHA256SUMS.papers",
+    ):
         f = DIST_DIR / req_file
         if not f.is_file():
             errors.append(f"Missing required dist file: {req_file}")
@@ -157,6 +169,11 @@ def main() -> int:
             if "Nicholas-Kloster/" in c:
                 errors.append(f"Legacy Nicholas-Kloster/ link in {req_file}")
 
+    robots_txt = (DIST_DIR / "robots.txt").read_text(encoding="utf-8")
+    for bot in ("OAI-SearchBot", "GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Googlebot", "Applebot-Extended"):
+        if f"User-agent: {bot}" not in robots_txt:
+            errors.append(f"robots.txt missing explicit AI crawler stanza for {bot}")
+
     idx_txt = (DIST_DIR / "index.html").read_text(encoding="utf-8")
     m_idx_ld = JSONLD_RE.search(idx_txt)
     if not m_idx_ld:
@@ -164,7 +181,7 @@ def main() -> int:
     else:
         g = json.loads(m_idx_ld.group(1))
         types = {node.get("@type") for node in g.get("@graph", [])}
-        if not {"Person", "Organization", "CollectionPage"}.issubset(types):
+        if not {"Person", "Organization", "WebSite", "SoftwareApplication", "CollectionPage", "FAQPage"}.issubset(types):
             errors.append(f"Incomplete Entity Graph in index.html: {types}")
 
     # Validate sitemap.xml
