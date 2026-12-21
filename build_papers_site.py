@@ -468,7 +468,7 @@ def build_bibtex(cfg: dict, paper: dict, pdf_rec: dict, canonical_url: str, doi:
     if doi:
         lines.append(f"  doi         = {{{doi}}},")
     lines.append("}")
-    return "\n".join(lines)
+    return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
 def author_same_as(cfg: dict) -> list[str]:
@@ -530,7 +530,7 @@ def render_robots_txt(site_url: str) -> str:
         f"Sitemap: {site_url}/sitemap.xml",
         "",
     ])
-    return "\n".join(lines)
+    return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
 def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict], today_iso: str) -> str:
@@ -557,6 +557,7 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports.",
         f"- [Native 39-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 39 native crawlable paper pages.",
+        f"- [Native 0-Iframe Domain Overviews]({main_url}/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview]({main_url}/overview), [ABLATION + GEM]({main_url}/ablation-overview), [Zoe & 9 Sisters]({main_url}/zoe-overview), and [Credentials & CVEs]({main_url}/credentials-overview).",
         "",
         "## All 39 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
     ]
@@ -578,7 +579,7 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         f"- Contact: {cfg['author']['email_research']} | {cfg['author']['email_security']}",
         "",
     ])
-    return "\n".join(lines)
+    return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
 def render_llms_full_txt(
@@ -659,7 +660,7 @@ def render_llms_full_txt(
             f"- Abstract: {abs_txt}",
             "",
         ])
-    return "\n".join(lines)
+    return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
 def render_topbar(cfg: dict, is_root: bool) -> str:
