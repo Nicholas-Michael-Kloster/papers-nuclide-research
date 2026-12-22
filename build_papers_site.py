@@ -1303,11 +1303,15 @@ def main() -> int:
     assets_dir.mkdir(parents=True, exist_ok=True)
     (assets_dir / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (DIST_DIR / "favicon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        '<rect width="64" height="64" rx="12" fill="#070709"/>'
-        '<rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#4FD1C5" stroke-width="3"/>'
-        '<text x="32" y="42" text-anchor="middle" font-family="monospace" font-weight="700" font-size="28" fill="#4FD1C5">NR</text>'
-        "</svg>\n",
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="64" height="64" fill="none" role="img" aria-label="Nuclide Research">\n'
+        '  <title>Nuclide Research</title>\n'
+        '  <rect x="24" y="24" width="952" height="952" rx="220" fill="#0E1012" stroke="#38BDF8" stroke-width="44"/>\n'
+        '  <g stroke-width="60">\n'
+        '    <ellipse cx="500" cy="500" rx="358.80" ry="132.60" stroke="#38BDF8"/>\n'
+        '    <ellipse cx="500" cy="500" rx="245.70" ry="245.70" stroke="#60ACC7"/>\n'
+        '    <ellipse cx="500" cy="500" rx="132.60" ry="358.80" stroke="#E9E3D3"/>\n'
+        '  </g>\n'
+        '</svg>\n',
         encoding="utf-8",
     )
 
