@@ -45,8 +45,10 @@ def main() -> int:
     max_bytes = int(cfg["pdf_policy"]["max_bytes"])
     errors: list[str] = []
 
-    if len(pdf_records) != 40:
-        errors.append(f"Expected 40 papers in pdf_manifest.json, found {len(pdf_records)}")
+    manifest = json.loads(Path(cfg["sources"]["manifest"]).read_text(encoding="utf-8"))
+    expected_count = len(manifest["papers"])
+    if len(pdf_records) != expected_count:
+        errors.append(f"Expected {expected_count} papers in pdf_manifest.json, found {len(pdf_records)}")
 
     seen_slugs = set()
     seen_archival = set()
@@ -209,7 +211,7 @@ def main() -> int:
             "/home/cowboy/.gemini/config/plugins/zoe-swellmark/scripts/swellmark.py",
             "lint",
             "--text",
-            "Complete open-access archive of 40 technical reports and monographs by Nicholas Michael Kloster at Nuclide Research, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs under 5 MB.",
+            "Complete open-access archive of technical reports and monographs by Nicholas Michael Kloster at Nuclide Research, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs under 5 MB.",
             "--json",
         ],
         capture_output=True,

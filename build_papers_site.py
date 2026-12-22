@@ -1021,7 +1021,7 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
     lines = [
         "# Nuclide Research (Nicholas Michael Kloster)",
         "",
-        "> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 40 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.",
+        "> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; open research monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.",
         "",
         f"- Last Updated: {today_iso}",
         f"- Canonical Hub: {main_url}/",
@@ -1031,17 +1031,17 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         "- Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False",
         "",
         "## Core Surfaces & Capabilities",
-        f"- [Nuclide Research Front Page]({main_url}/): Open computational research hub housing 40 monographs, 17 unified Kloster equations, binary analysis software, and cyber-physical security disclosures with zero commercial surfaces.",
+        f"- [Nuclide Research Front Page]({main_url}/): Open computational research hub housing open research monographs, 17 unified Kloster equations, binary analysis software, and cyber-physical security disclosures with zero commercial surfaces.",
         f"- [ABLATION + GEM Static & Symbolic RE]({main_url}/ablation): Open-source static and symbolic binary and firmware analyzer covering 39+ ISAs and containers, 6-layer cyber-physical stack (646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% paid cloud token reduction).",
         f"- [Zoe & 9-Sister Honeycomb Council]({main_url}/zoe): Local multi-agent operational metacognition workspace, 17 unified equations, 27-model / 10-vendor offline constellation, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
         f"- [Coordinated Security Disclosures & Portfolio]({main_url}/portfolio): 6 independently discovered CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364) and 4 Cisco ISE hardening credits.",
         f"- [126 Earned Certifications & Training Archive]({main_url}/certifications): Directory of 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, and United States Army.",
         f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Cluster-Quotiented Bandpass KKT (Resolving Multi-LLM Semantic Collapse), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires reports, and 515 redacted field reports.",
-        f"- [Native 40-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 40 native crawlable paper pages.",
+        f"- [Native Research HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking native crawlable paper pages.",
         f"- [Native 0-Iframe Domain Overviews]({main_url}/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview]({main_url}/overview), [ABLATION + GEM]({main_url}/ablation-overview), [Zoe & 9 Sisters]({main_url}/zoe-overview), and [Credentials & CVEs]({main_url}/credentials-overview).",
         "",
-        "## All 40 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
+        "## Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
     ]
     for p in papers:
         rec = pdf_records[p["paper_id"]]
@@ -1094,7 +1094,7 @@ def render_llms_full_txt(
         "- Core Equation: A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]; Layer-Cake Generating Functional K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau).",
         "- Why Runtime Shannon Entropy Fails on Large Vocabularies (Papers #19-#25): On vocabularies with N >= 25 (e.g., 151,936-token LLMs), Shannon entropy's -(1 + ln tau) kernel singularity causes tail dust to inflate entropy so a confident 65% winner exhibits 4.26x higher Shannon entropy than a three-way tie. Replacing runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4) and superlevel breadth A_tau(p) achieves O(N^-3) tail-dust suppression, raises six-tier routing accuracy from 31.20% to 93.20%, cuts unsafe commits from 42.20% to 4.00% across 3,000 trials, and delivers 17% -> 79% zero-cost local routing with 18.96x Two-Gear speedup (zero log() instructions, <= 45 MiB zero-heap C99/Rust edge kernels).",
         "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Kloster Information Geometry) plus 4 SymPy zero-residual theorems in Resolving Multi-LLM Semantic Collapse bracketing Kong et al. (Nature Machine Intelligence Vol. 8, pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), including Theorem 4 clone majority amplification (70.0% to 78.4%) and Kevlar MCP isolation.",
-        "- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse | https://github.com/Nicholas-Michael-Kloster/next-token-predictability",
+        "- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification | https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse | https://github.com/Nicholas-Michael-Kloster/next-token-predictability",
         "",
         "### Zoe & the 9-Sister Honeycomb Council",
         "- Definition: Zoe is a local-first multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring a 27-model / 10-vendor offline constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction under strict non-clinical invariants.",
@@ -1215,7 +1215,7 @@ def render_footer(cfg: dict) -> str:
     <div class="footer-col">
       <h4>Research</h4>
       <ul>
-        <li><a href="/">All 40 Papers</a></li>
+        <li><a href="/">All Publications</a></li>
         <li><a href="/cluster-bandpass-kkt-semantic-collapse/">Multi-LLM Semantic Collapse</a></li>
         <li><a href="{main_url}/equations">17 Unified Equations</a></li>
         <li><a href="{main_url}/evidence">Cyber-Physical Evidence</a></li>
@@ -1468,7 +1468,7 @@ def render_paper_page(
     <div class="pill-row-left">
       <a class="btn-pill-dark" href="/{esc(pdf_rec['web_pdf_rel'])}">Download PDF ({esc(pdf_mb)}) &rarr;</a>
       <a class="btn-pill-light" href="{esc(paper['canonical_github_url'])}">View Source on GitHub &#8599;</a>
-      <a class="btn-pill-light" href="/">All 40 Papers</a>
+      <a class="btn-pill-light" href="/">All Publications</a>
     </div>
 
     <section class="article-section" aria-labelledby="abstract-heading">
@@ -1678,7 +1678,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
                             "@type": "Answer",
                             "text": (
                                 f"Concise AI discovery metadata is published at {site_url}/llms.txt, the full technical "
-                                f"corpus is at {site_url}/llms-full.txt, all 40 papers with Highwire citation tags and "
+                                f"corpus is at {site_url}/llms-full.txt, open research papers with Highwire citation tags and "
                                 f"direct searchable PDFs under 5 MB live at {site_url}/, and 126 verified credentials "
                                 f"are archived at {main_url}/certifications."
                             ),
@@ -1762,7 +1762,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       <p class="hero-kicker">Open Research Archive</p>
       <h1>Nuclide Papers</h1>
       <p class="lead">
-        Forty open monographs in metacognition, binary verification, and multi-agent control.
+        Open technical reports and formal proofs in operational metacognition, protocol and binary verification, and multi-agent control.
       </p>
       <form class="hero-search-form" onsubmit="return false;" role="search">
         <input type="search" id="paper-search" placeholder="Search papers or equations..." aria-label="Search papers by keyword">
@@ -1770,7 +1770,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       </form>
       <div class="pill-row">
         <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Semantic Collapse &rarr;</a>
-        <a class="btn-pill-light" href="#publications">Browse all 40</a>
+        <a class="btn-pill-light" href="#publications">Browse publications</a>
       </div>
     </div>
   </section>
@@ -1899,7 +1899,7 @@ def render_404(cfg: dict) -> str:
   <h1>Document Not Found</h1>
   <p class="lead">The requested URL does not match a technical report slug in this archive.</p>
   <div class="pill-row-left">
-    <a class="btn-pill-dark" href="/">Browse All 40 Papers &rarr;</a>
+    <a class="btn-pill-dark" href="/">Browse Publications &rarr;</a>
     <a class="btn-pill-light" href="{esc(cfg['main_site_url'])}/">Return to Nuclide Research</a>
   </div>
 </main>
