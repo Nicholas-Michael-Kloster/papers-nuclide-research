@@ -38,11 +38,11 @@ python3 -m http.server 8799 -d /home/cowboy/research/papers-nuclide-research/dis
 2. **Squarespace / Google Domains DNS (`nuclide-research.com`):**
    - Add `CNAME` record: Host `papers` -> `<project>.pages.dev` (provided by Cloudflare Pages).
 3. **Google Workspace Free Aliases (`smtp.google.com`):**
-   - Add `nicholas.kloster@nuclide-research.com`, `research@nuclide-research.com`, `security@nuclide-research.com`, `contact@nuclide-research.com`, `admin@nuclide-research.com` forwarding into `nicholas@nuclide-research.com`.
+   - Add `nicholas@nuclide-research.com`, `research@nuclide-research.com`, `security@nuclide-research.com`, `contact@nuclide-research.com`, `admin@nuclide-research.com` forwarding into `nicholas@nuclide-research.com`.
 4. **Google Search Console & Bing IndexNow:**
    - Verify `nuclide-research.com` as a **Domain property** in Google Search Console, submit `https://papers.nuclide-research.com/sitemap.xml`, and import into Bing Webmaster Tools + enable IndexNow.
 5. **ORCID & Google Scholar Profile:**
-   - Create ORCID via GitHub login and verify public Google Scholar profile with `nicholas.kloster@nuclide-research.com`, linking `https://papers.nuclide-research.com` and `https://www.nuclide-research.com`.
+   - Create ORCID via GitHub login and verify public Google Scholar profile with `nicholas@nuclide-research.com`, linking `https://papers.nuclide-research.com` and `https://www.nuclide-research.com`.
 
 ## Constitutional & Hygiene Invariants
 
