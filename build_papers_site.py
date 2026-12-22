@@ -194,7 +194,7 @@ a:hover, a:focus-visible { color: var(--accent); text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 code, pre { font-family: var(--font-mono); }
 
-/* Header matching gemma.ai + deepmind.google/research/ */
+/* Single-row 64px Header matching deepmind.google */
 .site-header {
   position: sticky;
   top: 0;
@@ -205,12 +205,19 @@ code, pre { font-family: var(--font-mono); }
 .header-top {
   max-width: 1280px;
   margin: 0 auto;
-  height: 60px;
+  min-height: 64px;
   padding: 0 clamp(16px, 3vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .brand-mark {
   display: inline-flex;
@@ -221,13 +228,14 @@ code, pre { font-family: var(--font-mono); }
   letter-spacing: -0.015em;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .brand-mark:hover { color: var(--ink); }
 .brand-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; }
-.header-actions { display: inline-flex; align-items: center; gap: 10px; }
+.header-actions { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .theme-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: transparent;
@@ -236,20 +244,20 @@ code, pre { font-family: var(--font-mono); }
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.96rem;
 }
 .theme-btn:hover { background: var(--surface-alt); color: var(--ink); }
 .header-search-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: 36px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--ink-muted);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 .header-search-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
@@ -263,21 +271,20 @@ code, pre { font-family: var(--font-mono); }
 }
 
 .header-subnav {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 6px clamp(16px, 3vw, 32px) 10px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
+  scrollbar-width: none;
 }
+.header-subnav::-webkit-scrollbar { display: none; }
 .header-subnav a {
   display: inline-flex;
   align-items: center;
   height: 34px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-sec);
   white-space: nowrap;
@@ -286,6 +293,10 @@ code, pre { font-family: var(--font-mono); }
 .header-subnav a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent);
+}
+@media (max-width: 960px) {
+  .header-top { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .header-left { flex-wrap: wrap; gap: 10px; }
 }
 
 .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px clamp(16px, 3vw, 32px) 72px; flex: 1; }
@@ -1187,25 +1198,26 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
     brand_svg = render_caustic_svg("brand-icon caustic-mark", 28)
     return f"""<header class="site-header">
   <div class="header-top">
-    <a class="brand-mark" href="/">
-      {brand_svg}
-      <span>Nuclide Research<span class="brand-doc-suffix"> Papers</span></span>
-    </a>
+    <div class="header-left">
+      <a class="brand-mark" href="/">
+        {brand_svg}
+        <span>Nuclide Research<span class="brand-doc-suffix"> Papers</span></span>
+      </a>
+      <nav class="header-subnav" aria-label="Primary navigation">
+        <a href="/"{papers_aria}>Papers</a>
+        <a href="{main_url}/">Research</a>
+        <a href="{main_url}/equations">Equations</a>
+        <a href="{main_url}/ablation">Ablation</a>
+        <a href="{main_url}/zoe">Zoe</a>
+        <a href="{main_url}/ai-infra">AI Infra</a>
+        <a href="{main_url}/about">About</a>
+      </nav>
+    </div>
     <div class="header-actions">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
       {search_btn}
     </div>
   </div>
-  <nav class="header-subnav" aria-label="Primary navigation">
-    <a href="/"{papers_aria}>Papers</a>
-    <a href="{main_url}/">Research</a>
-    <a href="{main_url}/equations">Equations</a>
-    <a href="{main_url}/ablation">Ablation</a>
-    <a href="{main_url}/zoe">Zoe</a>
-    <a href="{main_url}/ai-infra">AI Infra</a>
-    <a href="{main_url}/evidence">Evidence</a>
-    <a href="{main_url}/about">About</a>
-  </nav>
 </header>"""
 
 
@@ -1831,7 +1843,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   <section class="dm-section" id="publications" aria-labelledby="pub-heading">
     <div class="dm-section-head">
       <h2 id="pub-heading">Publications</h2>
-      <a class="btn-pill-outline" href="/llms-full.txt">Machine corpus (llms-full.txt)</a>
+      <a class="btn-pill-outline" href="/llms-full.txt">Open text index</a>
     </div>
     <div class="filter-pills" role="group" aria-label="Filter papers by discipline">
       <button type="button" class="pill active" data-filter="all">All ({len(papers)})</button>
