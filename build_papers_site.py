@@ -412,42 +412,21 @@ code, pre { font-family: var(--font-mono); }
   flex-direction: column;
 }
 .bt-visual {
+  display: block;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-card);
-  background: #111318;
-  border: 1px solid var(--hero-border);
-  padding: 20px;
+  background: var(--surface-alt);
   margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
   overflow: hidden;
-  color: #F8F9FA;
 }
-.bt-visual-tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #8AB4F8;
-  letter-spacing: 0.03em;
-  position: relative;
-  z-index: 2;
+.bt-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.24s ease;
 }
-.bt-visual-eq {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  color: #E8F0FE;
-  position: relative;
-  z-index: 2;
-}
-.bt-visual-stat {
-  font-size: 1.55rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-  position: relative;
-  z-index: 2;
-}
+.bt-visual:hover img { transform: scale(1.02); }
 .bt-card h3 {
   font-size: 1.18rem;
   font-weight: 500;
@@ -1201,8 +1180,8 @@ def render_footer(cfg: dict) -> str:
         <li><a href="/llms.txt">llms.txt</a></li>
         <li><a href="/llms-full.txt">llms-full.txt</a></li>
         <li><a href="/sitemap.xml">sitemap.xml</a></li>
-        <li><a href="{main_url}/portfolio">Portfolio</a> &middot; <a href="{main_url}/certifications">Certifications</a></li>
         <li><a href="mailto:{esc(author['email_research'])}">{esc(author['email_research'])}</a></li>
+        <li><a href="{main_url}/certifications">Certifications</a> &middot; <a href="{main_url}/portfolio">Portfolio</a></li>
       </ul>
     </div>
   </div>
@@ -1672,18 +1651,11 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
             search_blob = f"{p['title']} {p.get('subtitle', '')} {' '.join(p.get('topics', []))} {rec['report_number']}".lower()
             cards.append(
                 f"""      <li class="paper-card" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
-        <div class="paper-card-top">
-          <span class="tr-badge">{esc(rec['report_number'])}</span>
-          <span>{esc(date_iso)}</span>
-          <span>{rec['pages']} pp.</span>
-          <span>PDF {esc(mb)}</span>
-        </div>
         <h3><a href="/{esc(slug)}/">{esc(p['title'])}</a></h3>
-        <p class="paper-sub">{esc(p.get('subtitle', ''))}</p>
         <div class="card-links">
-          <a href="/{esc(slug)}/">Abstract &amp; Citation</a>
-          <a href="/{esc(rec['web_pdf_rel'])}">Direct PDF</a>
-          <a href="{esc(p['canonical_github_url'])}">GitHub Source</a>
+          <a href="/{esc(slug)}/">Learn more &rsaquo;</a>
+          <a href="/{esc(rec['web_pdf_rel'])}">PDF ({esc(mb)})</a>
+          <a href="{esc(p['canonical_github_url'])}">Source</a>
         </div>
       </li>"""
             )
@@ -1732,18 +1704,18 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   <section class="gemma-hero" aria-label="Nuclide Research Papers">
     {HERO_DOT_SVG}
     <div class="gemma-hero-inner">
-      <p class="hero-kicker">Open Research Archive &middot; {len(papers)} Technical Reports &middot; {total_pages} Indexed Pages</p>
+      <p class="hero-kicker">Open Research Archive</p>
       <h1>Nuclide Papers</h1>
       <p class="lead">
-        Peer-auditable monographs in operational metacognition, accessible volume, binary verification, and multi-agent control with Highwire Scholar metadata and direct searchable PDFs under {max_mb:.2f} MB.
+        Forty open monographs in operational metacognition, binary verification, and multi-agent control.
       </p>
       <form class="hero-search-form" onsubmit="return false;" role="search">
         <input type="search" id="paper-search" placeholder="Search papers, equations, or topics..." aria-label="Search papers by keyword">
         <button type="button" class="search-explore-btn" id="search-jump-btn">Explore &crarr;</button>
       </form>
       <div class="pill-row">
-        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read latest paper &rarr;</a>
-        <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse">Proof Repository &#8599;</a>
+        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Paper #40 &rarr;</a>
+        <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse">Proof Repository &#8599;</a>
         <a class="btn-pill-light" href="#publications">Browse publications</a>
       </div>
     </div>
@@ -1753,39 +1725,33 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
     <div class="dm-section-head">
       <div>
         <h2 id="bt-heading">Breakthroughs</h2>
-        <p class="dm-deck">Core mathematical frameworks and reproducible proofs underpinning our open systems.</p>
+        <p class="dm-deck">Explore the mathematical frameworks and open systems behind our work.</p>
       </div>
       <a class="btn-pill-outline" href="#publications">View all publications</a>
     </div>
     <div class="breakthrough-grid">
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r40['slug'])}/">
-          <span class="bt-visual-tag">PAPER #40 &middot; NATURE MI VOL. 8</span>
-          <span class="bt-visual-eq">P*(C_c) = clip([(Q - mu*)/lam]_+, 0, tau_max)</span>
-          <span class="bt-visual-stat">0.00% tail leak &middot; 4/4 SymPy</span>
+          <img src="/assets/dm-bt-metacog.webp" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">
         </a>
-        <h3><a href="/{esc(r40['slug'])}/">Resolving Multi-LLM Semantic Collapse &amp; Skill Agent Control</a></h3>
-        <p>Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) with Cluster Bandpass KKT, Theorem 4 clone error amplification (70.0% to 78.4%), and Kevlar MCP firewalls.</p>
+        <h3><a href="/{esc(r40['slug'])}/">Cluster Bandpass KKT</a></h3>
+        <p>Eliminating semantic collapse and tail noise in multi-agent loops.</p>
         <a class="learn-more" href="/{esc(r40['slug'])}/">Learn more &rsaquo;</a>
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r28['slug'])}/">
-          <span class="bt-visual-tag">PAPER #28 &middot; 16-THEOREM MONOGRAPH</span>
-          <span class="bt-visual-eq">K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau)</span>
-          <span class="bt-visual-stat">93.20% routing &middot; 16/16 SymPy</span>
+          <img src="/assets/dm-bt-zoe.webp" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">
         </a>
-        <h3><a href="/{esc(r28['slug'])}/">Kloster Information Geometry &amp; Accessible Volume</a></h3>
-        <p>Replaces singular runtime Shannon entropy on 150k-token vocabularies with 1-Lipschitz quartic sharpness and superlevel breadth, cutting unsafe commits from 42.20% to 4.00%.</p>
+        <h3><a href="/{esc(r28['slug'])}/">Accessible Volume</a></h3>
+        <p>Replacing singular runtime Shannon entropy with quartic spectral filtration.</p>
         <a class="learn-more" href="/{esc(r28['slug'])}/">Learn more &rsaquo;</a>
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r26['slug'])}/">
-          <span class="bt-visual-tag">PAPER #26 &middot; ABLATION + ZOE-PARTITION</span>
-          <span class="bt-visual-eq">Edmonds-Karp CFG Min-Cut + Qwen4 Gate</span>
-          <span class="bt-visual-stat">91.26% token burn cut</span>
+          <img src="/assets/dm-bt-ablation.webp" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">
         </a>
-        <h3><a href="/{esc(r26['slug'])}/">White-Box Equation Partitioning for Binary Analysis</a></h3>
-        <p>Combines deterministic control-flow min-cut slicing across 39+ ISAs with local white-box gating to resolve 80.0% of binary reverse-engineering tasks offline.</p>
+        <h3><a href="/{esc(r26['slug'])}/">Equation-Gated CFG Slicing</a></h3>
+        <p>Deterministic binary analysis paired with local white-box control gates.</p>
         <a class="learn-more" href="/{esc(r26['slug'])}/">Learn more &rsaquo;</a>
       </article>
     </div>
@@ -1944,10 +1910,14 @@ def main() -> int:
 
     papers = sorted(manifest["papers"], key=lambda p: p["publish_order"])
 
-    # Emit assets
+    # Emit assets (CSS + bespoke DeepMind WebP artworks)
     assets_dir = DIST_DIR / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     (assets_dir / "style.css").write_text(STYLE_CSS, encoding="utf-8")
+    src_assets = ROOT / "assets"
+    if src_assets.is_dir():
+        for img_path in sorted(src_assets.glob("dm-*.webp")):
+            (assets_dir / img_path.name).write_bytes(img_path.read_bytes())
     (DIST_DIR / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="64" height="64" fill="none" role="img" aria-label="Nuclide Research">\n'
         '  <title>Nuclide Research</title>\n'

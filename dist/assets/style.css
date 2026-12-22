@@ -350,42 +350,21 @@ code, pre { font-family: var(--font-mono); }
   flex-direction: column;
 }
 .bt-visual {
+  display: block;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-card);
-  background: #111318;
-  border: 1px solid var(--hero-border);
-  padding: 20px;
+  background: var(--surface-alt);
   margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
   overflow: hidden;
-  color: #F8F9FA;
 }
-.bt-visual-tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #8AB4F8;
-  letter-spacing: 0.03em;
-  position: relative;
-  z-index: 2;
+.bt-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.24s ease;
 }
-.bt-visual-eq {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  color: #E8F0FE;
-  position: relative;
-  z-index: 2;
-}
-.bt-visual-stat {
-  font-size: 1.55rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-  position: relative;
-  z-index: 2;
-}
+.bt-visual:hover img { transform: scale(1.02); }
 .bt-card h3 {
   font-size: 1.18rem;
   font-weight: 500;
