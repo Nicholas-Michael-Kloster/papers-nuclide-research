@@ -1224,12 +1224,11 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
 def render_footer(cfg: dict) -> str:
     author = cfg["author"]
     main_url = esc(cfg["main_site_url"].rstrip("/"))
-    const_flags = constitutional_str(cfg)
     return f"""<footer class="footer">
   <div class="footer-grid">
     <div>
       <p class="footer-statement">Open computational research and verifiable systems</p>
-      <div>Published by {esc(cfg['institution'])} &middot; Zero items for sale, zero external CDNs.</div>
+      <div>Published by {esc(cfg['institution'])}.</div>
     </div>
     <div class="footer-col">
       <h4>Research</h4>
@@ -1261,8 +1260,8 @@ def render_footer(cfg: dict) -> str:
     </div>
   </div>
   <div class="footer-bottom">
-    <span>{esc(cfg['institution'])} &middot; Author: {esc(author['name'])} &middot; <a href="/.well-known/security.txt">security.txt</a></span>
-    <span>Invariants: <code>{esc(const_flags)}</code></span>
+    <span>&copy; 2026 {esc(cfg['institution'])}</span>
+    <span><a href="/.well-known/security.txt">security.txt</a></span>
   </div>
 </footer>"""
 
@@ -1440,6 +1439,7 @@ def render_paper_page(
   <meta name="description" content="{esc(meta_desc)}">
   <meta name="theme-color" content="#0D0E12">
   <meta name="author" content="{esc(author['name'])}">
+  <meta name="zoe-constitutional" content="{esc(constitutional_str(cfg))}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{esc(canonical_url)}">
@@ -1508,9 +1508,8 @@ def render_paper_page(
     </section>
 
     <div class="notice-box" id="governance-notice">
-      <strong>Non-Clinical Computational Research Notice:</strong>
-      Published openly by {esc(cfg['institution'])} for computational research and reproducible verification.
-      <code>{esc(const_flags)}</code>.
+      <strong>Research Scope:</strong>
+      Open computational research publication for reproducible verification; not medical, clinical, or legal advice.
     </div>
   </main>
   <aside class="docs-right" aria-label="On this page">
@@ -1753,6 +1752,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   <title>Research Papers | {esc(cfg['institution'])}</title>
   <meta name="description" content="Open-access archive of {len(papers)} technical reports and monographs published by {esc(cfg['institution'])}, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs.">
   <meta name="author" content="{esc(author['name'])}">
+  <meta name="zoe-constitutional" content="{esc(constitutional_str(cfg))}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{esc(site_url)}/">
@@ -1897,6 +1897,7 @@ def render_404(cfg: dict) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not Found - {esc(cfg['institution'])} Papers</title>
+  <meta name="zoe-constitutional" content="{esc(constitutional_str(cfg))}">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
