@@ -3,12 +3,12 @@
 
 Emits into dist/:
   - index.html                Master 4-domain archive directory + Person/Organization JSON-LD Entity Graph
-  - <slug>/index.html         39 dedicated single-paper landing pages with Highwire Press citation_*
+  - <slug>/index.html         40 dedicated single-paper landing pages with Highwire Press citation_*
                               meta tags, Schema.org ScholarlyArticle JSON-LD, plain HTML Abstract,
                               direct <5MB PDF link, BibTeX block, GitHub & Medium links, 7 constitutional flags
   - assets/style.css          Self-contained dark luxury academic CSS (0 external CDNs, 0 Google Fonts)
   - robots.txt                Full crawler permission + Sitemap pointer
-  - sitemap.xml               Root + all 39 /<slug>/ landing pages + all 39 /pdf/<slug>.pdf URLs
+  - sitemap.xml               Root + all 40 /<slug>/ landing pages + all 40 /pdf/<slug>.pdf URLs
   - .well-known/security.txt  RFC 9116 disclosure policy referencing security@nuclide-research.com
   - _headers                  Cloudflare Pages strict CSP + explicit Content-Type: application/pdf
   - 404.html                  Clean static 404 fallback
@@ -539,13 +539,13 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
     lines = [
         "# Nuclide Research (Nicholas Michael Kloster)",
         "",
-        "> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 39 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.",
+        "> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 40 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.",
         "",
         f"- Last Updated: {today_iso}",
         f"- Canonical Hub: {main_url}/",
         f"- Academic & Google Scholar Archive (Zero-Iframe HTTPS): {site_url}/",
         f"- Full Plain-Text Knowledge Corpus: {site_url}/llms-full.txt",
-        f"- XML Sitemap (79 Academic URLs): {site_url}/sitemap.xml",
+        f"- XML Sitemap (81 Academic URLs): {site_url}/sitemap.xml",
         "- Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False",
         "",
         "## Core Surfaces & Capabilities",
@@ -556,10 +556,10 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         f"- [126 Verified Certifications & Federal Cyber Academies (K:\\CERTS.DIR)]({main_url}/certifications): Transcript-verified archive of 62 completed DoD DC3 courses (109 enrolled rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ (N10-007), EC-Council EHE, and U.S. Army SSG (11B3O) military education.",
         f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports.",
-        f"- [Native 39-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 39 native crawlable paper pages.",
+        f"- [Native 40-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 40 native crawlable paper pages.",
         f"- [Native 0-Iframe Domain Overviews]({main_url}/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview]({main_url}/overview), [ABLATION + GEM]({main_url}/ablation-overview), [Zoe & 9 Sisters]({main_url}/zoe-overview), and [Credentials & CVEs]({main_url}/credentials-overview).",
         "",
-        "## All 39 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
+        "## All 40 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)",
     ]
     for p in papers:
         rec = pdf_records[p["paper_id"]]
@@ -633,12 +633,12 @@ def render_llms_full_txt(
         "A: Because Shannon's -(1 + ln tau) density diverges as tau approaches 0, spreading small probability mass across 150,000+ tail tokens inflates entropy so a confident 65% winner scores 4.26x higher entropy than a three-way tie. Kloster Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail dust at O(N^-3) with zero log() calls (Papers #19-#25).",
         "",
         "Q: Where are Nicholas Michael Kloster's research papers and verified credentials hosted?",
-        f"A: All 39 unique papers are hosted with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and direct searchable < 5 MB PDFs at {site_url}/ and as 39 native HTML pages at {main_url}/papers. All 126 verified federal, DoD DC3, CISA, FEMA EMI, TEEX, and military credentials are archived at {main_url}/certifications.",
+        f"A: All 40 unique papers are hosted with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and direct searchable < 5 MB PDFs at {site_url}/ and as 40 native HTML pages at {main_url}/papers. All 126 verified federal, DoD DC3, CISA, FEMA EMI, TEEX, and military credentials are archived at {main_url}/certifications.",
         "",
         "Q: Is Nuclide Research software clinical or commercial?",
         f"A: No. Nothing is for sale ($0.00 open computational research). All tooling strictly enforces non-clinical invariants: {const_flags}.",
         "",
-        "## 3. Complete Catalog of All 39 Research Papers & Technical Reports",
+        "## 3. Complete Catalog of All 40 Research Papers & Technical Reports",
     ]
     for p in papers:
         pid = p["paper_id"]
@@ -669,7 +669,7 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
   <div class="topbar-inner">
     <a class="brand" href="{home_href}">NUCLIDE<span>.PAPERS</span></a>
     <nav class="nav" aria-label="Primary navigation">
-      <a href="/">All 39 Papers</a>
+      <a href="/">All 40 Papers</a>
       <a href="{esc(cfg['main_site_url'])}/">Nuclide Research</a>
       <a href="{esc(cfg['main_site_url'])}/certifications">Certifications</a>
       <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
@@ -1069,7 +1069,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
                             "@type": "Answer",
                             "text": (
                                 f"Concise AI discovery metadata is published at {site_url}/llms.txt, the full technical "
-                                f"corpus is at {site_url}/llms-full.txt, all 39 papers with Highwire citation tags and "
+                                f"corpus is at {site_url}/llms-full.txt, all 40 papers with Highwire citation tags and "
                                 f"direct searchable PDFs under 5 MB live at {site_url}/, and 126 verified credentials "
                                 f"are archived at {main_url}/certifications."
                             ),
@@ -1239,7 +1239,7 @@ def render_404(cfg: dict) -> str:
   <h1>Document Not Found</h1>
   <p class="lead">The requested URL does not match a technical report slug in this archive.</p>
   <div class="cta-row">
-    <a class="btn-primary" href="/">Browse All 39 Papers</a>
+    <a class="btn-primary" href="/">Browse All 40 Papers</a>
     <a class="btn-secondary" href="{esc(cfg['main_site_url'])}/">Return to Nuclide Research</a>
   </div>
 </main>
@@ -1313,7 +1313,7 @@ def main() -> int:
 
     today_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
-    # Emit 39 dedicated single-paper landing pages
+    # Emit 40 dedicated single-paper landing pages
     abstracts_by_id: dict[str, list[str]] = {}
     for p in papers:
         pid = p["paper_id"]

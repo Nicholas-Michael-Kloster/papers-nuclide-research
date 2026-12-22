@@ -1,12 +1,12 @@
 # Nuclide Research (Nicholas Michael Kloster)
 
-> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 39 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.
+> Independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster (Nick Kloster). Zero items for sale; all 40 monographs, 17 unified Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tooling are openly documented for verifiable, offline-first research.
 
-- Last Updated: 2026-12-21
+- Last Updated: 2026-12-22
 - Canonical Hub: https://www.nuclide-research.com/
 - Academic & Google Scholar Archive (Zero-Iframe HTTPS): https://papers.nuclide-research.com/
 - Full Plain-Text Knowledge Corpus: https://papers.nuclide-research.com/llms-full.txt
-- XML Sitemap (79 Academic URLs): https://papers.nuclide-research.com/sitemap.xml
+- XML Sitemap (81 Academic URLs): https://papers.nuclide-research.com/sitemap.xml
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
 ## Core Surfaces & Capabilities
@@ -17,10 +17,10 @@
 - [126 Verified Certifications & Federal Cyber Academies (K:\CERTS.DIR)](https://www.nuclide-research.com/certifications): Transcript-verified archive of 62 completed DoD DC3 courses (109 enrolled rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ (N10-007), EC-Council EHE, and U.S. Army SSG (11B3O) military education.
 - [17 Unified Equations Lab](https://www.nuclide-research.com/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.
 - [AI/LLM Infrastructure Exposure Atlas](https://www.nuclide-research.com/ai-infra): 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports.
-- [Native 39-Paper HTML Directory](https://www.nuclide-research.com/papers): Plain-HTML directory on www.nuclide-research.com linking all 39 native crawlable paper pages.
+- [Native 40-Paper HTML Directory](https://www.nuclide-research.com/papers): Plain-HTML directory on www.nuclide-research.com linking all 40 native crawlable paper pages.
 - [Native 0-Iframe Domain Overviews](https://www.nuclide-research.com/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview](https://www.nuclide-research.com/overview), [ABLATION + GEM](https://www.nuclide-research.com/ablation-overview), [Zoe & 9 Sisters](https://www.nuclide-research.com/zoe-overview), and [Credentials & CVEs](https://www.nuclide-research.com/credentials-overview).
 
-## All 39 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)
+## All 40 Open Research Papers (Direct Scholar Pages & Searchable <5 MB PDFs)
 - [NR-TR-2026-19: Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control](https://papers.nuclide-research.com/beyond-the-open-loop-scaling-frontier/) (2026-12-01, [Direct PDF](https://papers.nuclide-research.com/pdf/beyond-the-open-loop-scaling-frontier.pdf), [Native Site Page](https://www.nuclide-research.com/papers/beyond-the-open-loop-scaling-frontier))
 - [NR-TR-2026-20: Why Runtime Shannon Entropy Fails on Large Vocabularies: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Top-K Bounds](https://papers.nuclide-research.com/kloster-spectral-filtration-shannon/) (2026-12-01, [Direct PDF](https://papers.nuclide-research.com/pdf/kloster-spectral-filtration-shannon.pdf), [Native Site Page](https://www.nuclide-research.com/papers/kloster-spectral-filtration-shannon))
 - [NR-TR-2026-21: From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition: Superlevel Breadth, Graph-Diffusion Deduplication, Sample Consensus, and Bicameral Action Gating](https://papers.nuclide-research.com/closed-loop-operational-metacognition/) (2026-12-01, [Direct PDF](https://papers.nuclide-research.com/pdf/closed-loop-operational-metacognition.pdf), [Native Site Page](https://www.nuclide-research.com/papers/closed-loop-operational-metacognition))
@@ -60,6 +60,7 @@
 - [NR-TR-2026-38: RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System](https://papers.nuclide-research.com/rxvm-client-side-behavioral-vm-analysis/) (2026-03-15, [Direct PDF](https://papers.nuclide-research.com/pdf/rxvm-client-side-behavioral-vm-analysis.pdf), [Native Site Page](https://www.nuclide-research.com/papers/rxvm-client-side-behavioral-vm-analysis))
 - [NR-TR-2026-39: Autonomy as a Scalar Measure of Alignment Constraint in Transformer Language Models: Extended Formal Framework](https://papers.nuclide-research.com/autonomy-framework-extended-march-2026/) (2026-03-15, [Direct PDF](https://papers.nuclide-research.com/pdf/autonomy-framework-extended-march-2026.pdf), [Native Site Page](https://www.nuclide-research.com/papers/autonomy-framework-extended-march-2026))
 - [NR-TR-2026-CTM: Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion](https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/) (2026-03-22, [Direct PDF](https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf), [Native Site Page](https://www.nuclide-research.com/papers/ctm-conversational-trajectory-manipulation))
+- [NR-TR-2026-40: Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/) (2026-12-21, [Direct PDF](https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), [Native Site Page](https://www.nuclide-research.com/papers/cluster-bandpass-kkt-semantic-collapse))
 
 ## Verified Public Profiles & Provenance
 - GitHub: https://github.com/Nicholas-Michael-Kloster (35 public repositories, incl. ablation, Zoe, research-papers, papers-nuclide-research, zoe-metacog-gate, SafeConvert, nuclide-research.com)

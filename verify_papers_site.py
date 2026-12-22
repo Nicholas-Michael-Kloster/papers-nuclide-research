@@ -45,8 +45,8 @@ def main() -> int:
     max_bytes = int(cfg["pdf_policy"]["max_bytes"])
     errors: list[str] = []
 
-    if len(pdf_records) != 39:
-        errors.append(f"Expected 39 papers in pdf_manifest.json, found {len(pdf_records)}")
+    if len(pdf_records) != 40:
+        errors.append(f"Expected 40 papers in pdf_manifest.json, found {len(pdf_records)}")
 
     seen_slugs = set()
     seen_archival = set()
@@ -188,7 +188,7 @@ def main() -> int:
     sm = ET.fromstring((DIST_DIR / "sitemap.xml").read_text(encoding="utf-8"))
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in sm.findall("sm:url/sm:loc", ns)]
-    expected_locs = 1 + 39 * 2
+    expected_locs = 1 + len(pdf_records) * 2
     if len(locs) != expected_locs:
         errors.append(f"sitemap.xml URL count {len(locs)} != {expected_locs}")
 
@@ -209,7 +209,7 @@ def main() -> int:
             "/home/cowboy/.gemini/config/plugins/zoe-swellmark/scripts/swellmark.py",
             "lint",
             "--text",
-            "Complete open-access archive of 39 technical reports and monographs by Nicholas Michael Kloster at Nuclide Research, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs under 5 MB.",
+            "Complete open-access archive of 40 technical reports and monographs by Nicholas Michael Kloster at Nuclide Research, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs under 5 MB.",
             "--json",
         ],
         capture_output=True,

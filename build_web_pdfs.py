@@ -7,13 +7,13 @@ PDFs are written solely into dist/pdf/<slug>.pdf.
 
 Guarantees:
   - Verifies research-papers/SHA256SUMS read-only before reading any archival PDF.
-  - Produces 39 searchable text PDFs, every single file strictly < 4.90 MB (Google Scholar 5 MB cap).
+  - Produces 40 searchable text PDFs, every single file strictly < 4.90 MB (Google Scholar 5 MB cap).
   - Compiles standalone Markdown paper CTM via pdflatex into a searchable PDF.
   - Performs true PDF content-stream redaction on Paper #02 (third-party IP on pages 8, 9, 14)
     and Paper #14 (20x stale CONFIDENTIAL running header), verified with pdftotext (0 hits).
   - Prepends a clean 1-page Nuclide Research Technical Report Cover Sheet (NR-TR-2026-XX) on the
     configured papers lacking exact 'Nicholas Michael Kloster' on Page 1 (and redacted disclosures).
-  - Stamps exact PDF /Title, /Author ('Nicholas Michael Kloster'), /Subject metadata on all 39 PDFs.
+  - Stamps exact PDF /Title, /Author ('Nicholas Michael Kloster'), /Subject metadata on all 40 PDFs.
 """
 from __future__ import annotations
 
@@ -626,7 +626,7 @@ def main() -> int:
 
     out_manifest = BUILD_DIR / "pdf_manifest.json"
     out_manifest.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Built {len(records)}/39 searchable <4.90MB web PDFs -> {DIST_PDF_DIR}")
+    print(f"Built {len(records)}/40 searchable <4.90MB web PDFs -> {DIST_PDF_DIR}")
     return 0
 
 

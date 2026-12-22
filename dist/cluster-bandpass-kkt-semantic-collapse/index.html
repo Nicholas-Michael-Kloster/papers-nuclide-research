@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control - Nicholas Michael Kloster | Nuclide Research</title>
+  <meta name="description" content="Across 10 foundation models, 73 interaction conditions, 200 to 1,000 turns of topic-free dialogue, and 13 distinct intervention designs, Kong, Lai, Piao, and...">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control">
+  <meta property="og:description" content="Across 10 foundation models, 73 interaction conditions, 200 to 1,000 turns of topic-free dialogue, and 13 distinct intervention designs, Kong, Lai, Piao, and...">
+  <meta property="og:url" content="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">
+  <meta property="og:site_name" content="Nuclide Research Papers">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control">
+  <meta name="twitter:description" content="Across 10 foundation models, 73 interaction conditions, 200 to 1,000 turns of topic-free dialogue, and 13 distinct intervention designs, Kong, Lai, Piao, and...">
+    <meta name="citation_title" content="Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control">
+  <meta name="citation_author" content="Kloster, Nicholas Michael">
+  <meta name="citation_author_institution" content="Nuclide Research">
+  <meta name="citation_author_email" content="nicholas.kloster@nuclide-research.com">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_online_date" content="2026/12/21">
+  <meta name="citation_technical_report_institution" content="Nuclide Research">
+  <meta name="citation_technical_report_number" content="NR-TR-2026-40">
+  <meta name="citation_pdf_url" content="https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf">
+  <meta name="citation_abstract_html_url" content="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="Artificial Intelligence; Large Language Models; AI Safety; Mathematics; Multi-Agent Systems">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/#paper",
+  "headline": "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
+  "name": "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
+  "identifier": "NR-TR-2026-40",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.nuclide-research.com/#person",
+    "name": "Nicholas Michael Kloster",
+    "alternateName": "Nick Kloster",
+    "email": "mailto:nicholas.kloster@nuclide-research.com",
+    "affiliation": {
+      "@type": "Organization",
+      "@id": "https://www.nuclide-research.com/#organization",
+      "name": "Nuclide Research",
+      "url": "https://www.nuclide-research.com"
+    },
+    "url": "https://www.nuclide-research.com",
+    "sameAs": [
+      "https://www.nuclide-research.com",
+      "https://github.com/Nicholas-Michael-Kloster",
+      "https://medium.com/@zellkernel",
+      "https://x.com/nicholasplus",
+      "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11"
+    ]
+  },
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuclide Research",
+    "url": "https://www.nuclide-research.com"
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "Across 10 foundation models, 73 interaction conditions, 200 to 1,000 turns of topic-free dialogue, and 13 distinct intervention designs, Kong, Lai, Piao, and Evans (Nature Machine Intelligence, December 1, 2026; DOI: 10.1038/s42256-026-01345-2; arXiv:2605.17193v3) demonstrate that closed-loop multi-large language model (multi-LLM) systems suffer robust semantic collapse: cumulative unique unigrams climb monotonically while sentence embeddings remain anchored near the opening region (mean late-stage cosine distance 0.192 +/- 0.056, 95% CI [0.165, 0.220]; normalized Vendi Score shift -0.0204, 95% CI [-0.038, -0.003]), driven by head-token monopoly (0.922 final-interval survival for frequent head tokens versus 0.174 for infrequent tail tokens). Raising softmax temperature or applying diversity-oriented reinforcement learning fails because global logit flattening leaks incoherent subword tail noise and triggers degenerate repetition. This technical response establishes an exact two-level mathematical resolution built on Accessible Volume A_tau(p) and Operational Metacognition. We introduce Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15), which collapses surface paraphrases onto dim ker(L_tau(p)) situation-model equivalence classes via the active-subgraph Laplacian heat trace V_{tau,t}(p; L) in under 1 ms, then solves the 1D dual bisection of Capped-Tsallis variational control (alpha > 1, cap tau_max) directly over semantic clusters. Four SymPy 1.14.0 machine-checked theorems (THM-K1 to THM-K4, zero algebraic residual) prove guaranteed multi-cluster support |supp(P*)| >= ceil(1/tau_max), invariance against synonym-splitting cap bypass (eliminating a +0.60 four-synonym excess), exact 0.00% sub-floor tail-noise leak, and a Data Processing Inequality ceiling showing why no sealed closed loop can create unbounded external truth without Bicameral Open-Loop Control (EQ-05 / EQ-16).",
+  "keywords": [
+    "Artificial Intelligence",
+    "Large Language Models",
+    "AI Safety",
+    "Mathematics",
+    "Multi-Agent Systems"
+  ],
+  "url": "https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/",
+  "mainEntityOfPage": "https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf",
+    "encodingFormat": "application/pdf",
+    "contentSize": "0.70 MB"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">NUCLIDE<span>.PAPERS</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/">All 40 Papers</a>
+      <a href="https://www.nuclide-research.com/">Nuclide Research</a>
+      <a href="https://www.nuclide-research.com/certifications">Certifications</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</header>
+<main class="paper-wrap">
+  <p class="eyebrow"><a href="/">Nuclide Research Papers</a> / NR-TR-2026-40 / Operational Metacognition &amp; Spectral Filtration</p>
+  <h1>Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control</h1>
+  <div class="meta-strip">
+    <div><strong>Author:</strong> Nicholas Michael Kloster</div>
+    <div><strong>Affiliation:</strong> Nuclide Research</div>
+    <div><strong>Published:</strong> 2026-12-21</div>
+    <div><strong>PDF:</strong> 0.70 MB (9 pp.)</div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn-primary" href="/pdf/cluster-bandpass-kkt-semantic-collapse.pdf">Download PDF (0.70 MB)</a>
+    <a class="btn-secondary" href="https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/papers/40-cluster-bandpass-kkt-semantic-collapse.pdf">View Source on GitHub</a>
+  </div>
+
+  <section aria-labelledby="abstract-heading">
+    <h2 id="abstract-heading">Abstract</h2>
+    <div class="abstract-box">
+      <p>Across 10 foundation models, 73 interaction conditions, 200 to 1,000 turns of topic-free dialogue, and 13 distinct intervention designs, Kong, Lai, Piao, and Evans (Nature Machine Intelligence, December 1, 2026; DOI: 10.1038/s42256-026-01345-2; arXiv:2605.17193v3) demonstrate that closed-loop multi-large language model (multi-LLM) systems suffer robust semantic collapse: cumulative unique unigrams climb monotonically while sentence embeddings remain anchored near the opening region (mean late-stage cosine distance 0.192 +/- 0.056, 95% CI [0.165, 0.220]; normalized Vendi Score shift -0.0204, 95% CI [-0.038, -0.003]), driven by head-token monopoly (0.922 final-interval survival for frequent head tokens versus 0.174 for infrequent tail tokens). Raising softmax temperature or applying diversity-oriented reinforcement learning fails because global logit flattening leaks incoherent subword tail noise and triggers degenerate repetition.</p>
+      <p>This technical response establishes an exact two-level mathematical resolution built on Accessible Volume A_tau(p) and Operational Metacognition. We introduce Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15), which collapses surface paraphrases onto dim ker(L_tau(p)) situation-model equivalence classes via the active-subgraph Laplacian heat trace V_{tau,t}(p; L) in under 1 ms, then solves the 1D dual bisection of Capped-Tsallis variational control (alpha &gt; 1, cap tau_max) directly over semantic clusters. Four SymPy 1.14.0 machine-checked theorems (THM-K1 to THM-K4, zero algebraic residual) prove guaranteed multi-cluster support |supp(P*)| &gt;= ceil(1/tau_max), invariance against synonym-splitting cap bypass (eliminating a +0.60 four-synonym excess), exact 0.00% sub-floor tail-noise leak, and a Data Processing Inequality ceiling showing why no sealed closed loop can create unbounded external truth without Bicameral Open-Loop Control (EQ-05 / EQ-16).</p>
+    </div>
+    <div class="tag-row" aria-label="Topics">
+      <span class="tag">Artificial Intelligence</span>
+      <span class="tag">Large Language Models</span>
+      <span class="tag">AI Safety</span>
+      <span class="tag">Mathematics</span>
+      <span class="tag">Multi-Agent Systems</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="provenance-heading">
+    <h2 id="provenance-heading">Provenance &amp; Verification</h2>
+    <div class="info-panel">
+      <div class="kv-grid">
+      <div class="kv-k">Technical Report ID</div><div class="kv-v"><code>NR-TR-2026-40</code></div>
+      <div class="kv-k">Publication Date</div><div class="kv-v">2026-12-21</div>
+      <div class="kv-k">Research Domain</div><div class="kv-v">Operational Metacognition &amp; Spectral Filtration</div>
+      <div class="kv-k">Web PDF Size / Pages</div><div class="kv-v">0.70 MB (9 pages, searchable text)</div>
+      <div class="kv-k">Web PDF SHA-256</div><div class="kv-v"><code>4e7777c3bb48f103ede8f3525c0d1ac4267310b32ad7140f9c1aca526d6b5bae</code></div>
+      <div class="kv-k">Archival Source SHA-256</div><div class="kv-v"><code>b4990c7c521cac46be5beeef31903f79a12b6e479c47393e7c4eb94909ce898d</code></div>
+      <div class="kv-k">GitHub Archival PDF</div><div class="kv-v"><a href="https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/papers/40-cluster-bandpass-kkt-semantic-collapse.pdf">https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/papers/40-cluster-bandpass-kkt-semantic-collapse.pdf</a></div>
+      <div class="kv-k">LaTeX / Markdown Source</div><div class="kv-v"><a href="https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/sources/40-cluster-bandpass-kkt-semantic-collapse.tex">https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/sources/40-cluster-bandpass-kkt-semantic-collapse.tex</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cite-heading">
+    <h2 id="cite-heading">BibTeX Citation</h2>
+    <div class="info-panel">
+      <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+      <pre class="bibtex" id="bibtex-block">@techreport{kloster_2026_cluster_bandpass_kkt_semantic_collap,
+  author      = {Kloster, Nicholas Michael},
+  title       = {{Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control}},
+  institution = {Nuclide Research},
+  number      = {NR-TR-2026-40},
+  year        = {2026},
+  month       = {dec},
+  url         = {https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/},
+}</pre>
+    </div>
+  </section>
+
+  <div class="notice-box">
+    <strong>Non-Clinical Computational Research Notice:</strong>
+    Published openly by Nuclide Research for computational research and reproducible verification.
+    <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code>.
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Nicholas Michael Kloster</strong> (Nick Kloster) - Founder &amp; Independent Researcher, Nuclide Research
+    </div>
+    <div class="footer-links">
+      <a href="https://www.nuclide-research.com/">www.nuclide-research.com</a>
+      <a href="https://www.nuclide-research.com/certifications">Certifications (126+)</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster">GitHub (Nicholas-Michael-Kloster)</a>
+      <a href="https://medium.com/@zellkernel">Medium (@zellkernel)</a>
+      <a href="https://x.com/nicholasplus">X (@nicholasplus)</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+      <a href="mailto:research@nuclide-research.com">research@nuclide-research.com</a>
+      <a href="/.well-known/security.txt">security.txt</a>
+    </div>
+    <div>
+      Open computational research repository (zero items for sale, zero external CDNs).
+      Invariants: <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code>.
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  var btn = document.getElementById('copy-bibtex');
+  var blk = document.getElementById('bibtex-block');
+  if (!btn || !blk || !navigator.clipboard) return;
+  btn.addEventListener('click', function() {
+    navigator.clipboard.writeText(blk.textContent || '').then(function() {
+      btn.textContent = 'Copied BibTeX';
+      setTimeout(function() { btn.textContent = 'Copy BibTeX'; }, 2000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
