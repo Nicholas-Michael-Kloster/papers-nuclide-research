@@ -61,9 +61,8 @@ BOILERPLATE_MARKERS = (
 )
 
 STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
- * Unified Google DeepMind Research + gemma.ai Documentation Design System
- * Matching www.nuclide-research.com with crisp Light (#FFFFFF / #F4F8FF) and Gemma Obsidian Dark (#0D0E12 / #14161D) modes.
- * Zero external CDNs, zero Google Fonts fetches, zero items for sale, WCAG AA/AAA contrast.
+ * Google Editorial Research & Technical Documentation System in Obsidian Dark (#0B0B0D)
+ * Zero external CDNs, zero Google Fonts fetches, zero items for sale, inline PDF.js reader.
  */
 @font-face {
   font-family: "Google Sans Flex";
@@ -73,12 +72,11 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   font-display: swap;
 }
 :root {
-  --bg: #0D0E12;
-  --surface: #14161D;
-  --surface-alt: #181B24;
-  --hero-bg: #0A0C12;
+  --bg: #0B0B0D;
+  --surface: #12141A;
+  --surface-alt: #161820;
+  --hero-bg: #0B0B0D;
   --hero-border: rgba(255, 255, 255, 0.10);
-  --dot-color: rgba(102, 157, 246, 0.42);
   --ink: #F8F9FA;
   --ink-sec: #C4C7CE;
   --ink-muted: #9AA0A6;
@@ -86,12 +84,12 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   --border-strong: rgba(255, 255, 255, 0.20);
   --accent: #8AB4F8;
   --accent-hover: #AECBFA;
-  --accent-soft: rgba(138, 180, 248, 0.16);
+  --accent-soft: rgba(138, 180, 248, 0.14);
   --pill-dark-bg: #FFFFFF;
-  --pill-dark-ink: #121317;
-  --pill-light-bg: rgba(255, 255, 255, 0.08);
+  --pill-dark-ink: #0B0B0D;
+  --pill-light-bg: rgba(255, 255, 255, 0.06);
   --pill-light-ink: #F8F9FA;
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.42);
   --font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --radius-card: 24px;
@@ -100,14 +98,14 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   --caustic-a: #60A5FA;
   --caustic-b: #E0F2FE;
   --caustic-c: #6366F1;
-  --caustic-glow: rgba(96, 165, 250, 0.52);
+  --caustic-glow: rgba(96, 165, 250, 0.48);
   --caustic-bg-a: #102A63;
   color-scheme: dark;
 }
-html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.48); --caustic-bg-a: #45092A; }
-html[data-caustic-mood="foundations"] { --caustic-a: #60A5FA; --caustic-b: #E0F2FE; --caustic-c: #6366F1; --caustic-glow: rgba(96, 165, 250, 0.48); --caustic-bg-a: #102A63; }
-html[data-caustic-mood="systems"]     { --caustic-a: #34D399; --caustic-b: #CCFBF1; --caustic-c: #38BDF8; --caustic-glow: rgba(52, 211, 153, 0.48); --caustic-bg-a: #083B38; }
-html[data-caustic-mood="disclosures"] { --caustic-a: #FBBF24; --caustic-b: #FDE68A; --caustic-c: #F43F5E; --caustic-glow: rgba(244, 63, 94, 0.48); --caustic-bg-a: #3D1220; }
+html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.44); --caustic-bg-a: #45092A; }
+html[data-caustic-mood="foundations"] { --caustic-a: #60A5FA; --caustic-b: #E0F2FE; --caustic-c: #6366F1; --caustic-glow: rgba(96, 165, 250, 0.44); --caustic-bg-a: #102A63; }
+html[data-caustic-mood="systems"]     { --caustic-a: #34D399; --caustic-b: #CCFBF1; --caustic-c: #38BDF8; --caustic-glow: rgba(52, 211, 153, 0.44); --caustic-bg-a: #083B38; }
+html[data-caustic-mood="disclosures"] { --caustic-a: #FBBF24; --caustic-b: #FDE68A; --caustic-c: #F43F5E; --caustic-glow: rgba(244, 63, 94, 0.44); --caustic-bg-a: #3D1220; }
 
 @keyframes causticRingFlow {
   0%, 100% { stroke: var(--caustic-a); stroke-opacity: 0.94; }
@@ -128,45 +126,22 @@ html[data-caustic-mood="disclosures"] { --caustic-a: #FBBF24; --caustic-b: #FDE6
 .caustic-rings .cr-10 { animation-delay: -4.5s; } .caustic-rings .cr-11 { animation-delay: -4.95s; }
 .caustic-rings .cr-12 { animation-delay: -5.4s; } .caustic-rings .cr-13 { animation-delay: -5.85s; }
 .caustic-rings .cr-14 { animation-delay: -6.3s; } .caustic-rings .cr-15 { animation-delay: -6.75s; }
-.brand-icon { width: 28px; height: 28px; flex-shrink: 0; display: block; filter: drop-shadow(0 0 6px var(--caustic-glow)); }
+.brand-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; filter: drop-shadow(0 0 6px var(--caustic-glow)); }
 .gemma-hero-caustic {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(260px, 34vw, 390px);
+  width: clamp(280px, 38vw, 440px);
   height: auto;
-  margin-left: calc(clamp(260px, 34vw, 390px) * -0.5);
-  margin-top: calc(clamp(260px, 34vw, 390px) * -0.5);
-  opacity: 0.44;
+  margin-left: calc(clamp(280px, 38vw, 440px) * -0.5);
+  margin-top: calc(clamp(280px, 38vw, 440px) * -0.5);
+  opacity: 0.34;
   pointer-events: none;
-  filter: drop-shadow(0 0 28px var(--caustic-glow));
+  filter: drop-shadow(0 0 32px var(--caustic-glow));
   animation: causticBreath 13s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .caustic-rings .cr, .gemma-hero-caustic { animation: none !important; }
-}
-
-html[data-theme="dark"] {
-  --bg: #0D0E12;
-  --surface: #14161D;
-  --surface-alt: #181B24;
-  --hero-bg: #14161D;
-  --hero-border: rgba(255, 255, 255, 0.09);
-  --dot-color: rgba(102, 157, 246, 0.42);
-  --ink: #F8F9FA;
-  --ink-sec: #C4C7CE;
-  --ink-muted: #9AA0A6;
-  --border: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --accent: #8AB4F8;
-  --accent-hover: #AECBFA;
-  --accent-soft: rgba(138, 180, 248, 0.16);
-  --pill-dark-bg: #FFFFFF;
-  --pill-dark-ink: #121317;
-  --pill-light-bg: rgba(255, 255, 255, 0.06);
-  --pill-light-ink: #F8F9FA;
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -175,9 +150,10 @@ html {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 body {
   margin: 0;
@@ -188,34 +164,37 @@ body {
   color: var(--ink);
   overflow-x: hidden;
 }
+body.pdf-fs-open { overflow: hidden; }
 
 a { color: var(--ink); text-decoration: none; }
 a:hover, a:focus-visible { color: var(--accent); text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 code, pre { font-family: var(--font-mono); }
 
-/* Single-row 64px Header matching deepmind.google */
+/* Clean Sticky Topbar + Live Google Blog Scroll Progress Bar */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: var(--bg);
+  z-index: 60;
+  background: rgba(11, 11, 13, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 .header-top {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  min-height: 64px;
+  min-height: 60px;
   padding: 0 clamp(16px, 3vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 .header-left {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -226,41 +205,36 @@ code, pre { font-family: var(--font-mono); }
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: #FFFFFF;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.brand-mark:hover { color: var(--ink); }
-.brand-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; }
-.header-actions { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.theme-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--ink-sec);
+.brand-mark:hover { color: #FFFFFF; }
+.header-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.header-search-pill,
+.header-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  font-size: 0.96rem;
-}
-.theme-btn:hover { background: var(--surface-alt); color: var(--ink); }
-.header-search-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 36px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background: var(--surface-alt);
-  color: var(--ink-muted);
-  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-sec);
+  font-size: 0.84rem;
+  font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
-.header-search-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
+.header-search-pill:hover,
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
 .kbd-hint {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -269,7 +243,6 @@ code, pre { font-family: var(--font-mono); }
   border: 1px solid var(--border-strong);
   color: var(--ink-muted);
 }
-
 .header-subnav {
   display: flex;
   align-items: center;
@@ -285,98 +258,89 @@ code, pre { font-family: var(--font-mono); }
   padding: 0 12px;
   border-radius: var(--radius-pill);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 450;
   color: var(--ink-sec);
   white-space: nowrap;
 }
-.header-subnav a:hover { background: var(--surface-alt); color: var(--ink); }
-.header-subnav a[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+.header-subnav a:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+.header-subnav a[aria-current="page"] { color: #FFFFFF; font-weight: 500; }
+
+.reading-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: transparent;
+  pointer-events: none;
 }
-@media (max-width: 960px) {
-  .header-top { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
-  .header-left { flex-wrap: wrap; gap: 10px; }
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 80ms linear;
 }
 
-.wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px clamp(16px, 3vw, 32px) 72px; flex: 1; }
-.paper-wrap { max-width: 880px; width: 100%; margin: 0 auto; padding: 32px clamp(16px, 3vw, 32px) 72px; flex: 1; }
+/* =========================================================================
+ * Root Archive Page (papers.nuclide-research.com/)
+ * ========================================================================= */
+.wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px) 80px; flex: 1; }
+.paper-wrap { max-width: 856px; width: 100%; margin: 0 auto; padding: 48px clamp(20px, 4vw, 32px) 80px; flex: 1; }
 
-/* gemma.ai Hero Stage with Geometric Orbital Dot Lattice */
-.gemma-hero {
+.archive-hero {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-hero);
-  background-color: #0A0C12;
-  background-image: radial-gradient(ellipse 72% 72% at 50% 48%, var(--caustic-bg-a) 0%, #0A0C12 72%);
-  border: 1px solid var(--hero-border);
-  padding: clamp(44px, 7vw, 84px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 52px);
+  padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 32px) clamp(44px, 6vw, 72px);
   text-align: center;
-  margin-bottom: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-.gemma-hero-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.92;
+  background-image: radial-gradient(ellipse 68% 72% at 50% 44%, var(--caustic-bg-a) 0%, rgba(11, 11, 13, 0) 74%);
 }
 .gemma-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 720px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 .hero-kicker {
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-muted);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
-.gemma-hero h1 {
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  margin: 0 0 14px;
+.archive-hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: #FFFFFF;
+  margin: 0 0 28px;
+  max-width: 18ch;
 }
-.gemma-hero .lead {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  color: var(--ink-sec);
-  max-width: 56ch;
-  margin: 0 auto 28px;
-}
-
-/* Centered Floating Pill Search Box (gemma.ai signature) */
 .hero-search-form {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  max-width: 520px;
-  padding: 6px 8px 6px 18px;
+  max-width: 480px;
+  padding: 5px 6px 5px 18px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-soft);
-  margin: 0 auto 36px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin: 0 auto;
 }
 .hero-search-form input[type="search"] {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
-  font-size: 0.96rem;
+  color: #FFFFFF;
+  font-size: 0.94rem;
   outline: none;
   padding: 8px 0;
 }
@@ -385,183 +349,150 @@ code, pre { font-family: var(--font-mono); }
   border: 0;
   border-radius: var(--radius-pill);
   padding: 8px 16px;
-  background: var(--surface-alt);
-  color: var(--ink);
+  background: #FFFFFF;
+  color: #0B0B0D;
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
 }
-.search-explore-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.search-explore-btn:hover { opacity: 0.9; }
 
-/* Pill CTAs (gemma.ai + deepmind.google) */
-.pill-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.pill-row-left { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; margin: 20px 0 28px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pill-row-left { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; margin: 20px 0 28px; }
 .btn-pill-dark, .btn-pill-light, .btn-pill-outline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 22px;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 20px;
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 .btn-pill-dark {
-  background: var(--pill-dark-bg);
-  color: var(--pill-dark-ink);
-  border: 1px solid var(--pill-dark-bg);
+  background: #FFFFFF;
+  color: #0B0B0D;
+  border: 1px solid #FFFFFF;
 }
-.btn-pill-dark:hover { opacity: 0.88; color: var(--pill-dark-ink); }
+.btn-pill-dark:hover { opacity: 0.9; color: #0B0B0D; }
 .btn-pill-light {
-  background: var(--pill-light-bg);
-  color: var(--pill-light-ink);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F8F9FA;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.btn-pill-light:hover { border-color: var(--border-strong); color: var(--accent); }
+.btn-pill-light:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.30); color: #FFFFFF; }
 .btn-pill-outline {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--border-strong);
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 16px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
-.btn-pill-outline:hover { background: var(--surface-alt); border-color: var(--ink-muted); color: var(--ink); }
+.btn-pill-outline:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
 
-/* Section Headers (deepmind.google/research/ signature) */
 .dm-section {
-  padding-top: 40px;
-  margin-top: 40px;
+  padding-top: clamp(48px, 6vw, 72px);
+  margin-top: clamp(48px, 6vw, 72px);
   border-top: 1px solid var(--border);
 }
-.dm-section-first { padding-top: 0; margin-top: 0; border-top: 0; }
+.dm-section-first { padding-top: 24px; margin-top: 0; border-top: 0; }
 .dm-section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 28px;
 }
 .dm-section-head h2 {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 450;
   letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--ink);
-  margin: 0 0 6px;
-}
-.dm-deck {
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--ink-sec);
-  max-width: 44ch;
+  line-height: 1.2;
+  color: #FFFFFF;
   margin: 0;
 }
 
-/* Breakthroughs 3-Column Visual Strip (deepmind.google/research/) */
 .breakthrough-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
 }
-.bt-card {
-  display: flex;
-  flex-direction: column;
-}
+.bt-card { display: flex; flex-direction: column; }
 .bt-visual {
   display: block;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  background: #0B0B10;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  background: #12141A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: 16px;
   overflow: hidden;
 }
-.bt-visual img,
-.bt-visual svg {
+.bt-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.24s ease;
+  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
 }
-.bt-visual:hover img,
-.bt-visual:hover svg { transform: scale(1.025); }
+.bt-visual:hover img { transform: scale(1.03); }
 .bt-card h3 {
-  font-size: 1.18rem;
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-size: 1.15rem;
+  font-weight: 450;
+  letter-spacing: -0.014em;
   line-height: 1.3;
-  margin: 0 0 8px;
-  color: var(--ink);
+  margin: 0 0 6px;
+  color: #FFFFFF;
 }
 .bt-card p {
-  font-size: 0.94rem;
-  color: var(--ink-sec);
+  font-size: 0.92rem;
+  color: var(--ink-muted);
   margin: 0 0 12px;
-  line-height: 1.5;
+  line-height: 1.48;
 }
 .learn-more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  gap: 5px;
+  font-size: 0.875rem;
+  font-weight: 450;
   color: var(--ink-sec);
 }
 .learn-more:hover { color: var(--accent); }
 
-/* Filter Pills Strip */
-.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .pill {
-  min-height: 38px;
-  padding: 0 16px;
+  min-height: 36px;
+  padding: 0 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: transparent;
   color: var(--ink-sec);
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 450;
   cursor: pointer;
 }
-.pill:hover { background: var(--surface-alt); color: var(--ink); }
-.pill.active {
-  background: var(--pill-dark-bg);
-  color: var(--pill-dark-ink);
-  border-color: var(--pill-dark-bg);
-}
+.pill:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+.pill.active { background: #FFFFFF; color: #0B0B0D; border-color: #FFFFFF; font-weight: 500; }
 
-/* DeepMind Research 2-Column Hairline Publications Grid (Zero Boxy Clutter) */
-.domain-section {
-  padding-top: 36px;
-  margin-top: 36px;
-  border-top: 1px solid var(--border);
-}
+.domain-section { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--border); }
+.domain-section:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
 .domain-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
-.domain-section h2 {
-  font-size: 1.4rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 0;
-  color: var(--ink);
-}
-.domain-count { font-size: 0.86rem; color: var(--ink-muted); }
-.domain-desc { color: var(--ink-muted); font-size: 0.94rem; margin: 0 0 24px; max-width: 68ch; }
+.domain-section h2 { font-size: 1.25rem; font-weight: 450; letter-spacing: -0.015em; margin: 0; color: #FFFFFF; }
+.domain-count { font-size: 0.84rem; color: var(--ink-muted); }
 
 .paper-list {
   list-style: none;
@@ -569,7 +500,7 @@ code, pre { font-family: var(--font-mono); }
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
+  gap: 0 44px;
 }
 .paper-card {
   padding: 22px 0;
@@ -577,297 +508,672 @@ code, pre { font-family: var(--font-mono); }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-}
-.paper-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: center;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  margin-bottom: 8px;
-}
-.tr-badge {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-weight: 500;
-  font-size: 0.78rem;
+  gap: 10px;
 }
 .paper-card h3 {
-  font-size: 1.18rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.32;
-  margin: 0 0 8px;
+  font-size: 1.12rem;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  line-height: 1.34;
+  margin: 0;
 }
-.paper-card h3 a { color: var(--ink); }
+.paper-card h3 a { color: #F8F9FA; }
 .paper-card h3 a:hover { color: var(--accent); }
-.paper-sub { color: var(--ink-sec); font-size: 0.92rem; margin: 0 0 14px; line-height: 1.5; max-width: 58ch; }
 .card-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 0.86rem;
-  font-weight: 500;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
 }
-.card-links a { color: var(--ink-sec); }
+.card-links a { color: var(--ink-sec); font-weight: 450; }
 .card-links a:hover { color: var(--accent); }
 
-/* Single-Paper gemma.ai 3-Column Documentation Layout */
-.docs-shell {
-  max-width: 1360px;
+/* =========================================================================
+ * Google Blog Editorial Single-Paper Page + Inline PDF.js Reader (/<slug>/)
+ * Modeled after blog.google/innovation-and-ai/technology/developers-tools/
+ * ========================================================================= */
+.article-page {
   width: 100%;
-  margin: 0 auto;
-  padding: 24px clamp(16px, 3vw, 32px) 72px;
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 190px;
-  gap: 36px;
   flex: 1;
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 32px) 84px;
 }
-.docs-left {
-  position: sticky;
-  top: 112px;
-  align-self: start;
-  max-height: calc(100vh - 130px);
-  overflow-y: auto;
-  padding-right: 8px;
+
+.article-hero {
+  max-width: 856px;
+  margin: 0 auto 36px;
 }
-.docs-nav-group { margin-bottom: 18px; }
-.docs-nav-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-  margin: 0 0 6px 10px;
-}
-.docs-left ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
-.docs-left a {
-  display: block;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  color: var(--ink-sec);
-  line-height: 1.35;
-}
-.docs-left a:hover { background: var(--surface-alt); color: var(--ink); }
-.docs-left a[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+.article-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
   font-weight: 500;
+  color: var(--accent);
+  margin: 0 0 22px;
 }
-.docs-main { min-width: 0; max-width: 780px; }
-.docs-right {
-  position: sticky;
-  top: 112px;
-  align-self: start;
-  font-size: 0.82rem;
+.article-breadcrumb a { color: var(--accent); }
+.article-breadcrumb a:hover { color: var(--accent-hover); text-decoration: underline; }
+.article-breadcrumb .bc-sep { color: var(--ink-muted); font-weight: 400; }
+
+.article-hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+  color: #FFFFFF;
+  margin: 0 0 28px;
 }
-.toc-title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+
+.article-lead-grid {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+.article-date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  line-height: 1.4;
   color: var(--ink-muted);
-  margin: 0 0 10px;
+  padding-top: 4px;
 }
-.docs-right ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.docs-right a { color: var(--ink-muted); }
-.docs-right a:hover { color: var(--accent); }
-.md-link {
+.article-lead-copy {
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-sec);
+  margin: 0;
+}
+
+.article-byline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.article-author-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.article-author-name {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+.article-author-role {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.action-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: #FFFFFF;
+  color: #0B0B0D;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.action-pill-primary:hover { opacity: 0.9; color: #0B0B0D; }
+.action-ghost {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 500;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
   color: var(--ink-sec);
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  margin-bottom: 16px;
-}
-.md-link:hover { border-color: var(--border-strong); color: var(--accent); }
-.eyebrow {
   font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  margin: 0 0 10px;
+  font-weight: 450;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
-.eyebrow a { color: var(--ink-muted); }
-.eyebrow a:hover { color: var(--accent); }
-.paper-wrap h1, .docs-main h1 {
-  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin: 0 0 14px;
+.action-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
 }
-.meta-strip {
+
+/* Wide Rounded Inline PDF Reader Stage (Exact Google Hero-Media Proportion) */
+.pdf-reader-wrap {
+  max-width: 1020px;
+  margin: 0 auto 48px;
+}
+.pdf-reader-shell {
+  background: #111319;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+}
+.pdf-reader-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  border-radius: 0;
+  border: 0;
+  background: #0B0B0D;
+}
+.pdf-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
-  color: var(--ink-sec);
-  margin: 12px 0 22px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 18px;
+  background: #161922;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
-.meta-strip strong { color: var(--ink); font-weight: 500; }
+.pdf-tb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pdf-tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #F8F9FA;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pdf-tb-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+.pdf-tb-btn:disabled { opacity: 0.38; cursor: default; }
+.pdf-tb-btn-primary {
+  background: #FFFFFF;
+  color: #0B0B0D;
+  border-color: #FFFFFF;
+}
+.pdf-tb-btn-primary:hover:not(:disabled) { opacity: 0.9; background: #FFFFFF; color: #0B0B0D; }
+.pdf-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--ink-sec);
+  font-variant-numeric: tabular-nums;
+}
+.pdf-page-input {
+  width: 48px;
+  height: 34px;
+  padding: 0 6px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0B0B0D;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-family: var(--font-mono);
+}
+.pdf-stage {
+  position: relative;
+  height: min(78vh, 880px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 16px 32px;
+  background: #0E1016;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pdf-reader-shell.is-fullscreen .pdf-stage {
+  height: auto;
+  flex: 1 1 auto;
+}
+.pdf-status {
+  margin: 12px auto 16px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-sec);
+  font-size: 0.88rem;
+}
+.pdf-status.is-error { color: #F28B82; background: rgba(234, 67, 53, 0.14); }
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+.pdf-page-sheet {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  max-width: 100%;
+}
+.pdf-page-canvas {
+  display: block;
+  margin: 0 auto;
+}
+.pdf-page-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 11, 13, 0.72);
+  color: #E8EAED;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+.pdf-noscript-frame {
+  width: 100%;
+  height: 760px;
+  border: 0;
+  display: block;
+}
 
+/* DeepMind Institute 2-Column Editorial Layout (Sticky Left Contents + Reading Column) */
+.inst-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+.inst-toc {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+.inst-toc-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin: 0 0 14px;
+  letter-spacing: -0.012em;
+}
+.inst-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inst-toc-list li {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.inst-toc-list a {
+  display: block;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  line-height: 1.38;
+  color: var(--ink-muted);
+  transition: color 160ms ease;
+}
+.inst-toc-list a:hover { color: #FFFFFF; }
+.inst-toc-list a.is-active {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+.inst-toc-list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1.5px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+.inst-toc-list li.is-active::after {
+  width: 100%;
+}
+.inst-content {
+  min-width: 0;
+  max-width: 680px;
+}
+
+/* Mobile Sticky Bottom Contents Bar (Exact institute.deepmind.com Functionality) */
+.mobile-toc-bar {
+  display: none;
+}
+.mobile-toc-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(11, 11, 13, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.mobile-toc-sheet[hidden] { display: none; }
+.mobile-toc-panel {
+  background: #12141A;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px 24px 0 0;
+  padding: 20px 20px 28px;
+  max-height: 72dvh;
+  overflow-y: auto;
+}
+.mobile-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.mobile-toc-head strong { font-size: 1rem; color: #FFFFFF; font-weight: 500; }
+.mobile-toc-close {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.mobile-toc-panel ul { list-style: none; margin: 0; padding: 0; }
+.mobile-toc-panel li { border-bottom: 1px solid var(--border); }
+.mobile-toc-panel a {
+  display: block;
+  padding: 13px 0;
+  font-size: 0.96rem;
+  color: var(--ink-sec);
+}
+.mobile-toc-panel a.is-active { color: #FFFFFF; font-weight: 500; }
+
+/* Centered 680px Editorial Reading Column (Exact Google Blog Measure) */
+.article-body {
+  min-width: 0;
+}
 .article-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.article-section-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.article-section h2 {
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  font-weight: 450;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+  margin: 0 0 16px;
+  color: #FFFFFF;
+}
+.article-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #D2D5DC;
+  margin: 0 0 18px;
+}
+.article-prose p:last-child { margin-bottom: 0; }
+
+.posted-in {
   margin-top: 36px;
   padding-top: 28px;
   border-top: 1px solid var(--border);
 }
-.article-section h2 {
-  font-size: 1.3rem;
+.posted-in-label {
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
-  margin: 0 0 14px;
-  color: var(--ink);
+  color: var(--ink-muted);
+  margin: 0 0 12px;
 }
-.abstract-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 22px 24px;
-  margin: 12px 0 16px;
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 0.84rem;
+  background: #161820;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E8EAED;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
 }
-.abstract-box p { margin: 0 0 12px; max-width: 66ch; color: var(--ink); line-height: 1.62; }
-.abstract-box p:last-child { margin-bottom: 0; }
 
-.info-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 20px 22px;
-  margin: 12px 0;
+/* Hairline Collapsible Reference Panels (Citation + Provenance) */
+details.meta-drawer {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-top: 28px;
 }
+details.meta-drawer + details.meta-drawer {
+  margin-top: 0;
+  border-top: 0;
+}
+details.meta-drawer > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  list-style: none;
+  cursor: pointer;
+}
+details.meta-drawer > summary::-webkit-details-marker { display: none; }
+details.meta-drawer > summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+}
+details.meta-drawer[open] > summary::after { content: "-"; }
+.meta-drawer-body { padding: 0 0 22px; }
+
 .kv-grid {
   display: grid;
-  grid-template-columns: minmax(160px, 220px) 1fr;
+  grid-template-columns: minmax(150px, 200px) 1fr;
   gap: 10px 18px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
-.kv-k { color: var(--ink-muted); font-weight: 500; font-size: 0.86rem; }
+.kv-k { color: var(--ink-muted); font-weight: 500; }
 .kv-v { color: var(--ink-sec); word-break: break-word; }
 .kv-v a { color: var(--accent); }
-.kv-v code { font-size: 0.82rem; color: var(--ink); background: var(--surface-alt); padding: 2px 6px; border-radius: 6px; }
+.kv-v code { font-size: 0.8rem; color: #F8F9FA; background: #161820; padding: 2px 6px; border-radius: 6px; }
 
 pre.bibtex {
-  background: var(--surface-alt);
+  background: #12141A;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.55;
-  color: var(--ink);
+  color: #E8EAED;
   margin: 12px 0 0;
 }
 .copy-btn {
   min-height: 36px;
   padding: 0 16px;
-  background: var(--pill-dark-bg);
-  color: var(--pill-dark-ink);
+  background: #FFFFFF;
+  color: #0B0B0D;
   border: 0;
   border-radius: var(--radius-pill);
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
 }
-.copy-btn:hover { opacity: 0.88; }
+.copy-btn:hover { opacity: 0.9; }
 
-.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
-.tag {
-  font-size: 0.8rem;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--ink-sec);
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
+/* Related Papers Band (Google Blog "Related stories" 3-Column Strip) */
+.related-band {
+  max-width: 1020px;
+  margin: 64px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
 }
-
-.notice-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 20px;
+.related-band h2 {
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 24px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 20px;
+  background: #12141A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.related-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+.related-card h3 {
+  font-size: 1.05rem;
+  font-weight: 450;
+  line-height: 1.35;
+  margin: 0;
+  color: #FFFFFF;
+}
+.related-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 0.84rem;
   color: var(--ink-muted);
-  margin-top: 32px;
 }
-.notice-box code { color: var(--ink-sec); font-size: 0.78rem; }
+.related-card-meta span:last-child { color: var(--accent); font-weight: 500; }
 
-/* Clean DeepMind 4-Column Footer */
+/* Clean Restrained Obsidian Footer */
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--surface-alt);
-  padding: 44px clamp(16px, 3vw, 32px) 36px;
+  background: #0B0B0D;
+  padding: 48px clamp(20px, 4vw, 48px) 36px;
   font-size: 0.88rem;
   color: var(--ink-muted);
 }
 .footer-grid {
   max-width: 1280px;
-  margin: 0 auto 28px;
+  margin: 0 auto 32px;
   display: grid;
   grid-template-columns: 1.5fr repeat(3, 1fr);
   gap: 28px;
 }
 .footer-statement {
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 450;
   letter-spacing: -0.02em;
   line-height: 1.28;
-  color: var(--ink);
+  color: #FFFFFF;
   max-width: 24ch;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
-.footer-col h4 {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0 0 12px;
-}
-.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.footer-col h4 { font-size: 0.88rem; font-weight: 500; color: #FFFFFF; margin: 0 0 12px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
 .footer-col a { color: var(--ink-sec); font-size: 0.88rem; }
-.footer-col a:hover { color: var(--accent); }
+.footer-col a:hover { color: #FFFFFF; }
 .footer-bottom {
   max-width: 1280px;
   margin: 0 auto;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
 }
-.footer-bottom code { font-size: 0.76rem; color: var(--ink-sec); }
 
-@media (max-width: 1080px) {
-  .docs-shell { grid-template-columns: 1fr; }
-  .docs-left, .docs-right { display: none; }
-}
 @media (max-width: 960px) {
-  .breakthrough-grid { grid-template-columns: 1fr; }
+  .breakthrough-grid, .related-grid { grid-template-columns: 1fr; }
   .paper-list { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .header-subnav { display: none; }
+  .inst-grid { grid-template-columns: 1fr; gap: 0; }
+  .inst-toc { display: none; }
+  .inst-content { max-width: 100%; }
+  .mobile-toc-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: rgba(18, 20, 26, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 0.94rem;
+    font-weight: 450;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mobile-toc-bar span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .article-page { padding-bottom: 112px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 680px) {
+  .article-lead-grid { grid-template-columns: 1fr; gap: 12px; }
+  .article-date-col { flex-direction: row; gap: 12px; padding-top: 0; }
   .kv-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .kbd-hint { display: none; }
-  .header-top { gap: 8px; }
-  .brand-mark { font-size: 0.92rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .brand-doc-suffix { display: none; }
   .header-search-pill { display: none; }
-  .gemma-hero { padding: 36px 16px 28px; }
-  .hero-search-form { padding: 4px 6px 4px 14px; }
+  .pdf-reader-shell { border-radius: 18px; }
+  .pdf-stage { height: min(70dvh, 620px); padding: 14px 10px 22px; }
+  .pdf-toolbar { padding: 10px 12px; gap: 8px; }
+  .pdf-tb-btn { height: 32px; padding: 0 10px; font-size: 0.78rem; }
 }
 """
 
@@ -908,7 +1214,10 @@ def extract_abstract_paragraphs(paper: dict, post: dict | None) -> list[str]:
                             break
                         t = no_em_dash(nb.get("text") or "")
                         if len(t) >= 40 and not any(m in t.lower() for m in BOILERPLATE_MARKERS):
-                            paras.append(t)
+                            if paras and t and t[0].islower() and not paras[-1].endswith((".", "!", "?", ":")):
+                                paras[-1] = paras[-1].rstrip() + " " + t
+                            else:
+                                paras.append(t)
                         if sum(len(x) for x in paras) >= 1650:
                             break
                     if paras:
@@ -1190,16 +1499,33 @@ def render_caustic_svg(cls: str, size: int) -> str:
 HERO_DOT_SVG = render_caustic_svg("gemma-hero-caustic", 460)
 
 
-def render_topbar(cfg: dict, is_root: bool) -> str:
+def format_human_date(iso_date: str) -> str:
+    months = {
+        "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
+        "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
+        "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec",
+    }
+    parts = iso_date.split("-")
+    if len(parts) == 3:
+        return f"{months.get(parts[1], parts[1])} {int(parts[2])}, {parts[0]}"
+    return iso_date
+
+
+def render_topbar(cfg: dict, is_root: bool, show_progress: bool = False) -> str:
     main_url = esc(cfg["main_site_url"].rstrip("/"))
     papers_aria = ' aria-current="page"' if is_root else ""
-    search_btn = (
+    right_ctrl = (
         '<button type="button" class="header-search-pill" id="header-search-trigger" aria-label="Focus paper search">'
         '<span>Search</span><span class="kbd-hint">Ctrl+K</span></button>'
         if is_root
-        else f'<a class="header-search-pill" href="/"><span>Search</span><span class="kbd-hint">40</span></a>'
+        else '<a class="header-icon-btn" href="/">All papers</a>'
     )
-    brand_svg = render_caustic_svg("brand-icon caustic-mark", 28)
+    brand_svg = render_caustic_svg("brand-icon caustic-mark", 24)
+    progress_html = (
+        '\n  <div class="reading-progress-track" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>'
+        if show_progress
+        else ""
+    )
     return f"""<header class="site-header">
   <div class="header-top">
     <div class="header-left">
@@ -1209,18 +1535,17 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
       </a>
       <nav class="header-subnav" aria-label="Primary navigation">
         <a href="/"{papers_aria}>Papers</a>
-        <a href="{main_url}/">Research</a>
+        <a href="{main_url}/research">Research</a>
         <a href="{main_url}/equations">Equations</a>
         <a href="{main_url}/ablation">Ablation</a>
         <a href="{main_url}/zoe">Zoe</a>
-        <a href="{main_url}/ai-infra">AI Infra</a>
         <a href="{main_url}/about">About</a>
       </nav>
     </div>
     <div class="header-actions">
-      {search_btn}
+      {right_ctrl}
     </div>
-  </div>
+  </div>{progress_html}
 </header>"""
 
 
@@ -1398,106 +1723,48 @@ def render_paper_page(
 
     const_flags = constitutional_str(cfg)
 
-    # Build gemma.ai left sidebar grouped by discipline
-    side_groups: list[str] = []
-    for gk, gmeta in sorted(GROUP_META.items(), key=lambda kv: kv[1]["order"]):
-        g_items = [x for x in all_papers if x["group"] == gk]
-        if not g_items:
-            continue
-        li_rows = []
-        for x in g_items:
-            xrec = pdf_records[x["paper_id"]]
-            xsl = xrec["slug"]
-            cur = ' aria-current="page"' if x["paper_id"] == paper["paper_id"] else ""
-            short_t = no_em_dash(x["title"])
-            if len(short_t) > 52:
-                short_t = short_t[:49].rsplit(" ", 1)[0] + "..."
-            li_rows.append(f'          <li><a href="/{esc(xsl)}/"{cur}>#{esc(x["paper_id"])} {esc(short_t)}</a></li>')
-        side_groups.append(
-            f'      <div class="docs-nav-group">\n'
-            f'        <p class="docs-nav-label">{esc(gmeta["title"])}</p>\n'
-            f'        <ul>\n' + "\n".join(li_rows) + "\n        </ul>\n      </div>"
+    # Build concise lead sentence (Google Blog editorial hero deck)
+    raw_sub = no_em_dash(paper.get("subtitle") or "")
+    lead_deck = raw_sub if len(raw_sub) >= 24 else (abstract_paras[0] if abstract_paras else title_clean)
+    if len(lead_deck) > 220:
+        lead_deck = lead_deck[:216].rsplit(".", 1)[0].strip()
+        if not lead_deck.endswith("."):
+            lead_deck = lead_deck.rsplit(" ", 1)[0].strip() + "."
+
+    human_date = format_human_date(pub_date_iso)
+    short_grp = {
+        "spectral": "Operational Metacognition",
+        "foundations": "Foundations",
+        "systems": "Systems",
+        "disclosures": "AI Safety & Forensics",
+    }.get(paper["group"], "Research")
+
+    # Select 3 related papers from same research group
+    same_group = [x for x in all_papers if x["group"] == paper["group"] and x["paper_id"] != paper["paper_id"]]
+    if len(same_group) < 3:
+        same_group.extend([x for x in all_papers if x["paper_id"] != paper["paper_id"] and x not in same_group])
+    related_cards: list[str] = []
+    for rp in same_group[:3]:
+        rrec = pdf_records[rp["paper_id"]]
+        rdate = format_human_date(date_slash_to_iso(rrec["publication_date"]))
+        related_cards.append(
+            f'      <a class="related-card" href="/{esc(rrec["slug"])}/">\n'
+            f'        <h3>{esc(no_em_dash(rp["title"]))}</h3>\n'
+            f'        <div class="related-card-meta"><span>{esc(rdate)}</span><span>Read paper &rsaquo;</span></div>\n'
+            '      </a>'
         )
-    sidebar_html = "\n".join(side_groups)
+    related_html = "\n".join(related_cards)
 
     main_url = cfg["main_site_url"].rstrip("/")
-    extra_pills = ""
+    extra_actions = ""
     if paper.get("paper_id") == "40":
-        extra_pills = (
-            '\n      <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse">Proof Repository (SymPy) &#8599;</a>'
-            f'\n      <a class="btn-pill-light" href="{esc(main_url)}/equations#lab-volume">Interactive Simulator &rarr;</a>'
+        extra_actions = (
+            '\n          <a class="action-ghost" href="https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse">SymPy Proofs &#8599;</a>'
         )
     elif paper.get("paper_id") in ("19", "20", "22", "23", "25"):
-        extra_pills = (
-            '\n      <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/next-token-predictability">19-Model Benchmark &#8599;</a>'
-            f'\n      <a class="btn-pill-light" href="{esc(main_url)}/equations">Interactive Solvers &rarr;</a>'
+        extra_actions = (
+            '\n          <a class="action-ghost" href="https://github.com/Nicholas-Michael-Kloster/next-token-predictability">19-Model Benchmark &#8599;</a>'
         )
-
-    def _bt_math_svg(kind: str, label: str) -> str:
-        mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        v_g = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="360"/>' for x in range(80, 640, 80))
-        h_g = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y}"/>' for y in range(60, 360, 60))
-        bg = (
-            f'<defs><radialGradient id="p-{kind}-bg" cx="54%" cy="46%" r="68%">'
-            '<stop offset="0%" stop-color="#4A0A3B" stop-opacity="0.72"/>'
-            '<stop offset="56%" stop-color="#1A0618" stop-opacity="0.88"/>'
-            '<stop offset="100%" stop-color="#0B0B10" stop-opacity="1"/></radialGradient>'
-            f'<linearGradient id="p-{kind}-m" x1="0%" y1="0%" x2="100%" y2="0%">'
-            '<stop offset="0%" stop-color="#961490"/><stop offset="55%" stop-color="#FF5DF9"/><stop offset="100%" stop-color="#FFFFFF"/>'
-            '</linearGradient>'
-            f'<linearGradient id="p-{kind}-a" x1="0%" y1="0%" x2="0%" y2="100%">'
-            '<stop offset="0%" stop-color="#FF5DF9" stop-opacity="0.34"/><stop offset="100%" stop-color="#961490" stop-opacity="0.02"/>'
-            '</linearGradient></defs>'
-            f'<rect width="640" height="360" fill="#0B0B10"/><rect width="640" height="360" fill="url(#p-{kind}-bg)"/>'
-            f'<g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">{v_g}{h_g}</g>'
-        )
-        if kind == "collapse":
-            inner = (
-                '<rect x="64" y="64" width="496" height="232" rx="8" fill="#FF5DF9" fill-opacity="0.045" stroke="#FF5DF9" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.1"/>'
-                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.46" stroke-width="1.4" stroke-dasharray="4 5">'
-                '<path d="M 72 140 C 190 144, 320 206, 536 226"/><path d="M 72 180 C 195 186, 330 218, 536 226"/><path d="M 72 222 C 195 224, 330 226, 536 226"/></g>'
-                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-linecap="round">'
-                '<path d="M 72 180 C 175 168, 290 92, 540 88" stroke-width="2.2"/><path d="M 72 180 C 185 172, 305 134, 540 132" stroke-width="1.9"/>'
-                '<path d="M 72 180 C 200 180, 340 178, 540 176" stroke-width="2.0"/><path d="M 72 180 C 185 190, 310 264, 540 272" stroke-width="2.1"/></g>'
-                '<circle cx="72" cy="180" r="6" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
-                '<g fill="#FFFFFF"><circle cx="540" cy="88" r="4"/><circle cx="540" cy="132" r="3.6"/><circle cx="540" cy="176" r="3.8"/><circle cx="540" cy="272" r="4"/></g>'
-                f'<text x="76" y="54" fill="#FF9DF8" font-family="{mono}" font-size="11">BANDPASS KKT &middot; D_K &gt; 0</text>'
-                f'<text x="556" y="54" text-anchor="end" fill="#F8F9FA" font-family="{mono}" font-size="11">0.00% tail leak</text>'
-            )
-        elif kind == "simplex":
-            inner = (
-                '<polygon points="320,44 134,312 506,312" fill="#FFFFFF" fill-opacity="0.02" stroke="#F8F9FA" stroke-opacity="0.72" stroke-width="1.35"/>'
-                f'<polygon points="320,44 223,184 417,184" fill="url(#p-{kind}-a)" stroke="#FF5DF9" stroke-width="1.6"/>'
-                '<line x1="92" y1="184" x2="548" y2="184" stroke="#FF5DF9" stroke-width="1.8" stroke-dasharray="6 5"/>'
-                '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
-                '<circle cx="320" cy="88" r="5.5"/><circle cx="286" cy="126" r="4.5"/><circle cx="354" cy="138" r="4.5"/>'
-                '<circle cx="262" cy="158" r="3.8"/><circle cx="382" cy="162" r="3.8"/></g>'
-                f'<text x="92" y="94" fill="#F8F9FA" font-family="{mono}" font-size="12">A_&#964;(p) = 5</text>'
-                f'<text x="548" y="174" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11.5">p(x) &gt; &#964;</text>'
-            )
-        else:
-            inner = (
-                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3">'
-                '<path d="M 96 180 L 184 106 L 274 88"/><path d="M 96 180 L 184 180 L 274 166"/><path d="M 96 180 L 184 256 L 274 268"/></g>'
-                '<g fill="#161822" stroke="#94A3B8" stroke-opacity="0.52" stroke-width="1.3">'
-                '<rect x="74" y="164" width="44" height="32" rx="7"/><rect x="162" y="90" width="44" height="32" rx="7"/>'
-                '<rect x="162" y="164" width="44" height="32" rx="7"/><rect x="162" y="240" width="44" height="32" rx="7"/></g>'
-                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-width="2.1">'
-                '<path d="M 296 166 L 392 126 L 516 180"/><path d="M 296 166 L 392 224 L 516 180"/><path d="M 392 126 L 392 224"/></g>'
-                '<path d="M 358 34 C 334 140, 326 226, 302 326" fill="none" stroke="#FF5DF9" stroke-width="2.2" stroke-dasharray="7 6"/>'
-                '<g fill="#220A24" stroke="#FF5DF9" stroke-width="1.8">'
-                '<rect x="252" y="150" width="48" height="32" rx="7"/><rect x="370" y="110" width="52" height="32" rx="7"/>'
-                '<rect x="370" y="208" width="52" height="32" rx="7"/><rect x="494" y="164" width="58" height="32" rx="8" stroke="#FFFFFF"/></g>'
-                f'<text x="558" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">WHITE-BOX CFG SLICE</text>'
-            )
-        return (
-            f'<svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="{esc(label)}" '
-            f'focusable="false" xmlns="http://www.w3.org/2000/svg">{bg}{inner}</svg>'
-        )
-
-    bt_svg_collapse = _bt_math_svg("collapse", "Multi-agent divergence trajectories under Cluster Bandpass KKT")
-    bt_svg_simplex = _bt_math_svg("simplex", "Probability simplex superlevel set slice A_tau(p)")
-    bt_svg_cfg = _bt_math_svg("cfg", "Control-flow graph partitioned by Edmonds-Karp min-cut")
 
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-caustic-mood="{esc(paper['group'])}">
@@ -1506,12 +1773,13 @@ def render_paper_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title_clean)} - {esc(author['name'])} | {esc(cfg['institution'])}</title>
   <meta name="description" content="{esc(meta_desc)}">
-  <meta name="theme-color" content="#0D0E12">
+  <meta name="theme-color" content="#0B0B0D">
   <meta name="author" content="{esc(author['name'])}">
   <meta name="zoe-constitutional" content="{esc(constitutional_str(cfg))}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{esc(canonical_url)}">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{esc(site_url)}/llms.txt">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{esc(title_clean)}">
   <meta property="og:description" content="{esc(meta_desc)}">
@@ -1527,83 +1795,232 @@ def render_paper_page(
   </script>
 </head>
 <body>
-{render_topbar(cfg, is_root=False)}
-<div class="docs-shell">
-  <aside class="docs-left" aria-label="Research paper index">
-{sidebar_html}
-  </aside>
-  <main class="docs-main">
-    <p class="eyebrow"><a href="/">Papers</a> &rsaquo; {esc(grp_title)} &rsaquo; {esc(tr_num)}</p>
+{render_topbar(cfg, is_root=False, show_progress=True)}
+<main class="article-page">
+  <header class="article-hero">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Papers</a>
+      <span class="bc-sep" aria-hidden="true">&rsaquo;</span>
+      <a href="/#domain-{esc(paper['group'])}">{esc(short_grp)}</a>
+      <span class="bc-sep" aria-hidden="true">&rsaquo;</span>
+      <span>{esc(tr_num)}</span>
+    </nav>
     <h1>{esc(title_clean)}</h1>
-    <div class="meta-strip">
-      <div><strong>Author:</strong> {esc(author['name'])}</div>
-      <div><strong>Institution:</strong> {esc(cfg['institution'])}</div>
-      <div><strong>Published:</strong> {esc(pub_date_iso)}</div>
-      <div><strong>Document:</strong> {esc(pdf_mb)} ({pdf_rec['pages']} pp.)</div>
-    </div>
-    <a class="md-link" href="/llms-full.txt">View corpus as markdown (llms-full.txt)</a>
-
-    <div class="pill-row-left">
-      <a class="btn-pill-dark" href="/{esc(pdf_rec['web_pdf_rel'])}">Download PDF ({esc(pdf_mb)}) &rarr;</a>
-      <a class="btn-pill-light" href="{esc(paper['canonical_github_url'])}">View Source on GitHub &#8599;</a>{extra_pills}
-      <a class="btn-pill-light" href="/">All Publications</a>
-    </div>
-
-    <section class="article-section" aria-labelledby="abstract-heading">
-      <h2 id="abstract-heading">Abstract</h2>
-      <div class="abstract-box">
-{abs_html}
+    <div class="article-lead-grid">
+      <div class="article-date-col">
+        <span>{esc(human_date)}</span>
+        <span>{pdf_rec['pages']} pages</span>
       </div>
-      <div class="tag-row" aria-label="Topics">
-{tags_html}
+      <p class="article-lead-copy">{esc(lead_deck)}</p>
+    </div>
+    <div class="article-byline-bar">
+      <div class="article-author-block">
+        <span class="article-author-name">{esc(author['name'])}</span>
+        <span class="article-author-role">{esc(cfg['institution'])}</span>
       </div>
-    </section>
+      <div class="article-actions">
+        <button type="button" class="action-pill-primary" id="open-fullscreen-reader">Read full screen</button>
+        <button type="button" class="action-ghost" id="share-paper-btn" data-share-url="{esc(canonical_url)}">Share</button>
+        <a class="action-ghost" href="{esc(paper['canonical_github_url'])}">Source &#8599;</a>{extra_actions}
+        <a class="action-ghost" href="/{esc(pdf_rec['web_pdf_rel'])}" download>Save PDF</a>
+      </div>
+    </div>
+  </header>
 
-    <section class="article-section" aria-labelledby="provenance-heading">
-      <h2 id="provenance-heading">Provenance &amp; Verification</h2>
-      <div class="info-panel">
-        <div class="kv-grid">
-{kv_html}
+  <section class="pdf-reader-wrap" id="pdf-reader" aria-label="Inline PDF document reader">
+    <div class="pdf-reader-shell" id="pdf-reader-shell" data-pdf-url="/{esc(pdf_rec['web_pdf_rel'])}" data-total-pages="{pdf_rec['pages']}">
+      <div class="pdf-toolbar" role="toolbar" aria-label="Document controls">
+        <div class="pdf-tb-group">
+          <button type="button" class="pdf-tb-btn" id="pdf-prev" aria-label="Previous page">&lsaquo;</button>
+          <label class="pdf-page-jump">
+            <input type="number" class="pdf-page-input" id="pdf-page-input" min="1" max="{pdf_rec['pages']}" value="1" aria-label="Page number">
+            <span id="pdf-page-total">/ {pdf_rec['pages']}</span>
+          </label>
+          <button type="button" class="pdf-tb-btn" id="pdf-next" aria-label="Next page">&rsaquo;</button>
+        </div>
+        <div class="pdf-tb-group">
+          <button type="button" class="pdf-tb-btn" id="pdf-zoom-out" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="pdf-tb-btn" id="pdf-zoom-fit" aria-label="Fit width">Fit</button>
+          <button type="button" class="pdf-tb-btn" id="pdf-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="pdf-tb-btn pdf-tb-btn-primary" id="pdf-fs-toggle" aria-pressed="false">Full screen</button>
         </div>
       </div>
-    </section>
-
-    <section class="article-section" aria-labelledby="cite-heading">
-      <h2 id="cite-heading">BibTeX Citation</h2>
-      <div class="info-panel">
-        <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
-        <pre class="bibtex" id="bibtex-block">{esc(bibtex)}</pre>
+      <div class="pdf-stage" id="pdf-stage" tabindex="0">
+        <div class="pdf-status" id="pdf-status" aria-live="polite">Loading {pdf_rec['pages']} pages...</div>
+        <div class="pdf-pages" id="pdf-pages"></div>
+        <noscript>
+          <object class="pdf-noscript-frame" data="/{esc(pdf_rec['web_pdf_rel'])}" type="application/pdf">
+            <p><a href="/{esc(pdf_rec['web_pdf_rel'])}">Open PDF ({esc(pdf_mb)})</a></p>
+          </object>
+        </noscript>
       </div>
-    </section>
-
-    <div class="notice-box" id="governance-notice">
-      <strong>Research Scope:</strong>
-      Open computational research publication for reproducible verification; not medical, clinical, or legal advice.
     </div>
-  </main>
-  <aside class="docs-right" aria-label="On this page">
-    <p class="toc-title">On this page</p>
-    <ul>
-      <li><a href="#abstract-heading">Abstract</a></li>
-      <li><a href="#provenance-heading">Provenance &amp; Verification</a></li>
-      <li><a href="#cite-heading">BibTeX Citation</a></li>
-      <li><a href="#governance-notice">Research Scope</a></li>
-    </ul>
-  </aside>
-</div>
+  </section>
+
+  <div class="inst-grid">
+    <aside class="inst-toc" aria-label="Contents">
+      <p class="inst-toc-title">Contents</p>
+      <ul class="inst-toc-list" id="inst-toc-list">
+        <li class="is-active"><a class="is-active" href="#pdf-reader" data-toc-target="pdf-reader">Document reader</a></li>
+        <li><a href="#abstract-heading" data-toc-target="abstract-heading">Overview</a></li>
+        <li><a href="#topics-section" data-toc-target="topics-section">Topics</a></li>
+        <li><a href="#cite-heading" data-toc-target="cite-heading">BibTeX citation</a></li>
+        <li><a href="#provenance-heading" data-toc-target="provenance-heading">Provenance</a></li>
+        <li><a href="#related-heading" data-toc-target="related-heading">Related papers</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body inst-content">
+      <section class="article-section article-section-first" id="abstract-heading" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Overview</h2>
+        <div class="article-prose">
+{abs_html}
+        </div>
+      </section>
+
+      <div class="posted-in" id="topics-section" aria-label="Topics">
+        <p class="posted-in-label">Posted in:</p>
+        <div class="tag-row">
+{tags_html}
+        </div>
+      </div>
+
+      <details class="meta-drawer" id="cite-heading">
+        <summary>BibTeX Citation</summary>
+        <div class="meta-drawer-body">
+          <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+          <pre class="bibtex" id="bibtex-block">{esc(bibtex)}</pre>
+        </div>
+      </details>
+
+      <details class="meta-drawer" id="provenance-heading">
+        <summary>Provenance &amp; Verification</summary>
+        <div class="meta-drawer-body">
+          <div class="kv-grid">
+{kv_html}
+          </div>
+        </div>
+      </details>
+    </article>
+  </div>
+
+  <section class="related-band" id="related-heading" aria-labelledby="related-title">
+    <h2 id="related-title">Related papers</h2>
+    <div class="related-grid">
+{related_html}
+    </div>
+  </section>
+
+  <button type="button" class="mobile-toc-bar" id="mobile-toc-trigger" aria-expanded="false" aria-controls="mobile-toc-sheet">
+    <span id="mobile-toc-current">Document reader</span>
+    <span aria-hidden="true">&#8963;</span>
+  </button>
+  <div class="mobile-toc-sheet" id="mobile-toc-sheet" hidden>
+    <div class="mobile-toc-panel" role="dialog" aria-label="Contents">
+      <div class="mobile-toc-head">
+        <strong>Contents</strong>
+        <button type="button" class="mobile-toc-close" id="mobile-toc-close">Close</button>
+      </div>
+      <ul id="mobile-toc-list">
+        <li><a class="is-active" href="#pdf-reader" data-toc-target="pdf-reader">Document reader</a></li>
+        <li><a href="#abstract-heading" data-toc-target="abstract-heading">Overview</a></li>
+        <li><a href="#topics-section" data-toc-target="topics-section">Topics</a></li>
+        <li><a href="#cite-heading" data-toc-target="cite-heading">BibTeX citation</a></li>
+        <li><a href="#provenance-heading" data-toc-target="provenance-heading">Provenance</a></li>
+        <li><a href="#related-heading" data-toc-target="related-heading">Related papers</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
 {render_footer(cfg)}
-{THEME_SCRIPT}
+<script type="module" src="/assets/pdfjs/reader.js"></script>
 <script>
 (function() {{
+  var bar = document.getElementById('reading-progress-bar');
+  if (bar) {{
+    var updateProgress = function() {{
+      var doc = document.documentElement;
+      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      var pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }};
+    window.addEventListener('scroll', updateProgress, {{ passive: true }});
+    updateProgress();
+  }}
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc-target]'));
+  var mobCurrent = document.getElementById('mobile-toc-current');
+  var mobTrigger = document.getElementById('mobile-toc-trigger');
+  var mobSheet = document.getElementById('mobile-toc-sheet');
+  var mobClose = document.getElementById('mobile-toc-close');
+  var sectionIds = ['pdf-reader', 'abstract-heading', 'topics-section', 'cite-heading', 'provenance-heading', 'related-heading'];
+  function setActiveToc(id) {{
+    var label = 'Document reader';
+    tocLinks.forEach(function(a) {{
+      var on = a.getAttribute('data-toc-target') === id;
+      a.classList.toggle('is-active', on);
+      if (a.parentElement) a.parentElement.classList.toggle('is-active', on);
+      if (on) label = (a.textContent || label).trim();
+    }});
+    if (mobCurrent) mobCurrent.textContent = label;
+  }}
+  function syncActiveSection() {{
+    var cur = sectionIds[0];
+    var y = window.scrollY + 180;
+    for (var i = 0; i < sectionIds.length; i += 1) {{
+      var el = document.getElementById(sectionIds[i]);
+      if (el && el.offsetTop <= y) cur = sectionIds[i];
+    }}
+    setActiveToc(cur);
+  }}
+  window.addEventListener('scroll', syncActiveSection, {{ passive: true }});
+  syncActiveSection();
+  if (mobTrigger && mobSheet) {{
+    var closeMob = function() {{
+      mobSheet.hidden = true;
+      mobTrigger.setAttribute('aria-expanded', 'false');
+    }};
+    mobTrigger.addEventListener('click', function() {{
+      var nextOpen = mobSheet.hidden;
+      mobSheet.hidden = !nextOpen;
+      mobTrigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    }});
+    if (mobClose) mobClose.addEventListener('click', closeMob);
+    mobSheet.addEventListener('click', function(e) {{
+      if (e.target === mobSheet) closeMob();
+    }});
+    tocLinks.forEach(function(a) {{
+      a.addEventListener('click', function() {{
+        var tid = a.getAttribute('data-toc-target');
+        var det = tid ? document.getElementById(tid) : null;
+        if (det && det.tagName === 'DETAILS') det.open = true;
+        closeMob();
+      }});
+    }});
+  }}
+  var shareBtn = document.getElementById('share-paper-btn');
+  if (shareBtn) {{
+    shareBtn.addEventListener('click', function() {{
+      var url = shareBtn.getAttribute('data-share-url') || window.location.href;
+      if (navigator.share) {{
+        navigator.share({{ title: document.title, url: url }}).catch(function() {{}});
+      }} else if (navigator.clipboard) {{
+        navigator.clipboard.writeText(url).then(function() {{
+          shareBtn.textContent = 'Copied link';
+          setTimeout(function() {{ shareBtn.textContent = 'Share'; }}, 1800);
+        }});
+      }}
+    }});
+  }}
   var btn = document.getElementById('copy-bibtex');
   var blk = document.getElementById('bibtex-block');
-  if (!btn || !blk || !navigator.clipboard) return;
-  btn.addEventListener('click', function() {{
-    navigator.clipboard.writeText(blk.textContent || '').then(function() {{
-      btn.textContent = 'Copied BibTeX';
-      setTimeout(function() {{ btn.textContent = 'Copy BibTeX'; }}, 2000);
+  if (btn && blk && navigator.clipboard) {{
+    btn.addEventListener('click', function() {{
+      navigator.clipboard.writeText(blk.textContent || '').then(function() {{
+        btn.textContent = 'Copied BibTeX';
+        setTimeout(function() {{ btn.textContent = 'Copy BibTeX'; }}, 2000);
+      }});
     }});
-  }});
+  }}
 }})();
 </script>
 </body>
@@ -1786,8 +2203,8 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
                 f"""      <li class="paper-card" data-group="{esc(grp_key)}" data-search="{esc(search_blob)}">
         <h3><a href="/{esc(slug)}/">{esc(p['title'])}</a></h3>
         <div class="card-links">
-          <a href="/{esc(slug)}/">Learn more &rsaquo;</a>
-          <a href="/{esc(rec['web_pdf_rel'])}">PDF ({esc(mb)})</a>
+          <span>{esc(format_human_date(date_iso))}</span>
+          <a href="/{esc(slug)}/">Read paper &rsaquo;</a>
           <a href="{esc(p['canonical_github_url'])}">Source</a>
         </div>
       </li>"""
@@ -1883,9 +2300,9 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0D0E12">
+  <meta name="theme-color" content="#0B0B0D">
   <title>Research Papers | {esc(cfg['institution'])}</title>
-  <meta name="description" content="Open-access archive of {len(papers)} technical reports and monographs published by {esc(cfg['institution'])}, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs.">
+  <meta name="description" content="Open-access archive of {len(papers)} technical reports and monographs published by {esc(cfg['institution'])}, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and inline browser PDF reading.">
   <meta name="author" content="{esc(author['name'])}">
   <meta name="zoe-constitutional" content="{esc(constitutional_str(cfg))}">
   <meta name="robots" content="index, follow">
@@ -1900,54 +2317,47 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 <body>
 {render_topbar(cfg, is_root=True)}
 <main class="wrap">
-  <section class="gemma-hero" aria-label="Nuclide Research Papers">
+  <section class="archive-hero" aria-label="Nuclide Research Papers">
     {HERO_DOT_SVG}
     <div class="gemma-hero-inner">
-      <p class="hero-kicker">Open Research Archive</p>
+      <p class="hero-kicker">Research Archive</p>
       <h1>Nuclide Papers</h1>
-      <p class="lead">
-        Open technical reports and formal proofs in operational metacognition, protocol and binary verification, and multi-agent control.
-      </p>
       <form class="hero-search-form" onsubmit="return false;" role="search">
-        <input type="search" id="paper-search" placeholder="Search papers or equations..." aria-label="Search papers by keyword">
-        <button type="button" class="search-explore-btn" id="search-jump-btn">Explore &crarr;</button>
+        <input type="search" id="paper-search" placeholder="Search 40 papers..." aria-label="Search papers by keyword">
+        <button type="button" class="search-explore-btn" id="search-jump-btn">Search</button>
       </form>
-      <div class="pill-row">
-        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Semantic Collapse &rarr;</a>
-        <a class="btn-pill-light" href="#publications">Browse publications</a>
-      </div>
     </div>
   </section>
 
   <section class="dm-section dm-section-first" aria-labelledby="bt-heading">
     <div class="dm-section-head">
-      <h2 id="bt-heading">Breakthroughs</h2>
-      <a class="btn-pill-outline" href="#publications">View all publications</a>
+      <h2 id="bt-heading">Featured</h2>
+      <a class="btn-pill-outline" href="#publications">All publications</a>
     </div>
     <div class="breakthrough-grid">
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r40['slug'])}/">
-          {bt_svg_collapse}
+          <img src="/media/res-collapse.webp" width="1200" height="1200" alt="Resolving multi-LLM semantic collapse" decoding="async">
         </a>
-        <h3><a href="/{esc(r40['slug'])}/">Cluster Bandpass KKT</a></h3>
-        <p>Zero tail leak in multi-agent loops.</p>
-        <a class="learn-more" href="/{esc(r40['slug'])}/">Learn more &rsaquo;</a>
+        <h3><a href="/{esc(r40['slug'])}/">Resolving multi-LLM semantic collapse</a></h3>
+        <p>Cluster bandpass control and bicameral loop stopping.</p>
+        <a class="learn-more" href="/{esc(r40['slug'])}/">Read paper &rsaquo;</a>
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r28['slug'])}/">
-          {bt_svg_simplex}
+          <img src="/media/res-volume.webp" width="1200" height="1200" alt="Kloster Information Geometry and Accessible Volume" decoding="async">
         </a>
-        <h3><a href="/{esc(r28['slug'])}/">Accessible Volume</a></h3>
-        <p>Quartic filtration replacing runtime Shannon entropy.</p>
-        <a class="learn-more" href="/{esc(r28['slug'])}/">Learn more &rsaquo;</a>
+        <h3><a href="/{esc(r28['slug'])}/">Kloster Information Geometry</a></h3>
+        <p>Sixteen verified theorems and multi-horizon phase transitions.</p>
+        <a class="learn-more" href="/{esc(r28['slug'])}/">Read paper &rsaquo;</a>
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r26['slug'])}/">
-          {bt_svg_cfg}
+          <img src="/media/res-entropy.webp" width="1200" height="1200" alt="Equation-gated control-flow partitioning" decoding="async">
         </a>
-        <h3><a href="/{esc(r26['slug'])}/">Equation-Gated CFG Slicing</a></h3>
-        <p>Deterministic binary slicing with white-box gates.</p>
-        <a class="learn-more" href="/{esc(r26['slug'])}/">Learn more &rsaquo;</a>
+        <h3><a href="/{esc(r26['slug'])}/">Equation-gated CFG slicing</a></h3>
+        <p>Deterministic binary slicing with white-box token gates.</p>
+        <a class="learn-more" href="/{esc(r26['slug'])}/">Read paper &rsaquo;</a>
       </article>
     </div>
   </section>
@@ -1955,13 +2365,12 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   <section class="dm-section" id="publications" aria-labelledby="pub-heading">
     <div class="dm-section-head">
       <h2 id="pub-heading">Publications</h2>
-      <a class="btn-pill-outline" href="/llms-full.txt">Open text index</a>
     </div>
     <div class="filter-pills" role="group" aria-label="Filter papers by discipline">
       <button type="button" class="pill active" data-filter="all">All ({len(papers)})</button>
       <button type="button" class="pill" data-filter="spectral">Operational Metacognition ({len(grouped.get('spectral', []))})</button>
       <button type="button" class="pill" data-filter="foundations">Foundations ({len(grouped.get('foundations', []))})</button>
-      <button type="button" class="pill" data-filter="systems">Zoe Systems ({len(grouped.get('systems', []))})</button>
+      <button type="button" class="pill" data-filter="systems">Systems ({len(grouped.get('systems', []))})</button>
       <button type="button" class="pill" data-filter="disclosures">AI Safety &amp; Forensics ({len(grouped.get('disclosures', []))})</button>
     </div>
 
@@ -2185,6 +2594,16 @@ def main() -> int:
             for media_path in sorted(src_media.iterdir()):
                 if media_path.is_file() and media_path.suffix.lower() in {".webp", ".webm", ".mp4", ".json"}:
                     (media_dir / media_path.name).write_bytes(media_path.read_bytes())
+        src_pdfjs = src_assets / "pdfjs"
+        if src_pdfjs.is_dir():
+            pdfjs_out = assets_dir / "pdfjs"
+            pdfjs_out.mkdir(parents=True, exist_ok=True)
+            for src_file in sorted(src_pdfjs.rglob("*")):
+                if src_file.is_file():
+                    rel_p = src_file.relative_to(src_pdfjs)
+                    dst_p = pdfjs_out / rel_p
+                    dst_p.parent.mkdir(parents=True, exist_ok=True)
+                    dst_p.write_bytes(src_file.read_bytes())
     (DIST_DIR / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none" role="img" aria-label="Nuclide Research Master Mark">\n'
         '  <title>Nuclide Research Master Mark</title>\n'
@@ -2262,19 +2681,22 @@ def main() -> int:
     (DIST_DIR / "CNAME").write_text(f"{custom_host}\n", encoding="utf-8")
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Cloudflare Pages custom headers (strict CSP, zero external CDNs, explicit application/pdf)
+    # Cloudflare Pages custom headers (strict CSP, zero external CDNs, explicit application/pdf + same-origin PDF.js)
     (DIST_DIR / "_headers").write_text(
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
         "  X-Frame-Options: SAMEORIGIN\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-        "  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'none'\n"
+        "  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'none'\n"
         "\n"
         "/pdf/*\n"
         "  Content-Type: application/pdf\n"
         "  Content-Disposition: inline\n"
         "  Cache-Control: public, max-age=86400\n"
+        "\n"
+        "/assets/pdfjs/*\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n"
         "\n"
         "/media/*\n"
         "  Cache-Control: public, max-age=31536000, immutable\n"
