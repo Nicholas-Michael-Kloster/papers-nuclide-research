@@ -487,8 +487,9 @@ def main() -> int:
     rp_repo = Path(cfg["sources"]["research_papers_repo"])
 
     # 1. Verify sealed research-papers repo integrity read-only first
+    sums_rel = ".github/SHA256SUMS" if (rp_repo / ".github" / "SHA256SUMS").exists() else "SHA256SUMS"
     chk = subprocess.run(
-        ["sha256sum", "-c", "--quiet", "SHA256SUMS"],
+        ["sha256sum", "-c", "--quiet", sums_rel],
         cwd=rp_repo,
         capture_output=True,
         text=True,
