@@ -25,10 +25,56 @@
   --shadow-soft: 0 2px 12px rgba(18, 19, 23, 0.06);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --radius-card: 20px;
-  --radius-hero: 24px;
+  --radius-card: 24px;
+  --radius-hero: 28px;
   --radius-pill: 9999px;
+  --caustic-a: #1967D2;
+  --caustic-b: #669DF6;
+  --caustic-c: #4F46E5;
+  --caustic-glow: rgba(25, 103, 210, 0.36);
   color-scheme: light;
+}
+html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.42); }
+html[data-caustic-mood="foundations"] { --caustic-a: #2563EB; --caustic-b: #60A5FA; --caustic-c: #4F46E5; --caustic-glow: rgba(37, 99, 235, 0.40); }
+html[data-caustic-mood="systems"]     { --caustic-a: #10B981; --caustic-b: #38BDF8; --caustic-c: #0D9488; --caustic-glow: rgba(16, 185, 129, 0.40); }
+html[data-caustic-mood="disclosures"] { --caustic-a: #F59E0B; --caustic-b: #F43F5E; --caustic-c: #2563EB; --caustic-glow: rgba(244, 63, 94, 0.40); }
+
+@keyframes causticRingFlow {
+  0%, 100% { stroke: var(--caustic-a); stroke-opacity: 0.94; }
+  33%      { stroke: var(--caustic-b); stroke-opacity: 0.72; }
+  66%      { stroke: var(--caustic-c); stroke-opacity: 0.96; }
+}
+@keyframes causticBreath {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.032) rotate(1.8deg); }
+}
+.caustic-mark .caustic-rings .cr { stroke: var(--caustic-a); stroke-width: 18; animation: causticRingFlow 7.2s ease-in-out infinite; transition: stroke 550ms ease; }
+.gemma-hero-caustic .caustic-rings .cr { stroke: var(--caustic-a); stroke-width: 8.8; animation: causticRingFlow 8.4s ease-in-out infinite; transition: stroke 650ms ease; }
+.caustic-rings .cr-0 { animation-delay: 0s; } .caustic-rings .cr-1 { animation-delay: -.45s; }
+.caustic-rings .cr-2 { animation-delay: -.9s; } .caustic-rings .cr-3 { animation-delay: -1.35s; }
+.caustic-rings .cr-4 { animation-delay: -1.8s; } .caustic-rings .cr-5 { animation-delay: -2.25s; }
+.caustic-rings .cr-6 { animation-delay: -2.7s; } .caustic-rings .cr-7 { animation-delay: -3.15s; }
+.caustic-rings .cr-8 { animation-delay: -3.6s; } .caustic-rings .cr-9 { animation-delay: -4.05s; }
+.caustic-rings .cr-10 { animation-delay: -4.5s; } .caustic-rings .cr-11 { animation-delay: -4.95s; }
+.caustic-rings .cr-12 { animation-delay: -5.4s; } .caustic-rings .cr-13 { animation-delay: -5.85s; }
+.caustic-rings .cr-14 { animation-delay: -6.3s; } .caustic-rings .cr-15 { animation-delay: -6.75s; }
+.brand-icon { width: 28px; height: 28px; flex-shrink: 0; display: block; filter: drop-shadow(0 0 6px var(--caustic-glow)); }
+.gemma-hero-caustic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, 38vw, 460px);
+  height: auto;
+  margin-left: calc(clamp(280px, 38vw, 460px) * -0.5);
+  margin-top: calc(clamp(280px, 38vw, 460px) * -0.5);
+  opacity: 0.34;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px var(--caustic-glow));
+  animation: causticBreath 13s ease-in-out infinite;
+}
+html[data-theme="dark"] .gemma-hero-caustic { opacity: 0.62; }
+@media (prefers-reduced-motion: reduce) {
+  .caustic-rings .cr, .gemma-hero-caustic { animation: none !important; }
 }
 
 html[data-theme="dark"] {

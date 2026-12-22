@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-caustic-mood="all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -195,8 +195,8 @@
 <header class="site-header">
   <div class="header-top">
     <a class="brand-mark" href="/">
-      <img class="brand-icon" src="/favicon.svg" alt="" width="24" height="24">
-      <span>Nuclide Research<span class="brand-doc-suffix"> Documentation</span></span>
+      <svg class="brand-icon caustic-mark" viewBox="0 0 1000 1000" width="28" height="28" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="caustic-rings"><ellipse class="cr cr-0" cx="500" cy="500" rx="460.00" ry="170.00"/><ellipse class="cr cr-1" cx="500" cy="500" rx="440.67" ry="189.33"/><ellipse class="cr cr-2" cx="500" cy="500" rx="421.33" ry="208.67"/><ellipse class="cr cr-3" cx="500" cy="500" rx="402.00" ry="228.00"/><ellipse class="cr cr-4" cx="500" cy="500" rx="382.67" ry="247.33"/><ellipse class="cr cr-5" cx="500" cy="500" rx="363.33" ry="266.67"/><ellipse class="cr cr-6" cx="500" cy="500" rx="344.00" ry="286.00"/><ellipse class="cr cr-7" cx="500" cy="500" rx="324.67" ry="305.33"/><ellipse class="cr cr-8" cx="500" cy="500" rx="305.33" ry="324.67"/><ellipse class="cr cr-9" cx="500" cy="500" rx="286.00" ry="344.00"/><ellipse class="cr cr-10" cx="500" cy="500" rx="266.67" ry="363.33"/><ellipse class="cr cr-11" cx="500" cy="500" rx="247.33" ry="382.67"/><ellipse class="cr cr-12" cx="500" cy="500" rx="228.00" ry="402.00"/><ellipse class="cr cr-13" cx="500" cy="500" rx="208.67" ry="421.33"/><ellipse class="cr cr-14" cx="500" cy="500" rx="189.33" ry="440.67"/><ellipse class="cr cr-15" cx="500" cy="500" rx="170.00" ry="460.00"/></g></svg>
+      <span>Nuclide Research<span class="brand-doc-suffix"> Papers</span></span>
     </a>
     <div class="header-actions">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
@@ -216,18 +216,7 @@
 </header>
 <main class="wrap">
   <section class="gemma-hero" aria-label="Nuclide Research Papers">
-    <svg class="gemma-hero-svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g fill="none" stroke="var(--dot-color)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 11">
-    <ellipse cx="600" cy="220" rx="430" ry="138"/>
-    <ellipse cx="600" cy="220" rx="286" ry="198"/>
-    <ellipse cx="600" cy="220" rx="154" ry="214"/>
-    <circle cx="600" cy="220" r="172"/>
-    <line x1="600" y1="0" x2="600" y2="440"/>
-    <line x1="80" y1="220" x2="1120" y2="220"/>
-    <ellipse cx="90" cy="220" rx="170" ry="118"/>
-    <ellipse cx="1110" cy="220" rx="170" ry="118"/>
-  </g>
-</svg>
+    <svg class="gemma-hero-caustic" viewBox="0 0 1000 1000" width="460" height="460" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g class="caustic-rings"><ellipse class="cr cr-0" cx="500" cy="500" rx="460.00" ry="170.00"/><ellipse class="cr cr-1" cx="500" cy="500" rx="440.67" ry="189.33"/><ellipse class="cr cr-2" cx="500" cy="500" rx="421.33" ry="208.67"/><ellipse class="cr cr-3" cx="500" cy="500" rx="402.00" ry="228.00"/><ellipse class="cr cr-4" cx="500" cy="500" rx="382.67" ry="247.33"/><ellipse class="cr cr-5" cx="500" cy="500" rx="363.33" ry="266.67"/><ellipse class="cr cr-6" cx="500" cy="500" rx="344.00" ry="286.00"/><ellipse class="cr cr-7" cx="500" cy="500" rx="324.67" ry="305.33"/><ellipse class="cr cr-8" cx="500" cy="500" rx="305.33" ry="324.67"/><ellipse class="cr cr-9" cx="500" cy="500" rx="286.00" ry="344.00"/><ellipse class="cr cr-10" cx="500" cy="500" rx="266.67" ry="363.33"/><ellipse class="cr cr-11" cx="500" cy="500" rx="247.33" ry="382.67"/><ellipse class="cr cr-12" cx="500" cy="500" rx="228.00" ry="402.00"/><ellipse class="cr cr-13" cx="500" cy="500" rx="208.67" ry="421.33"/><ellipse class="cr cr-14" cx="500" cy="500" rx="189.33" ry="440.67"/><ellipse class="cr cr-15" cx="500" cy="500" rx="170.00" ry="460.00"/></g></svg>
     <div class="gemma-hero-inner">
       <p class="hero-kicker">Open Research Archive</p>
       <h1>Nuclide Papers</h1>
@@ -753,6 +742,7 @@
       pills.forEach(function(x) { x.classList.remove('active'); });
       p.classList.add('active');
       activeGroup = p.getAttribute('data-filter') || 'all';
+      document.documentElement.setAttribute('data-caustic-mood', activeGroup);
       applyFilter();
     });
   });

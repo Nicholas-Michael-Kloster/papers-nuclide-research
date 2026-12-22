@@ -87,10 +87,56 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   --shadow-soft: 0 2px 12px rgba(18, 19, 23, 0.06);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --radius-card: 20px;
-  --radius-hero: 24px;
+  --radius-card: 24px;
+  --radius-hero: 28px;
   --radius-pill: 9999px;
+  --caustic-a: #1967D2;
+  --caustic-b: #669DF6;
+  --caustic-c: #4F46E5;
+  --caustic-glow: rgba(25, 103, 210, 0.36);
   color-scheme: light;
+}
+html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.42); }
+html[data-caustic-mood="foundations"] { --caustic-a: #2563EB; --caustic-b: #60A5FA; --caustic-c: #4F46E5; --caustic-glow: rgba(37, 99, 235, 0.40); }
+html[data-caustic-mood="systems"]     { --caustic-a: #10B981; --caustic-b: #38BDF8; --caustic-c: #0D9488; --caustic-glow: rgba(16, 185, 129, 0.40); }
+html[data-caustic-mood="disclosures"] { --caustic-a: #F59E0B; --caustic-b: #F43F5E; --caustic-c: #2563EB; --caustic-glow: rgba(244, 63, 94, 0.40); }
+
+@keyframes causticRingFlow {
+  0%, 100% { stroke: var(--caustic-a); stroke-opacity: 0.94; }
+  33%      { stroke: var(--caustic-b); stroke-opacity: 0.72; }
+  66%      { stroke: var(--caustic-c); stroke-opacity: 0.96; }
+}
+@keyframes causticBreath {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.032) rotate(1.8deg); }
+}
+.caustic-mark .caustic-rings .cr { stroke: var(--caustic-a); stroke-width: 18; animation: causticRingFlow 7.2s ease-in-out infinite; transition: stroke 550ms ease; }
+.gemma-hero-caustic .caustic-rings .cr { stroke: var(--caustic-a); stroke-width: 8.8; animation: causticRingFlow 8.4s ease-in-out infinite; transition: stroke 650ms ease; }
+.caustic-rings .cr-0 { animation-delay: 0s; } .caustic-rings .cr-1 { animation-delay: -.45s; }
+.caustic-rings .cr-2 { animation-delay: -.9s; } .caustic-rings .cr-3 { animation-delay: -1.35s; }
+.caustic-rings .cr-4 { animation-delay: -1.8s; } .caustic-rings .cr-5 { animation-delay: -2.25s; }
+.caustic-rings .cr-6 { animation-delay: -2.7s; } .caustic-rings .cr-7 { animation-delay: -3.15s; }
+.caustic-rings .cr-8 { animation-delay: -3.6s; } .caustic-rings .cr-9 { animation-delay: -4.05s; }
+.caustic-rings .cr-10 { animation-delay: -4.5s; } .caustic-rings .cr-11 { animation-delay: -4.95s; }
+.caustic-rings .cr-12 { animation-delay: -5.4s; } .caustic-rings .cr-13 { animation-delay: -5.85s; }
+.caustic-rings .cr-14 { animation-delay: -6.3s; } .caustic-rings .cr-15 { animation-delay: -6.75s; }
+.brand-icon { width: 28px; height: 28px; flex-shrink: 0; display: block; filter: drop-shadow(0 0 6px var(--caustic-glow)); }
+.gemma-hero-caustic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, 38vw, 460px);
+  height: auto;
+  margin-left: calc(clamp(280px, 38vw, 460px) * -0.5);
+  margin-top: calc(clamp(280px, 38vw, 460px) * -0.5);
+  opacity: 0.34;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px var(--caustic-glow));
+  animation: causticBreath 13s ease-in-out infinite;
+}
+html[data-theme="dark"] .gemma-hero-caustic { opacity: 0.62; }
+@media (prefers-reduced-motion: reduce) {
+  .caustic-rings .cr, .gemma-hero-caustic { animation: none !important; }
 }
 
 html[data-theme="dark"] {
@@ -1099,18 +1145,27 @@ def render_llms_full_txt(
     return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
-HERO_DOT_SVG = """<svg class="gemma-hero-svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g fill="none" stroke="var(--dot-color)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 11">
-    <ellipse cx="600" cy="220" rx="430" ry="138"/>
-    <ellipse cx="600" cy="220" rx="286" ry="198"/>
-    <ellipse cx="600" cy="220" rx="154" ry="214"/>
-    <circle cx="600" cy="220" r="172"/>
-    <line x1="600" y1="0" x2="600" y2="440"/>
-    <line x1="80" y1="220" x2="1120" y2="220"/>
-    <ellipse cx="90" cy="220" rx="170" ry="118"/>
-    <ellipse cx="1110" cy="220" rx="170" ry="118"/>
-  </g>
-</svg>"""
+CAUSTIC_ELLIPSES = (
+    ("460.00", "170.00"), ("440.67", "189.33"), ("421.33", "208.67"), ("402.00", "228.00"),
+    ("382.67", "247.33"), ("363.33", "266.67"), ("344.00", "286.00"), ("324.67", "305.33"),
+    ("305.33", "324.67"), ("286.00", "344.00"), ("266.67", "363.33"), ("247.33", "382.67"),
+    ("228.00", "402.00"), ("208.67", "421.33"), ("189.33", "440.67"), ("170.00", "460.00"),
+)
+
+
+def render_caustic_svg(cls: str, size: int) -> str:
+    rings = "".join(
+        f'<ellipse class="cr cr-{i}" cx="500" cy="500" rx="{rx}" ry="{ry}"/>'
+        for i, (rx, ry) in enumerate(CAUSTIC_ELLIPSES)
+    )
+    return (
+        f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
+        'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        f'<g class="caustic-rings">{rings}</g></svg>'
+    )
+
+
+HERO_DOT_SVG = render_caustic_svg("gemma-hero-caustic", 460)
 
 
 def render_topbar(cfg: dict, is_root: bool) -> str:
@@ -1122,11 +1177,12 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
         if is_root
         else f'<a class="header-search-pill" href="/"><span>Search</span><span class="kbd-hint">40</span></a>'
     )
+    brand_svg = render_caustic_svg("brand-icon caustic-mark", 28)
     return f"""<header class="site-header">
   <div class="header-top">
     <a class="brand-mark" href="/">
-      <img class="brand-icon" src="/favicon.svg" alt="" width="24" height="24">
-      <span>Nuclide Research<span class="brand-doc-suffix"> Documentation</span></span>
+      {brand_svg}
+      <span>Nuclide Research<span class="brand-doc-suffix"> Papers</span></span>
     </a>
     <div class="header-actions">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
@@ -1367,7 +1423,7 @@ def render_paper_page(
     sidebar_html = "\n".join(side_groups)
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-caustic-mood="{esc(paper['group'])}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1680,7 +1736,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
     r26 = pdf_records[p26["paper_id"]]
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-caustic-mood="all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1814,6 +1870,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       pills.forEach(function(x) {{ x.classList.remove('active'); }});
       p.classList.add('active');
       activeGroup = p.getAttribute('data-filter') || 'all';
+      document.documentElement.setAttribute('data-caustic-mood', activeGroup);
       applyFilter();
     }});
   }});
@@ -1911,13 +1968,26 @@ def main() -> int:
         for img_path in sorted(src_assets.glob("dm-*.webp")):
             (assets_dir / img_path.name).write_bytes(img_path.read_bytes())
     (DIST_DIR / "favicon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="64" height="64" fill="none" role="img" aria-label="Nuclide Research">\n'
-        '  <title>Nuclide Research</title>\n'
-        '  <rect x="24" y="24" width="952" height="952" rx="220" fill="#0E1012" stroke="#38BDF8" stroke-width="44"/>\n'
-        '  <g stroke-width="60">\n'
-        '    <ellipse cx="500" cy="500" rx="358.80" ry="132.60" stroke="#38BDF8"/>\n'
-        '    <ellipse cx="500" cy="500" rx="245.70" ry="245.70" stroke="#60ACC7"/>\n'
-        '    <ellipse cx="500" cy="500" rx="132.60" ry="358.80" stroke="#E9E3D3"/>\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none" role="img" aria-label="Nuclide Research Master Mark">\n'
+        '  <title>Nuclide Research Master Mark</title>\n'
+        '  <rect x="24" y="24" width="952" height="952" rx="220" fill="#0B0D14"/>\n'
+        '  <g stroke-width="14.5" stroke-opacity="0.94">\n'
+        '    <ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#1967D2"/>\n'
+        '    <ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#216DD8"/>\n'
+        '    <ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#2A73DF"/>\n'
+        '    <ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3279E6"/>\n'
+        '    <ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#3A7FED"/>\n'
+        '    <ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4285F4"/>\n'
+        '    <ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4D7DF5"/>\n'
+        '    <ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#5975F6"/>\n'
+        '    <ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#646CF7"/>\n'
+        '    <ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#7064F9"/>\n'
+        '    <ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#7C5CFA"/>\n'
+        '    <ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9258E6"/>\n'
+        '    <ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#A954D3"/>\n'
+        '    <ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#BF50C0"/>\n'
+        '    <ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D64CAC"/>\n'
+        '    <ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#EC4899"/>\n'
         '  </g>\n'
         '</svg>\n',
         encoding="utf-8",
