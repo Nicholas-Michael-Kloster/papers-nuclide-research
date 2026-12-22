@@ -1,0 +1,251 @@
+{
+  "pipeline": "nuclide-ultra-media-v1",
+  "generated_utc": "2026-12-22T06:21:48Z",
+  "cdn_base": "https://papers.nuclide-research.com/media",
+  "max_video_bytes": 2500000,
+  "slots": {
+    "hero-ring": {
+      "slot": "hero-ring",
+      "role": "hero",
+      "aspect": "1:1",
+      "target_image_px": [
+        1200,
+        1200
+      ],
+      "target_video_px": [
+        720,
+        720
+      ],
+      "description": "Operational Metacognition hero ambient luminous magenta ring loop (Flow / Omni 4K MP4 or Nano Banana 3 PNG)",
+      "raw_drop_filenames": [
+        "assets/raw/hero-ring.png",
+        "assets/raw/hero-ring.mp4"
+      ],
+      "image": {
+        "file": "hero-ring.webp",
+        "url": "https://papers.nuclide-research.com/media/hero-ring.webp",
+        "bytes": 28568,
+        "width": 1200,
+        "height": 1200,
+        "sha256": "fb64b9638ca58ef7e1c489f6e2f74d1cd761f0308a8015bf5cb8dc7fbf46d058"
+      },
+      "raw_image_source": "hero-ring.png",
+      "video": {
+        "mp4": {
+          "file": "hero-ring.mp4",
+          "url": "https://papers.nuclide-research.com/media/hero-ring.mp4",
+          "bytes": 151263,
+          "width": 720,
+          "height": 720,
+          "sha256": "f45e22da57dca13bf174cc13f64062d01e82f5297365fc7e8e9535d3e672df23"
+        },
+        "webm": {
+          "file": "hero-ring.webm",
+          "url": "https://papers.nuclide-research.com/media/hero-ring.webm",
+          "bytes": 74731,
+          "width": 720,
+          "height": 720,
+          "sha256": "eb8f3fc58d1a281e64d1d87ff2e8f5bcd985b7fdc6dc723b8619317d32ba1e5e"
+        },
+        "synthesized_from_still": true,
+        "poster": {
+          "file": "hero-ring.webp",
+          "url": "https://papers.nuclide-research.com/media/hero-ring.webp",
+          "bytes": 28568,
+          "width": 1200,
+          "height": 1200,
+          "sha256": "fb64b9638ca58ef7e1c489f6e2f74d1cd761f0308a8015bf5cb8dc7fbf46d058"
+        }
+      }
+    },
+    "sys-ablation": {
+      "slot": "sys-ablation",
+      "role": "system_card",
+      "aspect": "4:5",
+      "target_image_px": [
+        1200,
+        1500
+      ],
+      "target_video_px": [
+        720,
+        900
+      ],
+      "description": "ABLATION carousel card media (Nano Banana 3 4:5 PNG or Flow MP4)",
+      "raw_drop_filenames": [
+        "assets/raw/sys-ablation.png",
+        "assets/raw/sys-ablation.mp4"
+      ],
+      "image": {
+        "file": "sys-ablation.webp",
+        "url": "https://papers.nuclide-research.com/media/sys-ablation.webp",
+        "bytes": 16778,
+        "width": 1200,
+        "height": 1500,
+        "sha256": "432daf4c2d766360680f86dd96dc6ffa31010c6faa072916351087c87c4a049f"
+      },
+      "raw_image_source": "sys-ablation.png"
+    },
+    "sys-zoe": {
+      "slot": "sys-zoe",
+      "role": "system_card",
+      "aspect": "4:5",
+      "target_image_px": [
+        1200,
+        1500
+      ],
+      "target_video_px": [
+        720,
+        900
+      ],
+      "description": "Zoe carousel card media (Nano Banana 3 4:5 PNG or Flow MP4)",
+      "raw_drop_filenames": [
+        "assets/raw/sys-zoe.png",
+        "assets/raw/sys-zoe.mp4"
+      ],
+      "image": {
+        "file": "sys-zoe.webp",
+        "url": "https://papers.nuclide-research.com/media/sys-zoe.webp",
+        "bytes": 25698,
+        "width": 1200,
+        "height": 1500,
+        "sha256": "862b37651c4ae291027f1947f346f5c98bd0a5e3ac3824670b6e50190023dbba"
+      },
+      "raw_image_source": "sys-zoe.png"
+    },
+    "sys-gemos": {
+      "slot": "sys-gemos",
+      "role": "system_card",
+      "aspect": "4:5",
+      "target_image_px": [
+        1200,
+        1500
+      ],
+      "target_video_px": [
+        720,
+        900
+      ],
+      "description": "GEM OS carousel card media (Nano Banana 3 4:5 PNG or Flow MP4)",
+      "raw_drop_filenames": [
+        "assets/raw/sys-gemos.png",
+        "assets/raw/sys-gemos.mp4"
+      ],
+      "image": {
+        "file": "sys-gemos.webp",
+        "url": "https://papers.nuclide-research.com/media/sys-gemos.webp",
+        "bytes": 18434,
+        "width": 1200,
+        "height": 1500,
+        "sha256": "f8d1816cc737c7e115dd1f383ec82257b2f987317d9f487faa247e24b4c76aa6"
+      },
+      "raw_image_source": "sys-gemos.png"
+    },
+    "sys-kevlar": {
+      "slot": "sys-kevlar",
+      "role": "system_card",
+      "aspect": "4:5",
+      "target_image_px": [
+        1200,
+        1500
+      ],
+      "target_video_px": [
+        720,
+        900
+      ],
+      "description": "Kevlar & CEROTTO carousel card media (Nano Banana 3 4:5 PNG or Flow MP4)",
+      "raw_drop_filenames": [
+        "assets/raw/sys-kevlar.png",
+        "assets/raw/sys-kevlar.mp4"
+      ],
+      "image": {
+        "file": "sys-kevlar.webp",
+        "url": "https://papers.nuclide-research.com/media/sys-kevlar.webp",
+        "bytes": 16480,
+        "width": 1200,
+        "height": 1500,
+        "sha256": "3d3568b1be5bf43a665dd08203c8462d6b66bedec47123c41d262f4ab3f19e0c"
+      },
+      "raw_image_source": "sys-kevlar.png"
+    },
+    "res-collapse": {
+      "slot": "res-collapse",
+      "role": "research_card",
+      "aspect": "1:1",
+      "target_image_px": [
+        1200,
+        1200
+      ],
+      "target_video_px": [
+        720,
+        720
+      ],
+      "description": "Latest research card 1: Resolving multi-LLM semantic collapse in skill agents",
+      "raw_drop_filenames": [
+        "assets/raw/res-collapse.png",
+        "assets/raw/res-collapse.mp4"
+      ],
+      "image": {
+        "file": "res-collapse.webp",
+        "url": "https://papers.nuclide-research.com/media/res-collapse.webp",
+        "bytes": 17448,
+        "width": 1200,
+        "height": 1200,
+        "sha256": "2afabbcd0b9d67f2353e417b67ab92ce2919b1199ec0eb3f319d1ad767c7db48"
+      },
+      "raw_image_source": "res-collapse.png"
+    },
+    "res-volume": {
+      "slot": "res-volume",
+      "role": "research_card",
+      "aspect": "1:1",
+      "target_image_px": [
+        1200,
+        1200
+      ],
+      "target_video_px": [
+        720,
+        720
+      ],
+      "description": "Latest research card 2: Measuring pre-selection geometry via Accessible Volume",
+      "raw_drop_filenames": [
+        "assets/raw/res-volume.png",
+        "assets/raw/res-volume.mp4"
+      ],
+      "image": {
+        "file": "res-volume.webp",
+        "url": "https://papers.nuclide-research.com/media/res-volume.webp",
+        "bytes": 15422,
+        "width": 1200,
+        "height": 1200,
+        "sha256": "59b0981ac95419f3d3ebf4cb03e7ae9450f5b5ee8a44e224a24ff68755f8efa7"
+      },
+      "raw_image_source": "res-volume.png"
+    },
+    "res-entropy": {
+      "slot": "res-entropy",
+      "role": "research_card",
+      "aspect": "1:1",
+      "target_image_px": [
+        1200,
+        1200
+      ],
+      "target_video_px": [
+        720,
+        720
+      ],
+      "description": "Latest research card 3: Beyond neural scaling limits and Shannon entropy",
+      "raw_drop_filenames": [
+        "assets/raw/res-entropy.png",
+        "assets/raw/res-entropy.mp4"
+      ],
+      "image": {
+        "file": "res-entropy.webp",
+        "url": "https://papers.nuclide-research.com/media/res-entropy.webp",
+        "bytes": 21476,
+        "width": 1200,
+        "height": 1200,
+        "sha256": "53dfe39267a7c0b393629980eb684ac615e64e358d2d4f157ca635d310486fff"
+      },
+      "raw_image_source": "res-entropy.png"
+    }
+  }
+}
