@@ -1665,7 +1665,6 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       <h2>{esc(gmeta['title'])}</h2>
       <span class="domain-count">{len(items)} publications</span>
     </div>
-    <p class="domain-desc">{esc(gmeta['desc'])}</p>
     <ul class="paper-list">
 {chr(10).join(cards)}
     </ul>
@@ -1707,26 +1706,22 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       <p class="hero-kicker">Open Research Archive</p>
       <h1>Nuclide Papers</h1>
       <p class="lead">
-        Forty open monographs in operational metacognition, binary verification, and multi-agent control.
+        Forty open monographs in metacognition, binary verification, and multi-agent control.
       </p>
       <form class="hero-search-form" onsubmit="return false;" role="search">
-        <input type="search" id="paper-search" placeholder="Search papers, equations, or topics..." aria-label="Search papers by keyword">
+        <input type="search" id="paper-search" placeholder="Search papers or equations..." aria-label="Search papers by keyword">
         <button type="button" class="search-explore-btn" id="search-jump-btn">Explore &crarr;</button>
       </form>
       <div class="pill-row">
         <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Paper #40 &rarr;</a>
-        <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse">Proof Repository &#8599;</a>
-        <a class="btn-pill-light" href="#publications">Browse publications</a>
+        <a class="btn-pill-light" href="#publications">Browse all 40</a>
       </div>
     </div>
   </section>
 
   <section class="dm-section dm-section-first" aria-labelledby="bt-heading">
     <div class="dm-section-head">
-      <div>
-        <h2 id="bt-heading">Breakthroughs</h2>
-        <p class="dm-deck">Explore the mathematical frameworks and open systems behind our work.</p>
-      </div>
+      <h2 id="bt-heading">Breakthroughs</h2>
       <a class="btn-pill-outline" href="#publications">View all publications</a>
     </div>
     <div class="breakthrough-grid">
@@ -1735,7 +1730,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
           <img src="/assets/dm-bt-metacog.webp" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">
         </a>
         <h3><a href="/{esc(r40['slug'])}/">Cluster Bandpass KKT</a></h3>
-        <p>Eliminating semantic collapse and tail noise in multi-agent loops.</p>
+        <p>Zero tail leak in multi-agent loops.</p>
         <a class="learn-more" href="/{esc(r40['slug'])}/">Learn more &rsaquo;</a>
       </article>
       <article class="bt-card">
@@ -1743,7 +1738,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
           <img src="/assets/dm-bt-zoe.webp" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">
         </a>
         <h3><a href="/{esc(r28['slug'])}/">Accessible Volume</a></h3>
-        <p>Replacing singular runtime Shannon entropy with quartic spectral filtration.</p>
+        <p>Quartic filtration replacing runtime Shannon entropy.</p>
         <a class="learn-more" href="/{esc(r28['slug'])}/">Learn more &rsaquo;</a>
       </article>
       <article class="bt-card">
@@ -1751,7 +1746,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
           <img src="/assets/dm-bt-ablation.webp" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">
         </a>
         <h3><a href="/{esc(r26['slug'])}/">Equation-Gated CFG Slicing</a></h3>
-        <p>Deterministic binary analysis paired with local white-box control gates.</p>
+        <p>Deterministic binary slicing with white-box gates.</p>
         <a class="learn-more" href="/{esc(r26['slug'])}/">Learn more &rsaquo;</a>
       </article>
     </div>
@@ -1759,10 +1754,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 
   <section class="dm-section" id="publications" aria-labelledby="pub-heading">
     <div class="dm-section-head">
-      <div>
-        <h2 id="pub-heading">Publications</h2>
-        <p class="dm-deck">Filter all {len(papers)} technical reports by discipline or search directly from the top bar.</p>
-      </div>
+      <h2 id="pub-heading">Publications</h2>
       <a class="btn-pill-outline" href="/llms-full.txt">Machine corpus (llms-full.txt)</a>
     </div>
     <div class="filter-pills" role="group" aria-label="Filter papers by discipline">
