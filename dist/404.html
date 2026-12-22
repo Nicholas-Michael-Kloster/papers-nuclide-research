@@ -9,49 +9,100 @@
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="/">NUCLIDE<span>.PAPERS</span></a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="/">All 40 Papers</a>
-      <a href="https://www.nuclide-research.com/">Nuclide Research</a>
-      <a href="https://www.nuclide-research.com/certifications">Certifications</a>
-      <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/sitemap.xml">Sitemap</a>
-    </nav>
+<header class="site-header">
+  <div class="header-top">
+    <a class="brand-mark" href="/">
+      <img class="brand-icon" src="/favicon.svg" alt="" width="24" height="24">
+      <span>Nuclide Research<span class="brand-doc-suffix"> Documentation</span></span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
+      <a class="header-search-pill" href="/"><span>Search</span><span class="kbd-hint">40</span></a>
+    </div>
   </div>
+  <nav class="header-subnav" aria-label="Primary navigation">
+    <a href="/">Papers</a>
+    <a href="https://www.nuclide-research.com/">Research</a>
+    <a href="https://www.nuclide-research.com/equations">Equations</a>
+    <a href="https://www.nuclide-research.com/ablation">Ablation</a>
+    <a href="https://www.nuclide-research.com/zoe">Zoe</a>
+    <a href="https://www.nuclide-research.com/ai-infra">AI Infra</a>
+    <a href="https://www.nuclide-research.com/evidence">Evidence</a>
+    <a href="https://www.nuclide-research.com/about">About</a>
+  </nav>
 </header>
 <main class="paper-wrap">
   <p class="eyebrow">HTTP 404</p>
   <h1>Document Not Found</h1>
   <p class="lead">The requested URL does not match a technical report slug in this archive.</p>
-  <div class="cta-row">
-    <a class="btn-primary" href="/">Browse All 40 Papers</a>
-    <a class="btn-secondary" href="https://www.nuclide-research.com/">Return to Nuclide Research</a>
+  <div class="pill-row-left">
+    <a class="btn-pill-dark" href="/">Browse All 40 Papers &rarr;</a>
+    <a class="btn-pill-light" href="https://www.nuclide-research.com/">Return to Nuclide Research</a>
   </div>
 </main>
 <footer class="footer">
-  <div class="footer-inner">
+  <div class="footer-grid">
     <div>
-      <strong>Nicholas Michael Kloster</strong> (Nick Kloster) - Founder &amp; Independent Researcher, Nuclide Research
+      <p class="footer-statement">Open computational research and verifiable systems</p>
+      <div>Published by Nuclide Research &middot; Zero items for sale, zero external CDNs.</div>
     </div>
-    <div class="footer-links">
-      <a href="https://www.nuclide-research.com/">www.nuclide-research.com</a>
-      <a href="https://www.nuclide-research.com/certifications">Certifications (126+)</a>
-      <a href="https://github.com/Nicholas-Michael-Kloster">GitHub (Nicholas-Michael-Kloster)</a>
-      <a href="https://medium.com/@zellkernel">Medium (@zellkernel)</a>
-      <a href="https://x.com/nicholasplus">X (@nicholasplus)</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/llms-full.txt">llms-full.txt</a>
-      <a href="mailto:research@nuclide-research.com">research@nuclide-research.com</a>
-      <a href="/.well-known/security.txt">security.txt</a>
+    <div class="footer-col">
+      <h4>Research</h4>
+      <ul>
+        <li><a href="/">All 40 Papers</a></li>
+        <li><a href="/cluster-bandpass-kkt-semantic-collapse/">Paper #40: Semantic Collapse</a></li>
+        <li><a href="https://www.nuclide-research.com/equations">17 Unified Equations</a></li>
+        <li><a href="https://www.nuclide-research.com/evidence">Cyber-Physical Evidence</a></li>
+      </ul>
     </div>
-    <div>
-      Open computational research repository (zero items for sale, zero external CDNs).
-      Invariants: <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code>.
+    <div class="footer-col">
+      <h4>Systems</h4>
+      <ul>
+        <li><a href="https://www.nuclide-research.com/ablation">Ablation Binary Analysis</a></li>
+        <li><a href="https://www.nuclide-research.com/zoe">Zoe Local Workspace</a></li>
+        <li><a href="https://www.nuclide-research.com/ai-infra">AI Infrastructure Atlas</a></li>
+        <li><a href="https://github.com/Nicholas-Michael-Kloster">GitHub Archive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Discovery</h4>
+      <ul>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/llms-full.txt">llms-full.txt</a></li>
+        <li><a href="/sitemap.xml">sitemap.xml</a></li>
+        <li><a href="https://www.nuclide-research.com/portfolio">Portfolio</a> &middot; <a href="https://www.nuclide-research.com/certifications">Certifications</a></li>
+        <li><a href="mailto:research@nuclide-research.com">research@nuclide-research.com</a></li>
+      </ul>
     </div>
   </div>
+  <div class="footer-bottom">
+    <span>Nuclide Research &middot; Author: Nicholas Michael Kloster &middot; <a href="/.well-known/security.txt">security.txt</a></span>
+    <span>Invariants: <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code></span>
+  </div>
 </footer>
+<script>
+(function() {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('nuclide-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('theme-toggle');
+  function syncIcon() {
+    if (!btn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark ? '&#9790;' : '&#9728;';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  syncIcon();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nuclide-theme', next); } catch (e) {}
+      syncIcon();
+    });
+  }
+})();
+</script>
 </body>
 </html>

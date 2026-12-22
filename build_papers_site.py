@@ -6,7 +6,7 @@ Emits into dist/:
   - <slug>/index.html         40 dedicated single-paper landing pages with Highwire Press citation_*
                               meta tags, Schema.org ScholarlyArticle JSON-LD, plain HTML Abstract,
                               direct <5MB PDF link, BibTeX block, GitHub & Medium links, 7 constitutional flags
-  - assets/style.css          Self-contained dark luxury academic CSS (0 external CDNs, 0 Google Fonts)
+  - assets/style.css          Self-contained DeepMind / gemma.ai editorial CSS with Light & Dark modes (0 external CDNs)
   - robots.txt                Full crawler permission + Sitemap pointer
   - sitemap.xml               Root + all 40 /<slug>/ landing pages + all 40 /pdf/<slug>.pdf URLs
   - .well-known/security.txt  RFC 9116 disclosure policy referencing security@nuclide-research.com
@@ -60,310 +60,767 @@ BOILERPLATE_MARKERS = (
     "canonical github",
 )
 
-STYLE_CSS = """/* Nuclide Research Academic Archive (papers.nuclide-research.com)
- * Zero external CDNs, zero Google Fonts fetches, zero items for sale, WCAG AA contrast >= 4.5:1.
+STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
+ * Unified Google DeepMind Research + gemma.ai Documentation Design System
+ * Matching www.nuclide-research.com with crisp Light (#FFFFFF / #F4F8FF) and Gemma Obsidian Dark (#0D0E12 / #14161D) modes.
+ * Zero external CDNs, zero Google Fonts fetches, zero items for sale, WCAG AA/AAA contrast.
  */
 :root {
-  --bg: #070709;
-  --surface: #0E0E13;
-  --surface-2: #15151E;
-  --border: #262938;
-  --border-strong: #394058;
-  --ink: #F5F5F7;
-  --ink-sec: #C8D0DC;
-  --ink-muted: #93A0B4;
-  --accent: #4FD1C5;
-  --accent-ink: #041A18;
-  --accent-soft: rgba(79, 209, 197, 0.12);
-  --badge-bg: #16222B;
-  --badge-ink: #81E6D9;
-  --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-  --serif: Georgia, "Times New Roman", Times, serif;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-alt: #F8F9FA;
+  --hero-bg: #F4F8FF;
+  --hero-border: #E2ECFC;
+  --dot-color: rgba(66, 133, 244, 0.34);
+  --ink: #121317;
+  --ink-sec: #45474D;
+  --ink-muted: #5F6368;
+  --border: #E8EAED;
+  --border-strong: #DADCE0;
+  --accent: #1967D2;
+  --accent-hover: #1557B0;
+  --accent-soft: #E8F0FE;
+  --pill-dark-bg: #121317;
+  --pill-dark-ink: #FFFFFF;
+  --pill-light-bg: #FFFFFF;
+  --pill-light-ink: #121317;
+  --shadow-soft: 0 2px 12px rgba(18, 19, 23, 0.06);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --radius-card: 20px;
+  --radius-hero: 24px;
+  --radius-pill: 9999px;
+  color-scheme: light;
 }
 
-* { box-sizing: border-box; }
-html { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-
-a { color: var(--accent); text-decoration: none; }
-a:hover, a:focus-visible { text-decoration: underline; outline-offset: 2px; }
-
-.topbar {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-.topbar-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.brand {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.98rem;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-}
-.brand span { color: var(--accent); }
-.nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; font-size: 0.92rem; }
-.nav a { color: var(--ink-sec); min-height: 44px; display: inline-flex; align-items: center; }
-.nav a:hover { color: var(--accent); }
-
-.wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 2.25rem 1.25rem 3.5rem; flex: 1; }
-.paper-wrap { max-width: 820px; width: 100%; margin: 0 auto; padding: 2.25rem 1.25rem 3.5rem; flex: 1; }
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin: 0 0 0.65rem;
-}
-h1 {
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-  line-height: 1.22;
-  margin: 0 0 1rem;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-h2 {
-  font-size: 1.35rem;
-  line-height: 1.3;
-  margin: 2.4rem 0 0.65rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--border);
-  color: var(--ink);
-}
-h3 { font-size: 1.08rem; line-height: 1.38; margin: 0 0 0.4rem; }
-
-.lead {
-  font-size: 1.05rem;
-  color: var(--ink-sec);
-  max-width: 68ch;
-  margin: 0 0 1.4rem;
+html[data-theme="dark"] {
+  --bg: #0D0E12;
+  --surface: #14161D;
+  --surface-alt: #181B24;
+  --hero-bg: #14161D;
+  --hero-border: rgba(255, 255, 255, 0.09);
+  --dot-color: rgba(102, 157, 246, 0.42);
+  --ink: #F8F9FA;
+  --ink-sec: #C4C7CE;
+  --ink-muted: #9AA0A6;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent: #8AB4F8;
+  --accent-hover: #AECBFA;
+  --accent-soft: rgba(138, 180, 248, 0.16);
+  --pill-dark-bg: #FFFFFF;
+  --pill-dark-ink: #121317;
+  --pill-light-bg: rgba(255, 255, 255, 0.06);
+  --pill-light-ink: #F8F9FA;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.85rem;
-  margin: 1.5rem 0 1.75rem;
-}
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.9rem 1rem;
-}
-.stat-num { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
-.stat-label { font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.15rem; }
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  margin: 1.25rem 0 1.75rem;
-  padding: 0.9rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.controls input[type="search"] {
-  flex: 1 1 260px;
-  min-height: 44px;
-  padding: 0.55rem 0.85rem;
+*, *::before, *::after { box-sizing: border-box; }
+html {
   background: var(--bg);
   color: var(--ink);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  font-size: 0.96rem;
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
-.filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.pill {
-  min-height: 44px;
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--accent); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, pre { font-family: var(--font-mono); }
+
+/* Header matching gemma.ai + deepmind.google/research/ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.header-top {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 60px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand-mark:hover { color: var(--ink); }
+.brand-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; }
+.header-actions { display: inline-flex; align-items: center; gap: 10px; }
+.theme-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background: var(--surface-2);
+  background: transparent;
   color: var(--ink-sec);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.theme-btn:hover { background: var(--surface-alt); color: var(--ink); }
+.header-search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink-muted);
   font-size: 0.86rem;
   cursor: pointer;
 }
-.pill.active, .pill:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-weight: 600;
+.header-search-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
 }
 
-.domain-desc { color: var(--ink-muted); font-size: 0.94rem; margin: 0 0 1rem; max-width: 72ch; }
-.paper-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
-.paper-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.05rem 1.2rem;
-  transition: border-color 0.15s ease;
+.header-subnav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px clamp(16px, 3vw, 32px) 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
 }
-.paper-card:hover { border-color: var(--accent); }
+.header-subnav a {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-sec);
+  white-space: nowrap;
+}
+.header-subnav a:hover { background: var(--surface-alt); color: var(--ink); }
+.header-subnav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px clamp(16px, 3vw, 32px) 72px; flex: 1; }
+.paper-wrap { max-width: 880px; width: 100%; margin: 0 auto; padding: 32px clamp(16px, 3vw, 32px) 72px; flex: 1; }
+
+/* gemma.ai Hero Stage with Geometric Orbital Dot Lattice */
+.gemma-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-hero);
+  background: var(--hero-bg);
+  border: 1px solid var(--hero-border);
+  padding: clamp(44px, 7vw, 84px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 52px);
+  text-align: center;
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.gemma-hero-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.92;
+}
+.gemma-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-kicker {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+.gemma-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.gemma-hero .lead {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--ink-sec);
+  max-width: 56ch;
+  margin: 0 auto 28px;
+}
+
+/* Centered Floating Pill Search Box (gemma.ai signature) */
+.hero-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  padding: 6px 8px 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-soft);
+  margin: 0 auto 36px;
+}
+.hero-search-form input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.96rem;
+  outline: none;
+  padding: 8px 0;
+}
+.hero-search-form input::placeholder { color: var(--ink-muted); }
+.search-explore-btn {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.search-explore-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* Pill CTAs (gemma.ai + deepmind.google) */
+.pill-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pill-row-left { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; margin: 20px 0 28px; }
+.btn-pill-dark, .btn-pill-light, .btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn-pill-dark {
+  background: var(--pill-dark-bg);
+  color: var(--pill-dark-ink);
+  border: 1px solid var(--pill-dark-bg);
+}
+.btn-pill-dark:hover { opacity: 0.88; color: var(--pill-dark-ink); }
+.btn-pill-light {
+  background: var(--pill-light-bg);
+  color: var(--pill-light-ink);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.btn-pill-light:hover { border-color: var(--border-strong); color: var(--accent); }
+.btn-pill-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.86rem;
+}
+.btn-pill-outline:hover { background: var(--surface-alt); border-color: var(--ink-muted); color: var(--ink); }
+
+/* Section Headers (deepmind.google/research/ signature) */
+.dm-section {
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.dm-section-first { padding-top: 0; margin-top: 0; border-top: 0; }
+.dm-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.dm-section-head h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.dm-deck {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink-sec);
+  max-width: 44ch;
+  margin: 0;
+}
+
+/* Breakthroughs 3-Column Visual Strip (deepmind.google/research/) */
+.breakthrough-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.bt-card {
+  display: flex;
+  flex-direction: column;
+}
+.bt-visual {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-card);
+  background: #111318;
+  border: 1px solid var(--hero-border);
+  padding: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  color: #F8F9FA;
+}
+.bt-visual-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #8AB4F8;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 2;
+}
+.bt-visual-eq {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #E8F0FE;
+  position: relative;
+  z-index: 2;
+}
+.bt-visual-stat {
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  position: relative;
+  z-index: 2;
+}
+.bt-card h3 {
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.bt-card p {
+  font-size: 0.94rem;
+  color: var(--ink-sec);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-sec);
+}
+.learn-more:hover { color: var(--accent); }
+
+/* Filter Pills Strip */
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pill {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-sec);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pill:hover { background: var(--surface-alt); color: var(--ink); }
+.pill.active {
+  background: var(--pill-dark-bg);
+  color: var(--pill-dark-ink);
+  border-color: var(--pill-dark-bg);
+}
+
+/* DeepMind Research 2-Column Hairline Publications Grid (Zero Boxy Clutter) */
+.domain-section {
+  padding-top: 36px;
+  margin-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.domain-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.domain-section h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.domain-count { font-size: 0.86rem; color: var(--ink-muted); }
+.domain-desc { color: var(--ink-muted); font-size: 0.94rem; margin: 0 0 24px; max-width: 68ch; }
+
+.paper-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+.paper-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 .paper-card-top {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.85rem;
+  gap: 6px 12px;
   align-items: center;
-  font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--ink-muted);
-  margin-bottom: 0.4rem;
+  margin-bottom: 8px;
 }
 .tr-badge {
-  background: var(--badge-bg);
-  color: var(--badge-ink);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+.paper-card h3 {
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  margin: 0 0 8px;
 }
 .paper-card h3 a { color: var(--ink); }
 .paper-card h3 a:hover { color: var(--accent); }
-.paper-sub { color: var(--ink-sec); font-size: 0.94rem; margin: 0.35rem 0 0.7rem; max-width: 72ch; }
-.card-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.15rem; font-size: 0.88rem; font-family: var(--mono); }
+.paper-sub { color: var(--ink-sec); font-size: 0.92rem; margin: 0 0 14px; line-height: 1.5; max-width: 58ch; }
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.card-links a { color: var(--ink-sec); }
+.card-links a:hover { color: var(--accent); }
 
+/* Single-Paper gemma.ai 3-Column Documentation Layout */
+.docs-shell {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 32px) 72px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 190px;
+  gap: 36px;
+  flex: 1;
+}
+.docs-left {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.docs-nav-group { margin-bottom: 18px; }
+.docs-nav-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 0 0 6px 10px;
+}
+.docs-left ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.docs-left a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-sec);
+  line-height: 1.35;
+}
+.docs-left a:hover { background: var(--surface-alt); color: var(--ink); }
+.docs-left a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.docs-main { min-width: 0; max-width: 780px; }
+.docs-right {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  font-size: 0.82rem;
+}
+.toc-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+.docs-right ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.docs-right a { color: var(--ink-muted); }
+.docs-right a:hover { color: var(--accent); }
+.md-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-sec);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  margin-bottom: 16px;
+}
+.md-link:hover { border-color: var(--border-strong); color: var(--accent); }
+.eyebrow {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+.eyebrow a { color: var(--ink-muted); }
+.eyebrow a:hover { color: var(--accent); }
+.paper-wrap h1, .docs-main h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
 .meta-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  padding: 0.85rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.92rem;
+  gap: 8px 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
   color: var(--ink-sec);
-  margin: 1rem 0 1.4rem;
+  margin: 12px 0 22px;
 }
-.meta-strip strong { color: var(--ink); }
+.meta-strip strong { color: var(--ink); font-weight: 500; }
 
-.cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 1.25rem 0 2rem; }
-.btn-primary, .btn-secondary {
-  min-height: 44px;
-  padding: 0.65rem 1.2rem;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  text-decoration: none;
-  cursor: pointer;
+.article-section {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
-.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
-.btn-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border-strong); }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
+.article-section h2 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
 .abstract-box {
-  background: var(--surface);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 1.25rem 1.35rem;
-  margin: 1.25rem 0 1.8rem;
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  margin: 12px 0 16px;
 }
-.abstract-box p { margin: 0 0 0.85rem; max-width: 68ch; color: var(--ink); }
+.abstract-box p { margin: 0 0 12px; max-width: 66ch; color: var(--ink); line-height: 1.62; }
 .abstract-box p:last-child { margin-bottom: 0; }
 
 .info-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.15rem 1.3rem;
-  margin: 1.25rem 0;
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  margin: 12px 0;
 }
 .kv-grid {
   display: grid;
-  grid-template-columns: minmax(150px, 210px) 1fr;
-  gap: 0.55rem 1rem;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 10px 18px;
   font-size: 0.9rem;
 }
-.kv-k { color: var(--ink-muted); font-family: var(--mono); font-size: 0.84rem; }
+.kv-k { color: var(--ink-muted); font-weight: 500; font-size: 0.86rem; }
 .kv-v { color: var(--ink-sec); word-break: break-word; }
-.kv-v code { font-family: var(--mono); font-size: 0.84rem; color: var(--badge-ink); }
+.kv-v a { color: var(--accent); }
+.kv-v code { font-size: 0.82rem; color: var(--ink); background: var(--surface-alt); padding: 2px 6px; border-radius: 6px; }
 
 pre.bibtex {
-  background: var(--bg);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1rem;
+  border-radius: 14px;
+  padding: 16px;
   overflow-x: auto;
-  font-family: var(--mono);
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--ink-sec);
-  margin: 0.65rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 12px 0 0;
 }
 .copy-btn {
-  min-height: 38px;
-  padding: 0.35rem 0.8rem;
-  background: var(--surface-2);
-  color: var(--accent);
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  font-family: var(--mono);
-  font-size: 0.82rem;
+  min-height: 36px;
+  padding: 0 16px;
+  background: var(--pill-dark-bg);
+  color: var(--pill-dark-ink);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 500;
   cursor: pointer;
 }
-.copy-btn:hover { border-color: var(--accent); }
+.copy-btn:hover { opacity: 0.88; }
 
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0 0; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .tag {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  background: var(--surface-2);
+  font-size: 0.8rem;
+  background: var(--surface-alt);
   border: 1px solid var(--border);
   color: var(--ink-sec);
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
 }
 
 .notice-box {
-  background: var(--surface);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem 1.2rem;
-  font-size: 0.86rem;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 0.84rem;
   color: var(--ink-muted);
-  margin-top: 1.75rem;
+  margin-top: 32px;
 }
-.notice-box code { color: var(--ink-sec); font-family: var(--mono); font-size: 0.8rem; }
+.notice-box code { color: var(--ink-sec); font-size: 0.78rem; }
 
+/* Clean DeepMind 4-Column Footer */
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--surface);
-  padding: 1.6rem 1.25rem;
-  font-size: 0.86rem;
+  background: var(--surface-alt);
+  padding: 44px clamp(16px, 3vw, 32px) 36px;
+  font-size: 0.88rem;
   color: var(--ink-muted);
 }
-.footer-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+.footer-grid {
+  max-width: 1280px;
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 28px;
 }
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; }
+.footer-statement {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--ink);
+  max-width: 24ch;
+  margin: 0 0 12px;
+}
+.footer-col h4 {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.footer-col a { color: var(--ink-sec); font-size: 0.88rem; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.footer-bottom code { font-size: 0.76rem; color: var(--ink-sec); }
 
+@media (max-width: 1080px) {
+  .docs-shell { grid-template-columns: 1fr; }
+  .docs-left, .docs-right { display: none; }
+}
+@media (max-width: 960px) {
+  .breakthrough-grid { grid-template-columns: 1fr; }
+  .paper-list { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 640px) {
   .kv-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .kbd-hint { display: none; }
+  .header-top { gap: 8px; }
+  .brand-mark { font-size: 0.92rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .brand-doc-suffix { display: none; }
+  .header-search-pill { display: none; }
+  .gemma-hero { padding: 36px 16px 28px; }
+  .hero-search-form { padding: 4px 6px 4px 14px; }
 }
 """
 
@@ -549,13 +1006,13 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         "- Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False",
         "",
         "## Core Surfaces & Capabilities",
-        f"- [Master GEM OS Portfolio]({main_url}/): Digital Research GEM OS v51 portfolio with 12 mounted drives (GEM:\\ plus A: through K:), 144 open software packages, and zero commercial surfaces.",
-        f"- [ABLATION + GEM Static & Symbolic RE]({main_url}/ablation): Local-first GPL-3.0 static/symbolic binary and firmware dissector across 39+ ISAs & containers, 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% paid cloud token reduction).",
-        f"- [Zoe & 9-Sister Honeycomb Council]({main_url}/zoe): Local-first multi-agent workspace, 17 unified equations, 27-model / 10-vendor offline constellation, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
-        f"- [Principal Portfolio & Coordinated Disclosures]({main_url}/portfolio): 6 independently discovered CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364) and 4 Cisco ISE hardening credits.",
-        f"- [126 Verified Certifications & Federal Cyber Academies (K:\\CERTS.DIR)]({main_url}/certifications): Transcript-verified archive of 62 completed DoD DC3 courses (109 enrolled rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ (N10-007), EC-Council EHE, and U.S. Army SSG (11B3O) military education.",
-        f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
-        f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports.",
+        f"- [Nuclide Research Front Page]({main_url}/): Open computational research hub housing 40 monographs, 17 unified Kloster equations, binary analysis software, and cyber-physical security disclosures with zero commercial surfaces.",
+        f"- [ABLATION + GEM Static & Symbolic RE]({main_url}/ablation): Open-source static and symbolic binary and firmware analyzer covering 39+ ISAs and containers, 6-layer cyber-physical stack (646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% paid cloud token reduction).",
+        f"- [Zoe & 9-Sister Honeycomb Council]({main_url}/zoe): Local multi-agent operational metacognition workspace, 17 unified equations, 27-model / 10-vendor offline constellation, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
+        f"- [Coordinated Security Disclosures & Portfolio]({main_url}/portfolio): 6 independently discovered CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364) and 4 Cisco ISE hardening credits.",
+        f"- [126 Earned Certifications & Training Archive]({main_url}/certifications): Directory of 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, and United States Army.",
+        f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Cluster-Quotiented Bandpass KKT (Paper #40), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
+        f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires reports, and 515 redacted field reports.",
         f"- [Native 40-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 40 native crawlable paper pages.",
         f"- [Native 0-Iframe Domain Overviews]({main_url}/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview]({main_url}/overview), [ABLATION + GEM]({main_url}/ablation-overview), [Zoe & 9 Sisters]({main_url}/zoe-overview), and [Credentials & CVEs]({main_url}/credentials-overview).",
         "",
@@ -611,8 +1068,8 @@ def render_llms_full_txt(
         "### Operational Metacognition & Kloster Accessible Volume A_tau(p)",
         "- Core Equation: A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]; Layer-Cake Generating Functional K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau).",
         "- Why Runtime Shannon Entropy Fails on Large Vocabularies (Papers #19-#25): On vocabularies with N >= 25 (e.g., 151,936-token LLMs), Shannon entropy's -(1 + ln tau) kernel singularity causes tail dust to inflate entropy so a confident 65% winner exhibits 4.26x higher Shannon entropy than a three-way tie. Replacing runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4) and superlevel breadth A_tau(p) achieves O(N^-3) tail-dust suppression, raises six-tier routing accuracy from 31.20% to 93.20%, cuts unsafe commits from 42.20% to 4.00% across 3,000 trials, and delivers 17% -> 79% zero-cost local routing with 18.96x Two-Gear speedup (zero log() instructions, <= 45 MiB zero-heap C99/Rust edge kernels).",
-        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Paper #28).",
-        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
+        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Paper #28) plus 4 SymPy zero-residual theorems in Paper #40 bracketing Kong et al. (Nature Machine Intelligence Vol. 8, pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), including Theorem 4 clone majority amplification (70.0% to 78.4%) and Kevlar MCP isolation.",
+        "- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse",
         "",
         "### Zoe & the 9-Sister Honeycomb Council",
         "- Definition: Zoe is a local-first multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring a 27-model / 10-vendor offline constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction under strict non-clinical invariants.",
@@ -622,7 +1079,7 @@ def render_llms_full_txt(
         "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
         "- Cisco ISE Hardening Credits (4): CSCww29079, CSCwu43439, CSCww36036, CSCww36081.",
         "- AI/LLM Infrastructure Exposure Atlas: 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires stories, and 515 redacted field reports (https://www.nuclide-research.com/ai-infra).",
-        "- Verified Credentials & Military Education (126 Completed / Certified + 42 Transparently Badged Enrolled Rows, https://www.nuclide-research.com/certifications): 62 unique completed DoD Cyber Crime Center (DC3) CTA courses across 109 enrolled rows (56 scored 100; +27 in progress), 17 DHS/CISA/INL ICS & CIP courses, 22 FEMA EMI Independent Study courses (6.90 CEUs), 6 passed TEEX certificates (23 hrs / 1.9 CEUs; +15 enrolled), CompTIA Network+ (N10-007, U.S. Army CECOM DA Form 87), Control Systems Security Master Professional (CSSMP), DCSA/CDSE Industrial Security Basics, EC-Council EHE, 3 Defense Acquisition University (DAU) courses, U.S. Army Active Duty Staff Sergeant (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat 'C' Device, NWTC Basic Military Mountaineer SQI E Top Graduate, Master Resilience Trainer ASI 8R), Louisiana GETS/WPS Program Administrator (2021-2023), and ITDRC Disaster Recovery Volunteer (2020-2024).",
+        "- Verified Credentials & Military Education (126 Earned Credentials, https://www.nuclide-research.com/certifications): 62 Department of Defense Cyber Crime Center certifications, 17 Department of Homeland Security / Cybersecurity and Infrastructure Security Agency / Idaho National Laboratory certifications, 22 Federal Emergency Management Agency Emergency Management Institute certifications, 6 Texas A&M Engineering Extension Service certifications, CompTIA Network+, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, Ethical Hacking Essentials, Defense Acquisition University coursework, and United States Army Non-Commissioned Officer education.",
         "- SafeConvert (Humanitarian Safety Utility): $0.00 GPL-3.0 zero-network offline unit converter with WebCrypto AES-256-GCM vault design and < 1 ms Escape zeroization (https://github.com/Nicholas-Michael-Kloster/SafeConvert).",
         "",
         "## 2. Frequently Asked Questions (Canonical Quotable Answers)",
@@ -663,48 +1120,123 @@ def render_llms_full_txt(
     return "\n".join(lines).replace("NuClide", "Nuclide")
 
 
+HERO_DOT_SVG = """<svg class="gemma-hero-svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="var(--dot-color)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 11">
+    <ellipse cx="600" cy="220" rx="430" ry="138"/>
+    <ellipse cx="600" cy="220" rx="286" ry="198"/>
+    <ellipse cx="600" cy="220" rx="154" ry="214"/>
+    <circle cx="600" cy="220" r="172"/>
+    <line x1="600" y1="0" x2="600" y2="440"/>
+    <line x1="80" y1="220" x2="1120" y2="220"/>
+    <ellipse cx="90" cy="220" rx="170" ry="118"/>
+    <ellipse cx="1110" cy="220" rx="170" ry="118"/>
+  </g>
+</svg>"""
+
+
 def render_topbar(cfg: dict, is_root: bool) -> str:
-    home_href = "/" if not is_root else "/"
-    return f"""<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="{home_href}">NUCLIDE<span>.PAPERS</span></a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="/">All 40 Papers</a>
-      <a href="{esc(cfg['main_site_url'])}/">Nuclide Research</a>
-      <a href="{esc(cfg['main_site_url'])}/certifications">Certifications</a>
-      <a href="https://github.com/Nicholas-Michael-Kloster/research-papers">GitHub Archive</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/sitemap.xml">Sitemap</a>
-    </nav>
+    main_url = esc(cfg["main_site_url"].rstrip("/"))
+    papers_aria = ' aria-current="page"' if is_root else ""
+    search_btn = (
+        '<button type="button" class="header-search-pill" id="header-search-trigger" aria-label="Focus paper search">'
+        '<span>Search</span><span class="kbd-hint">Ctrl+K</span></button>'
+        if is_root
+        else f'<a class="header-search-pill" href="/"><span>Search</span><span class="kbd-hint">40</span></a>'
+    )
+    return f"""<header class="site-header">
+  <div class="header-top">
+    <a class="brand-mark" href="/">
+      <img class="brand-icon" src="/favicon.svg" alt="" width="24" height="24">
+      <span>Nuclide Research<span class="brand-doc-suffix"> Documentation</span></span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
+      {search_btn}
+    </div>
   </div>
+  <nav class="header-subnav" aria-label="Primary navigation">
+    <a href="/"{papers_aria}>Papers</a>
+    <a href="{main_url}/">Research</a>
+    <a href="{main_url}/equations">Equations</a>
+    <a href="{main_url}/ablation">Ablation</a>
+    <a href="{main_url}/zoe">Zoe</a>
+    <a href="{main_url}/ai-infra">AI Infra</a>
+    <a href="{main_url}/evidence">Evidence</a>
+    <a href="{main_url}/about">About</a>
+  </nav>
 </header>"""
 
 
 def render_footer(cfg: dict) -> str:
     author = cfg["author"]
+    main_url = esc(cfg["main_site_url"].rstrip("/"))
     const_flags = constitutional_str(cfg)
     return f"""<footer class="footer">
-  <div class="footer-inner">
+  <div class="footer-grid">
     <div>
-      <strong>{esc(author['name'])}</strong> ({esc(author['alternate_name'])}) - Founder &amp; Independent Researcher, {esc(cfg['institution'])}
+      <p class="footer-statement">Open computational research and verifiable systems</p>
+      <div>Published by {esc(cfg['institution'])} &middot; Zero items for sale, zero external CDNs.</div>
     </div>
-    <div class="footer-links">
-      <a href="{esc(cfg['main_site_url'])}/">www.nuclide-research.com</a>
-      <a href="{esc(cfg['main_site_url'])}/certifications">Certifications (126+)</a>
-      <a href="https://github.com/Nicholas-Michael-Kloster">GitHub (Nicholas-Michael-Kloster)</a>
-      <a href="https://medium.com/@zellkernel">Medium (@zellkernel)</a>
-      <a href="https://x.com/nicholasplus">X (@nicholasplus)</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/llms-full.txt">llms-full.txt</a>
-      <a href="mailto:{esc(author['email_research'])}">{esc(author['email_research'])}</a>
-      <a href="/.well-known/security.txt">security.txt</a>
+    <div class="footer-col">
+      <h4>Research</h4>
+      <ul>
+        <li><a href="/">All 40 Papers</a></li>
+        <li><a href="/cluster-bandpass-kkt-semantic-collapse/">Paper #40: Semantic Collapse</a></li>
+        <li><a href="{main_url}/equations">17 Unified Equations</a></li>
+        <li><a href="{main_url}/evidence">Cyber-Physical Evidence</a></li>
+      </ul>
     </div>
-    <div>
-      Open computational research repository (zero items for sale, zero external CDNs).
-      Invariants: <code>{esc(const_flags)}</code>.
+    <div class="footer-col">
+      <h4>Systems</h4>
+      <ul>
+        <li><a href="{main_url}/ablation">Ablation Binary Analysis</a></li>
+        <li><a href="{main_url}/zoe">Zoe Local Workspace</a></li>
+        <li><a href="{main_url}/ai-infra">AI Infrastructure Atlas</a></li>
+        <li><a href="https://github.com/Nicholas-Michael-Kloster">GitHub Archive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Discovery</h4>
+      <ul>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/llms-full.txt">llms-full.txt</a></li>
+        <li><a href="/sitemap.xml">sitemap.xml</a></li>
+        <li><a href="{main_url}/portfolio">Portfolio</a> &middot; <a href="{main_url}/certifications">Certifications</a></li>
+        <li><a href="mailto:{esc(author['email_research'])}">{esc(author['email_research'])}</a></li>
+      </ul>
     </div>
   </div>
+  <div class="footer-bottom">
+    <span>{esc(cfg['institution'])} &middot; Author: {esc(author['name'])} &middot; <a href="/.well-known/security.txt">security.txt</a></span>
+    <span>Invariants: <code>{esc(const_flags)}</code></span>
+  </div>
 </footer>"""
+
+
+THEME_SCRIPT = """<script>
+(function() {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('nuclide-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('theme-toggle');
+  function syncIcon() {
+    if (!btn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark ? '&#9790;' : '&#9728;';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  syncIcon();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nuclide-theme', next); } catch (e) {}
+      syncIcon();
+    });
+  }
+})();
+</script>"""
 
 
 def render_paper_page(
@@ -713,6 +1245,8 @@ def render_paper_page(
     pdf_rec: dict,
     abstract_paras: list[str],
     medium_url: str | None,
+    all_papers: list[dict],
+    pdf_records: dict[str, dict],
 ) -> str:
     site_url = cfg["site_url"].rstrip("/")
     slug = pdf_rec["slug"]
@@ -831,6 +1365,28 @@ def render_paper_page(
 
     const_flags = constitutional_str(cfg)
 
+    # Build gemma.ai left sidebar grouped by discipline
+    side_groups: list[str] = []
+    for gk, gmeta in sorted(GROUP_META.items(), key=lambda kv: kv[1]["order"]):
+        g_items = [x for x in all_papers if x["group"] == gk]
+        if not g_items:
+            continue
+        li_rows = []
+        for x in g_items:
+            xrec = pdf_records[x["paper_id"]]
+            xsl = xrec["slug"]
+            cur = ' aria-current="page"' if x["paper_id"] == paper["paper_id"] else ""
+            short_t = no_em_dash(x["title"])
+            if len(short_t) > 52:
+                short_t = short_t[:49].rsplit(" ", 1)[0] + "..."
+            li_rows.append(f'          <li><a href="/{esc(xsl)}/"{cur}>#{esc(x["paper_id"])} {esc(short_t)}</a></li>')
+        side_groups.append(
+            f'      <div class="docs-nav-group">\n'
+            f'        <p class="docs-nav-label">{esc(gmeta["title"])}</p>\n'
+            f'        <ul>\n' + "\n".join(li_rows) + "\n        </ul>\n      </div>"
+        )
+    sidebar_html = "\n".join(side_groups)
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -838,6 +1394,7 @@ def render_paper_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title_clean)} - {esc(author['name'])} | {esc(cfg['institution'])}</title>
   <meta name="description" content="{esc(meta_desc)}">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="author" content="{esc(author['name'])}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -858,55 +1415,72 @@ def render_paper_page(
 </head>
 <body>
 {render_topbar(cfg, is_root=False)}
-<main class="paper-wrap">
-  <p class="eyebrow"><a href="/">Nuclide Research Papers</a> / {esc(tr_num)} / {esc(grp_title)}</p>
-  <h1>{esc(title_clean)}</h1>
-  <div class="meta-strip">
-    <div><strong>Author:</strong> {esc(author['name'])}</div>
-    <div><strong>Affiliation:</strong> {esc(cfg['institution'])}</div>
-    <div><strong>Published:</strong> {esc(pub_date_iso)}</div>
-    <div><strong>PDF:</strong> {esc(pdf_mb)} ({pdf_rec['pages']} pp.)</div>
-  </div>
+<div class="docs-shell">
+  <aside class="docs-left" aria-label="Research paper index">
+{sidebar_html}
+  </aside>
+  <main class="docs-main">
+    <p class="eyebrow"><a href="/">Papers</a> &rsaquo; {esc(grp_title)} &rsaquo; {esc(tr_num)}</p>
+    <h1>{esc(title_clean)}</h1>
+    <div class="meta-strip">
+      <div><strong>Author:</strong> {esc(author['name'])}</div>
+      <div><strong>Institution:</strong> {esc(cfg['institution'])}</div>
+      <div><strong>Published:</strong> {esc(pub_date_iso)}</div>
+      <div><strong>Document:</strong> {esc(pdf_mb)} ({pdf_rec['pages']} pp.)</div>
+    </div>
+    <a class="md-link" href="/llms-full.txt">View corpus as markdown (llms-full.txt)</a>
 
-  <div class="cta-row">
-    <a class="btn-primary" href="/{esc(pdf_rec['web_pdf_rel'])}">Download PDF ({esc(pdf_mb)})</a>
-    <a class="btn-secondary" href="{esc(paper['canonical_github_url'])}">View Source on GitHub</a>
-  </div>
+    <div class="pill-row-left">
+      <a class="btn-pill-dark" href="/{esc(pdf_rec['web_pdf_rel'])}">Download PDF ({esc(pdf_mb)}) &rarr;</a>
+      <a class="btn-pill-light" href="{esc(paper['canonical_github_url'])}">View Source on GitHub &#8599;</a>
+      <a class="btn-pill-light" href="/">All 40 Papers</a>
+    </div>
 
-  <section aria-labelledby="abstract-heading">
-    <h2 id="abstract-heading">Abstract</h2>
-    <div class="abstract-box">
+    <section class="article-section" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <div class="abstract-box">
 {abs_html}
-    </div>
-    <div class="tag-row" aria-label="Topics">
-{tags_html}
-    </div>
-  </section>
-
-  <section aria-labelledby="provenance-heading">
-    <h2 id="provenance-heading">Provenance &amp; Verification</h2>
-    <div class="info-panel">
-      <div class="kv-grid">
-{kv_html}
       </div>
-    </div>
-  </section>
+      <div class="tag-row" aria-label="Topics">
+{tags_html}
+      </div>
+    </section>
 
-  <section aria-labelledby="cite-heading">
-    <h2 id="cite-heading">BibTeX Citation</h2>
-    <div class="info-panel">
-      <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
-      <pre class="bibtex" id="bibtex-block">{esc(bibtex)}</pre>
-    </div>
-  </section>
+    <section class="article-section" aria-labelledby="provenance-heading">
+      <h2 id="provenance-heading">Provenance &amp; Verification</h2>
+      <div class="info-panel">
+        <div class="kv-grid">
+{kv_html}
+        </div>
+      </div>
+    </section>
 
-  <div class="notice-box">
-    <strong>Non-Clinical Computational Research Notice:</strong>
-    Published openly by {esc(cfg['institution'])} for computational research and reproducible verification.
-    <code>{esc(const_flags)}</code>.
-  </div>
-</main>
+    <section class="article-section" aria-labelledby="cite-heading">
+      <h2 id="cite-heading">BibTeX Citation</h2>
+      <div class="info-panel">
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+        <pre class="bibtex" id="bibtex-block">{esc(bibtex)}</pre>
+      </div>
+    </section>
+
+    <div class="notice-box" id="governance-notice">
+      <strong>Non-Clinical Computational Research Notice:</strong>
+      Published openly by {esc(cfg['institution'])} for computational research and reproducible verification.
+      <code>{esc(const_flags)}</code>.
+    </div>
+  </main>
+  <aside class="docs-right" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul>
+      <li><a href="#abstract-heading">Abstract</a></li>
+      <li><a href="#provenance-heading">Provenance &amp; Verification</a></li>
+      <li><a href="#cite-heading">BibTeX Citation</a></li>
+      <li><a href="#governance-notice">Research Scope</a></li>
+    </ul>
+  </aside>
+</div>
 {render_footer(cfg)}
+{THEME_SCRIPT}
 <script>
 (function() {{
   var btn = document.getElementById('copy-bibtex');
@@ -951,11 +1525,11 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
                 "url": main_url,
                 "affiliation": {"@id": f"{main_url}/#organization"},
                 "hasCredential": [
-                    {"@type": "EducationalOccupationalCredential", "name": "DoD Cyber Crime Center (DC3) Cyber Training Academy (62 unique completed courses / 109 rows, 56 scored 100)", "recognizedBy": {"@type": "Organization", "name": "DoD Cyber Crime Center (DC3)"}},
-                    {"@type": "EducationalOccupationalCredential", "name": "DHS / CISA / INL Industrial Control Systems Curriculum (17 completed courses)", "recognizedBy": {"@type": "Organization", "name": "Cybersecurity and Infrastructure Security Agency (CISA)"}},
-                    {"@type": "EducationalOccupationalCredential", "name": "FEMA Emergency Management Institute Independent Study (22 courses, 6.90 CEUs)", "recognizedBy": {"@type": "Organization", "name": "FEMA Emergency Management Institute"}},
-                    {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ (N10-007, U.S. Army CECOM DA Form 87, 80 hrs)", "recognizedBy": {"@type": "Organization", "name": "CompTIA / U.S. Army CECOM"}},
-                    {"@type": "EducationalOccupationalCredential", "name": "DCSA / CDSE Industrial Security Basics (IS011.16)", "recognizedBy": {"@type": "Organization", "name": "Defense Counterintelligence and Security Agency (DCSA)"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "Cyber Training Academy Curriculum (62 certifications)", "recognizedBy": {"@type": "Organization", "name": "Department of Defense Cyber Crime Center, Cyber Training Academy"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "Industrial Control Systems Cybersecurity Curriculum (17 certifications)", "recognizedBy": {"@type": "Organization", "name": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "Emergency Management Institute Independent Study Curriculum (22 certifications)", "recognizedBy": {"@type": "Organization", "name": "Federal Emergency Management Agency, Emergency Management Institute"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+", "recognizedBy": {"@type": "Organization", "name": "United States Army Communications-Electronics Command and United States Cyber Command"}},
+                    {"@type": "EducationalOccupationalCredential", "name": "Industrial Security Basics", "recognizedBy": {"@type": "Organization", "name": "Defense Counterintelligence and Security Agency, Center for Development of Security Excellence"}},
                 ],
                 "sameAs": same_as,
             },
@@ -1115,7 +1689,10 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
             )
         sections_html.append(
             f"""  <section class="domain-section" data-section-group="{esc(grp_key)}" id="domain-{esc(grp_key)}">
-    <h2>{esc(gmeta['title'])} ({len(items)})</h2>
+    <div class="domain-section-head">
+      <h2>{esc(gmeta['title'])}</h2>
+      <span class="domain-count">{len(items)} publications</span>
+    </div>
     <p class="domain-desc">{esc(gmeta['desc'])}</p>
     <ul class="paper-list">
 {chr(10).join(cards)}
@@ -1123,13 +1700,22 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   </section>"""
         )
 
+    by_id = {p["paper_id"]: p for p in papers}
+    p40 = by_id.get("40") or papers[-1]
+    r40 = pdf_records[p40["paper_id"]]
+    p28 = by_id.get("28") or papers[0]
+    r28 = pdf_records[p28["paper_id"]]
+    p26 = by_id.get("26") or papers[1]
+    r26 = pdf_records[p26["paper_id"]]
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research Papers Archive - {esc(author['name'])} | {esc(cfg['institution'])}</title>
-  <meta name="description" content="Complete open-access archive of {len(papers)} technical reports and monographs by {esc(author['name'])} ({esc(author['alternate_name'])}) at {esc(cfg['institution'])}, featuring Highwire Press metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Research Papers | {esc(cfg['institution'])}</title>
+  <meta name="description" content="Open-access archive of {len(papers)} technical reports and monographs published by {esc(cfg['institution'])}, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs.">
   <meta name="author" content="{esc(author['name'])}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1143,50 +1729,94 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 <body>
 {render_topbar(cfg, is_root=True)}
 <main class="wrap">
-  <p class="eyebrow">{esc(cfg['institution'])} Open-Access Technical Report Repository</p>
-  <h1>Research Papers &amp; Monographs</h1>
-  <p class="lead">
-    Authored by <strong>{esc(author['name'])}</strong> ({esc(author['alternate_name'])}), {esc(cfg['institution'])}.
-    Every paper has a permanent URL, plain-text HTML abstract, Highwire Press academic citation metadata,
-    Schema.org <code>ScholarlyArticle</code> structured data, BibTeX entry, and a direct searchable PDF under 5 MB.
-  </p>
+  <section class="gemma-hero" aria-label="Nuclide Research Papers">
+    {HERO_DOT_SVG}
+    <div class="gemma-hero-inner">
+      <p class="hero-kicker">Open Research Archive &middot; {len(papers)} Technical Reports &middot; {total_pages} Indexed Pages</p>
+      <h1>Nuclide Papers</h1>
+      <p class="lead">
+        Peer-auditable monographs in operational metacognition, accessible volume, binary verification, and multi-agent control with Highwire Scholar metadata and direct searchable PDFs under {max_mb:.2f} MB.
+      </p>
+      <form class="hero-search-form" onsubmit="return false;" role="search">
+        <input type="search" id="paper-search" placeholder="Search 40 papers, equations, or topics..." aria-label="Search papers by keyword">
+        <button type="button" class="search-explore-btn" id="search-jump-btn">Explore &crarr;</button>
+      </form>
+      <div class="pill-row">
+        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Paper #40 &rarr;</a>
+        <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse">Proof Repository &#8599;</a>
+        <a class="btn-pill-light" href="#publications">Browse all {len(papers)} papers</a>
+      </div>
+    </div>
+  </section>
 
-  <div class="stats-bar" aria-label="Archive summary">
-    <div class="stat-card">
-      <div class="stat-num">{len(papers)}</div>
-      <div class="stat-label">Unique Technical Reports</div>
+  <section class="dm-section dm-section-first" aria-labelledby="bt-heading">
+    <div class="dm-section-head">
+      <div>
+        <h2 id="bt-heading">Breakthroughs</h2>
+        <p class="dm-deck">Core mathematical frameworks and reproducible proofs underpinning our open systems.</p>
+      </div>
+      <a class="btn-pill-outline" href="#publications">View all publications</a>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">{total_pages}</div>
-      <div class="stat-label">Indexed Searchable Pages</div>
+    <div class="breakthrough-grid">
+      <article class="bt-card">
+        <a class="bt-visual" href="/{esc(r40['slug'])}/">
+          <span class="bt-visual-tag">PAPER #40 &middot; NATURE MI VOL. 8</span>
+          <span class="bt-visual-eq">P*(C_c) = clip([(Q - mu*)/lam]_+, 0, tau_max)</span>
+          <span class="bt-visual-stat">0.00% tail leak &middot; 4/4 SymPy</span>
+        </a>
+        <h3><a href="/{esc(r40['slug'])}/">Resolving Multi-LLM Semantic Collapse &amp; Skill Agent Control</a></h3>
+        <p>Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) with Cluster Bandpass KKT, Theorem 4 clone error amplification (70.0% to 78.4%), and Kevlar MCP firewalls.</p>
+        <a class="learn-more" href="/{esc(r40['slug'])}/">Learn more &rsaquo;</a>
+      </article>
+      <article class="bt-card">
+        <a class="bt-visual" href="/{esc(r28['slug'])}/">
+          <span class="bt-visual-tag">PAPER #28 &middot; 16-THEOREM MONOGRAPH</span>
+          <span class="bt-visual-eq">K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau)</span>
+          <span class="bt-visual-stat">93.20% routing &middot; 16/16 SymPy</span>
+        </a>
+        <h3><a href="/{esc(r28['slug'])}/">Kloster Information Geometry &amp; Accessible Volume</a></h3>
+        <p>Replaces singular runtime Shannon entropy on 150k-token vocabularies with 1-Lipschitz quartic sharpness and superlevel breadth, cutting unsafe commits from 42.20% to 4.00%.</p>
+        <a class="learn-more" href="/{esc(r28['slug'])}/">Learn more &rsaquo;</a>
+      </article>
+      <article class="bt-card">
+        <a class="bt-visual" href="/{esc(r26['slug'])}/">
+          <span class="bt-visual-tag">PAPER #26 &middot; ABLATION + ZOE-PARTITION</span>
+          <span class="bt-visual-eq">Edmonds-Karp CFG Min-Cut + Qwen4 Gate</span>
+          <span class="bt-visual-stat">91.26% token burn cut</span>
+        </a>
+        <h3><a href="/{esc(r26['slug'])}/">White-Box Equation Partitioning for Binary Analysis</a></h3>
+        <p>Combines deterministic control-flow min-cut slicing across 39+ ISAs with local white-box gating to resolve 80.0% of binary reverse-engineering tasks offline.</p>
+        <a class="learn-more" href="/{esc(r26['slug'])}/">Learn more &rsaquo;</a>
+      </article>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">{max_mb:.2f} MB</div>
-      <div class="stat-label">Max Web PDF Size (&lt; 5 MB)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Open Access / Zero CDN</div>
-    </div>
-  </div>
+  </section>
 
-  <div class="controls" role="region" aria-label="Filter papers">
-    <input type="search" id="paper-search" placeholder="Filter by title, topic, or NR-TR ID..." aria-label="Filter papers by keyword">
-    <div class="filter-pills">
+  <section class="dm-section" id="publications" aria-labelledby="pub-heading">
+    <div class="dm-section-head">
+      <div>
+        <h2 id="pub-heading">Publications</h2>
+        <p class="dm-deck">Filter all {len(papers)} technical reports by discipline or search directly from the top bar.</p>
+      </div>
+      <a class="btn-pill-outline" href="/llms-full.txt">Machine corpus (llms-full.txt)</a>
+    </div>
+    <div class="filter-pills" role="group" aria-label="Filter papers by discipline">
       <button type="button" class="pill active" data-filter="all">All ({len(papers)})</button>
-      <button type="button" class="pill" data-filter="spectral">Metacognition ({len(grouped.get('spectral', []))})</button>
+      <button type="button" class="pill" data-filter="spectral">Operational Metacognition ({len(grouped.get('spectral', []))})</button>
       <button type="button" class="pill" data-filter="foundations">Foundations ({len(grouped.get('foundations', []))})</button>
       <button type="button" class="pill" data-filter="systems">Zoe Systems ({len(grouped.get('systems', []))})</button>
-      <button type="button" class="pill" data-filter="disclosures">AI Safety &amp; DFIR ({len(grouped.get('disclosures', []))})</button>
+      <button type="button" class="pill" data-filter="disclosures">AI Safety &amp; Forensics ({len(grouped.get('disclosures', []))})</button>
     </div>
-  </div>
 
 {chr(10).join(sections_html)}
+  </section>
 </main>
 {render_footer(cfg)}
+{THEME_SCRIPT}
 <script>
 (function() {{
   var input = document.getElementById('paper-search');
+  var trigger = document.getElementById('header-search-trigger');
+  var jumpBtn = document.getElementById('search-jump-btn');
   var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.paper-card'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('.domain-section'));
@@ -1206,6 +1836,21 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
   }}
 
   if (input) input.addEventListener('input', applyFilter);
+  if (jumpBtn) jumpBtn.addEventListener('click', function() {{
+    applyFilter();
+    var pub = document.getElementById('publications');
+    if (pub) pub.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+  }});
+  if (trigger && input) trigger.addEventListener('click', function() {{
+    input.focus();
+    input.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+  }});
+  document.addEventListener('keydown', function(e) {{
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && input) {{
+      e.preventDefault();
+      input.focus();
+    }}
+  }});
   pills.forEach(function(p) {{
     p.addEventListener('click', function() {{
       pills.forEach(function(x) {{ x.classList.remove('active'); }});
@@ -1238,12 +1883,13 @@ def render_404(cfg: dict) -> str:
   <p class="eyebrow">HTTP 404</p>
   <h1>Document Not Found</h1>
   <p class="lead">The requested URL does not match a technical report slug in this archive.</p>
-  <div class="cta-row">
-    <a class="btn-primary" href="/">Browse All 40 Papers</a>
-    <a class="btn-secondary" href="{esc(cfg['main_site_url'])}/">Return to Nuclide Research</a>
+  <div class="pill-row-left">
+    <a class="btn-pill-dark" href="/">Browse All 40 Papers &rarr;</a>
+    <a class="btn-pill-light" href="{esc(cfg['main_site_url'])}/">Return to Nuclide Research</a>
   </div>
 </main>
 {render_footer(cfg)}
+{THEME_SCRIPT}
 </body>
 </html>
 """
@@ -1333,7 +1979,7 @@ def main() -> int:
 
         page_dir = DIST_DIR / slug
         page_dir.mkdir(parents=True, exist_ok=True)
-        html_out = render_paper_page(cfg, p, rec, abstract_paras, medium_url)
+        html_out = render_paper_page(cfg, p, rec, abstract_paras, medium_url, papers, pdf_records)
         (page_dir / "index.html").write_text(html_out, encoding="utf-8")
 
     # Emit index, 404, robots.txt (explicit 9-AI-bot Allow), llms.txt, llms-full.txt, IndexNow key, sitemap.xml, security.txt
