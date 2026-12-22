@@ -73,40 +73,41 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   font-display: swap;
 }
 :root {
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-alt: #F8F9FA;
-  --hero-bg: #F4F8FF;
-  --hero-border: #E2ECFC;
-  --dot-color: rgba(66, 133, 244, 0.34);
-  --ink: #121317;
-  --ink-sec: #45474D;
-  --ink-muted: #5F6368;
-  --border: #E8EAED;
-  --border-strong: #DADCE0;
-  --accent: #1967D2;
-  --accent-hover: #1557B0;
-  --accent-soft: #E8F0FE;
-  --pill-dark-bg: #121317;
-  --pill-dark-ink: #FFFFFF;
-  --pill-light-bg: #FFFFFF;
-  --pill-light-ink: #121317;
-  --shadow-soft: 0 2px 12px rgba(18, 19, 23, 0.06);
+  --bg: #0D0E12;
+  --surface: #14161D;
+  --surface-alt: #181B24;
+  --hero-bg: #0A0C12;
+  --hero-border: rgba(255, 255, 255, 0.10);
+  --dot-color: rgba(102, 157, 246, 0.42);
+  --ink: #F8F9FA;
+  --ink-sec: #C4C7CE;
+  --ink-muted: #9AA0A6;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --accent: #8AB4F8;
+  --accent-hover: #AECBFA;
+  --accent-soft: rgba(138, 180, 248, 0.16);
+  --pill-dark-bg: #FFFFFF;
+  --pill-dark-ink: #121317;
+  --pill-light-bg: rgba(255, 255, 255, 0.08);
+  --pill-light-ink: #F8F9FA;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
   --font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --radius-card: 24px;
   --radius-hero: 28px;
   --radius-pill: 9999px;
-  --caustic-a: #1967D2;
-  --caustic-b: #669DF6;
-  --caustic-c: #4F46E5;
-  --caustic-glow: rgba(25, 103, 210, 0.36);
-  color-scheme: light;
+  --caustic-a: #60A5FA;
+  --caustic-b: #E0F2FE;
+  --caustic-c: #6366F1;
+  --caustic-glow: rgba(96, 165, 250, 0.52);
+  --caustic-bg-a: #102A63;
+  color-scheme: dark;
 }
-html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.42); }
-html[data-caustic-mood="foundations"] { --caustic-a: #2563EB; --caustic-b: #60A5FA; --caustic-c: #4F46E5; --caustic-glow: rgba(37, 99, 235, 0.40); }
-html[data-caustic-mood="systems"]     { --caustic-a: #10B981; --caustic-b: #38BDF8; --caustic-c: #0D9488; --caustic-glow: rgba(16, 185, 129, 0.40); }
-html[data-caustic-mood="disclosures"] { --caustic-a: #F59E0B; --caustic-b: #F43F5E; --caustic-c: #2563EB; --caustic-glow: rgba(244, 63, 94, 0.40); }
+html[data-caustic-mood="spectral"]    { --caustic-a: #FF5CAA; --caustic-b: #F472B6; --caustic-c: #7C3AED; --caustic-glow: rgba(255, 92, 170, 0.48); --caustic-bg-a: #45092A; }
+html[data-caustic-mood="foundations"] { --caustic-a: #60A5FA; --caustic-b: #E0F2FE; --caustic-c: #6366F1; --caustic-glow: rgba(96, 165, 250, 0.48); --caustic-bg-a: #102A63; }
+html[data-caustic-mood="systems"]     { --caustic-a: #34D399; --caustic-b: #CCFBF1; --caustic-c: #38BDF8; --caustic-glow: rgba(52, 211, 153, 0.48); --caustic-bg-a: #083B38; }
+html[data-caustic-mood="disclosures"] { --caustic-a: #FBBF24; --caustic-b: #FDE68A; --caustic-c: #F43F5E; --caustic-glow: rgba(244, 63, 94, 0.48); --caustic-bg-a: #3D1220; }
 
 @keyframes causticRingFlow {
   0%, 100% { stroke: var(--caustic-a); stroke-opacity: 0.94; }
@@ -132,16 +133,15 @@ html[data-caustic-mood="disclosures"] { --caustic-a: #F59E0B; --caustic-b: #F43F
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(280px, 38vw, 460px);
+  width: clamp(260px, 34vw, 390px);
   height: auto;
-  margin-left: calc(clamp(280px, 38vw, 460px) * -0.5);
-  margin-top: calc(clamp(280px, 38vw, 460px) * -0.5);
-  opacity: 0.13;
+  margin-left: calc(clamp(260px, 34vw, 390px) * -0.5);
+  margin-top: calc(clamp(260px, 34vw, 390px) * -0.5);
+  opacity: 0.44;
   pointer-events: none;
-  filter: drop-shadow(0 0 18px var(--caustic-glow));
+  filter: drop-shadow(0 0 28px var(--caustic-glow));
   animation: causticBreath 13s ease-in-out infinite;
 }
-html[data-theme="dark"] .gemma-hero-caustic { opacity: 0.56; }
 @media (prefers-reduced-motion: reduce) {
   .caustic-rings .cr, .gemma-hero-caustic { animation: none !important; }
 }
@@ -307,7 +307,8 @@ code, pre { font-family: var(--font-mono); }
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-hero);
-  background: var(--hero-bg);
+  background-color: #0A0C12;
+  background-image: radial-gradient(ellipse 72% 72% at 50% 48%, var(--caustic-bg-a) 0%, #0A0C12 72%);
   border: 1px solid var(--hero-border);
   padding: clamp(44px, 7vw, 84px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 52px);
   text-align: center;
@@ -1214,7 +1215,6 @@ def render_topbar(cfg: dict, is_root: bool) -> str:
       </nav>
     </div>
     <div class="header-actions">
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
       {search_btn}
     </div>
   </div>
@@ -1267,30 +1267,7 @@ def render_footer(cfg: dict) -> str:
 </footer>"""
 
 
-THEME_SCRIPT = """<script>
-(function() {
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('nuclide-theme'); } catch (e) {}
-  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-  var btn = document.getElementById('theme-toggle');
-  function syncIcon() {
-    if (!btn) return;
-    var dark = root.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = dark ? '&#9790;' : '&#9728;';
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-  syncIcon();
-  if (btn) {
-    btn.addEventListener('click', function() {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('nuclide-theme', next); } catch (e) {}
-      syncIcon();
-    });
-  }
-})();
-</script>"""
+THEME_SCRIPT = ""
 
 
 def render_paper_page(
@@ -1455,13 +1432,13 @@ def render_paper_page(
         )
 
     return f"""<!DOCTYPE html>
-<html lang="en" data-caustic-mood="{esc(paper['group'])}">
+<html lang="en" data-theme="dark" data-caustic-mood="{esc(paper['group'])}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title_clean)} - {esc(author['name'])} | {esc(cfg['institution'])}</title>
   <meta name="description" content="{esc(meta_desc)}">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0D0E12">
   <meta name="author" content="{esc(author['name'])}">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1768,11 +1745,11 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
     r26 = pdf_records[p26["paper_id"]]
 
     return f"""<!DOCTYPE html>
-<html lang="en" data-caustic-mood="all">
+<html lang="en" data-theme="dark" data-caustic-mood="all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0D0E12">
   <title>Research Papers | {esc(cfg['institution'])}</title>
   <meta name="description" content="Open-access archive of {len(papers)} technical reports and monographs published by {esc(cfg['institution'])}, featuring Highwire Press citation metadata, Schema.org ScholarlyArticle JSON-LD, and direct searchable PDFs.">
   <meta name="author" content="{esc(author['name'])}">
@@ -1915,7 +1892,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 
 def render_404(cfg: dict) -> str:
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

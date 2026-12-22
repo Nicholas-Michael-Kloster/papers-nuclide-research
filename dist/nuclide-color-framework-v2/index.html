@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-caustic-mood="systems">
+<html lang="en" data-theme="dark" data-caustic-mood="systems">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Nuclide Color Framework v2: Centered Lyapunov Geometry, Perceptual Metamerism, and Spectral Grounding for Language Model Behavioral States - Nicholas Michael Kloster | Nuclide Research</title>
   <meta name="description" content="The original Nuclide Color Framework (March 26, 2026) modeled language model behavioral output as a continuous 6-dimensional vector x = (c, v, t, w, a, k) ∈...">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0D0E12">
   <meta name="author" content="Nicholas Michael Kloster">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -106,7 +106,6 @@
       </nav>
     </div>
     <div class="header-actions">
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">&#9728;</button>
       <a class="header-search-pill" href="/"><span>Search</span><span class="kbd-hint">40</span></a>
     </div>
   </div>
@@ -295,30 +294,7 @@
     <span>Invariants: <code>advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False</code></span>
   </div>
 </footer>
-<script>
-(function() {
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('nuclide-theme'); } catch (e) {}
-  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-  var btn = document.getElementById('theme-toggle');
-  function syncIcon() {
-    if (!btn) return;
-    var dark = root.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = dark ? '&#9790;' : '&#9728;';
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-  syncIcon();
-  if (btn) {
-    btn.addEventListener('click', function() {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('nuclide-theme', next); } catch (e) {}
-      syncIcon();
-    });
-  }
-})();
-</script>
+
 <script>
 (function() {
   var btn = document.getElementById('copy-bibtex');
