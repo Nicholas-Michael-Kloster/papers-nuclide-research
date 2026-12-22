@@ -2176,10 +2176,15 @@ def main() -> int:
     (assets_dir / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     src_assets = ROOT / "assets"
     if src_assets.is_dir():
-        for img_path in sorted(src_assets.glob("dm-*.webp")):
-            (assets_dir / img_path.name).write_bytes(img_path.read_bytes())
         for font_path in sorted(src_assets.glob("*.woff2")):
             (assets_dir / font_path.name).write_bytes(font_path.read_bytes())
+        src_media = src_assets / "media"
+        if src_media.is_dir():
+            media_dir = DIST_DIR / "media"
+            media_dir.mkdir(parents=True, exist_ok=True)
+            for media_path in sorted(src_media.iterdir()):
+                if media_path.is_file() and media_path.suffix.lower() in {".webp", ".webm", ".mp4", ".json"}:
+                    (media_dir / media_path.name).write_bytes(media_path.read_bytes())
     (DIST_DIR / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none" role="img" aria-label="Nuclide Research Master Mark">\n'
         '  <title>Nuclide Research Master Mark</title>\n'
@@ -2269,7 +2274,11 @@ def main() -> int:
         "/pdf/*\n"
         "  Content-Type: application/pdf\n"
         "  Content-Disposition: inline\n"
-        "  Cache-Control: public, max-age=86400\n",
+        "  Cache-Control: public, max-age=86400\n"
+        "\n"
+        "/media/*\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n"
+        "  Access-Control-Allow-Origin: *\n",
         encoding="utf-8",
     )
 
