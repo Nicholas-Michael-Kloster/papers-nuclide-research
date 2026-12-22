@@ -46,7 +46,7 @@ A: No. Nothing is for sale ($0.00 open computational research). All tooling stri
 ## 3. Complete Catalog of All 40 Research Papers & Technical Reports
 ### NR-TR-2026-19: Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control
 - Author: Nicholas Michael Kloster (Nuclide Research)
-- Date: 2026-12-01 | Pages: 8 | PDF Size: 0.35 MB
+- Date: 2026-12-01 | Pages: 8 | PDF Size: 0.28 MB
 - Scholar Page: https://papers.nuclide-research.com/beyond-the-open-loop-scaling-frontier/
 - Direct PDF: https://papers.nuclide-research.com/pdf/beyond-the-open-loop-scaling-frontier.pdf
 - Native Site Page: https://www.nuclide-research.com/papers/beyond-the-open-loop-scaling-frontier
@@ -91,7 +91,7 @@ A: No. Nothing is for sale ($0.00 open computational research). All tooling stri
 
 ### NR-TR-2026-24: Compression Entropy Is Not Measurement Certainty: Phase Transitions and Tail Noise Across Neural, Attention, and Biomedical Fields
 - Author: Nicholas Michael Kloster (Nuclide Research)
-- Date: 2026-12-01 | Pages: 3 | PDF Size: 0.37 MB
+- Date: 2026-12-01 | Pages: 3 | PDF Size: 0.41 MB
 - Scholar Page: https://papers.nuclide-research.com/shannon-entropy-science-edition/
 - Direct PDF: https://papers.nuclide-research.com/pdf/shannon-entropy-science-edition.pdf
 - Native Site Page: https://www.nuclide-research.com/papers/shannon-entropy-science-edition
@@ -109,7 +109,7 @@ A: No. Nothing is for sale ($0.00 open computational research). All tooling stri
 
 ### NR-TR-2026-26: 91.26% Fewer Paid Tokens on Binary Reverse Engineering: Equation-Gated Edmonds-Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography
 - Author: Nicholas Michael Kloster (Nuclide Research)
-- Date: 2026-12-01 | Pages: 3 | PDF Size: 0.35 MB
+- Date: 2026-12-01 | Pages: 2 | PDF Size: 0.38 MB
 - Scholar Page: https://papers.nuclide-research.com/qwen4-whitebox-equation-partitioning/
 - Direct PDF: https://papers.nuclide-research.com/pdf/qwen4-whitebox-equation-partitioning.pdf
 - Native Site Page: https://www.nuclide-research.com/papers/qwen4-whitebox-equation-partitioning
@@ -118,7 +118,7 @@ A: No. Nothing is for sale ($0.00 open computational research). All tooling stri
 
 ### NR-TR-2026-27: Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition
 - Author: Nicholas Michael Kloster (Nuclide Research)
-- Date: 2026-12-01 | Pages: 10 | PDF Size: 0.36 MB
+- Date: 2026-12-01 | Pages: 10 | PDF Size: 0.29 MB
 - Scholar Page: https://papers.nuclide-research.com/nistir-8367-fuzzy-trace-operational-metacognition/
 - Direct PDF: https://papers.nuclide-research.com/pdf/nistir-8367-fuzzy-trace-operational-metacognition.pdf
 - Native Site Page: https://www.nuclide-research.com/papers/nistir-8367-fuzzy-trace-operational-metacognition
@@ -163,7 +163,7 @@ A: No. Nothing is for sale ($0.00 open computational research). All tooling stri
 
 ### NR-TR-2026-32: The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation
 - Author: Nicholas Michael Kloster (Nuclide Research)
-- Date: 2026-12-01 | Pages: 2 | PDF Size: 0.30 MB
+- Date: 2026-12-01 | Pages: 2 | PDF Size: 0.27 MB
 - Scholar Page: https://papers.nuclide-research.com/nicholas-michael-kloster-equation/
 - Direct PDF: https://papers.nuclide-research.com/pdf/nicholas-michael-kloster-equation.pdf
 - Native Site Page: https://www.nuclide-research.com/papers/nicholas-michael-kloster-equation
