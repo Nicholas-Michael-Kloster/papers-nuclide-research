@@ -1036,7 +1036,7 @@ def render_llms_txt(cfg: dict, papers: list[dict], pdf_records: dict[str, dict],
         f"- [Zoe & 9-Sister Honeycomb Council]({main_url}/zoe): Local multi-agent operational metacognition workspace, 17 unified equations, 27-model / 10-vendor offline constellation, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
         f"- [Coordinated Security Disclosures & Portfolio]({main_url}/portfolio): 6 independently discovered CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364) and 4 Cisco ISE hardening credits.",
         f"- [126 Earned Certifications & Training Archive]({main_url}/certifications): Directory of 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, and United States Army.",
-        f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Cluster-Quotiented Bandpass KKT (Paper #40), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
+        f"- [17 Unified Equations Lab]({main_url}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Cluster-Quotiented Bandpass KKT (Resolving Multi-LLM Semantic Collapse), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [AI/LLM Infrastructure Exposure Atlas]({main_url}/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires reports, and 515 redacted field reports.",
         f"- [Native 40-Paper HTML Directory]({main_url}/papers): Plain-HTML directory on www.nuclide-research.com linking all 40 native crawlable paper pages.",
         f"- [Native 0-Iframe Domain Overviews]({main_url}/overview): Direct crawlable HTML overviews on www.nuclide-research.com covering [Nuclide Overview]({main_url}/overview), [ABLATION + GEM]({main_url}/ablation-overview), [Zoe & 9 Sisters]({main_url}/zoe-overview), and [Credentials & CVEs]({main_url}/credentials-overview).",
@@ -1093,8 +1093,8 @@ def render_llms_full_txt(
         "### Operational Metacognition & Kloster Accessible Volume A_tau(p)",
         "- Core Equation: A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]; Layer-Cake Generating Functional K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau).",
         "- Why Runtime Shannon Entropy Fails on Large Vocabularies (Papers #19-#25): On vocabularies with N >= 25 (e.g., 151,936-token LLMs), Shannon entropy's -(1 + ln tau) kernel singularity causes tail dust to inflate entropy so a confident 65% winner exhibits 4.26x higher Shannon entropy than a three-way tie. Replacing runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4) and superlevel breadth A_tau(p) achieves O(N^-3) tail-dust suppression, raises six-tier routing accuracy from 31.20% to 93.20%, cuts unsafe commits from 42.20% to 4.00% across 3,000 trials, and delivers 17% -> 79% zero-cost local routing with 18.96x Two-Gear speedup (zero log() instructions, <= 45 MiB zero-heap C99/Rust edge kernels).",
-        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Paper #28) plus 4 SymPy zero-residual theorems in Paper #40 bracketing Kong et al. (Nature Machine Intelligence Vol. 8, pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), including Theorem 4 clone majority amplification (70.0% to 78.4%) and Kevlar MCP isolation.",
-        "- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse",
+        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Kloster Information Geometry) plus 4 SymPy zero-residual theorems in Resolving Multi-LLM Semantic Collapse bracketing Kong et al. (Nature Machine Intelligence Vol. 8, pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), including Theorem 4 clone majority amplification (70.0% to 78.4%) and Kevlar MCP isolation.",
+        "- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse | https://github.com/Nicholas-Michael-Kloster/next-token-predictability",
         "",
         "### Zoe & the 9-Sister Honeycomb Council",
         "- Definition: Zoe is a local-first multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring a 27-model / 10-vendor offline constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction under strict non-clinical invariants.",
@@ -1216,7 +1216,7 @@ def render_footer(cfg: dict) -> str:
       <h4>Research</h4>
       <ul>
         <li><a href="/">All 40 Papers</a></li>
-        <li><a href="/cluster-bandpass-kkt-semantic-collapse/">Paper #40: Semantic Collapse</a></li>
+        <li><a href="/cluster-bandpass-kkt-semantic-collapse/">Multi-LLM Semantic Collapse</a></li>
         <li><a href="{main_url}/equations">17 Unified Equations</a></li>
         <li><a href="{main_url}/evidence">Cyber-Physical Evidence</a></li>
       </ul>
@@ -1769,7 +1769,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
         <button type="button" class="search-explore-btn" id="search-jump-btn">Explore &crarr;</button>
       </form>
       <div class="pill-row">
-        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Paper #40 &rarr;</a>
+        <a class="btn-pill-dark" href="/{esc(r40['slug'])}/">Read Semantic Collapse &rarr;</a>
         <a class="btn-pill-light" href="#publications">Browse all 40</a>
       </div>
     </div>
