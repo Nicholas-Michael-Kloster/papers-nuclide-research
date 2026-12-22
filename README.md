@@ -38,7 +38,7 @@ python3 -m http.server 8799 -d /home/cowboy/research/papers-nuclide-research/dis
 2. **Squarespace / Google Domains DNS (`nuclide-research.com`):**
    - Add `CNAME` record: Host `papers` -> `<project>.pages.dev` (provided by Cloudflare Pages).
 3. **Google Workspace Free Aliases (`smtp.google.com`):**
-   - Add `nicholas@nuclide-research.com`, `research@nuclide-research.com`, `security@nuclide-research.com`, `contact@nuclide-research.com`, `admin@nuclide-research.com` forwarding into `nicholas@nuclide-research.com`.
+   - Verified active addresses: `nicholas@nuclide-research.com` (author/research), `ablation@nuclide-research.com` (security/Ablation), and `zoe@nuclide-research.com` (Zoe). Do not publish unconfigured aliases (`research@`, `security@`, `contact@`, `admin@`).
 4. **Google Search Console & Bing IndexNow:**
    - Verify `nuclide-research.com` as a **Domain property** in Google Search Console, submit `https://papers.nuclide-research.com/sitemap.xml`, and import into Bing Webmaster Tools + enable IndexNow.
 5. **ORCID & Google Scholar Profile:**

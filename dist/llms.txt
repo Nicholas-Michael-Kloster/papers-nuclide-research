@@ -68,4 +68,4 @@
 - Medium: https://medium.com/@zellkernel
 - X: https://x.com/nicholasplus
 - CISA ICS Advisory ICSA-25-140-11: https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11
-- Contact: research@nuclide-research.com | security@nuclide-research.com
+- Contact: nicholas@nuclide-research.com | ablation@nuclide-research.com

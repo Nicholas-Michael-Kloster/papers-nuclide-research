@@ -9,7 +9,7 @@ Emits into dist/:
   - assets/style.css          Self-contained DeepMind / gemma.ai editorial CSS with Light & Dark modes (0 external CDNs)
   - robots.txt                Full crawler permission + Sitemap pointer
   - sitemap.xml               Root + all 40 /<slug>/ landing pages + all 40 /pdf/<slug>.pdf URLs
-  - .well-known/security.txt  RFC 9116 disclosure policy referencing security@nuclide-research.com
+  - .well-known/security.txt  RFC 9116 disclosure policy referencing ablation@nuclide-research.com
   - _headers                  Cloudflare Pages strict CSP + explicit Content-Type: application/pdf
   - 404.html                  Clean static 404 fallback
   - SHA256SUMS.papers         Cryptographic manifest covering every emitted artifact in dist/
