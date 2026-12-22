@@ -65,6 +65,13 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
  * Matching www.nuclide-research.com with crisp Light (#FFFFFF / #F4F8FF) and Gemma Obsidian Dark (#0D0E12 / #14161D) modes.
  * Zero external CDNs, zero Google Fonts fetches, zero items for sale, WCAG AA/AAA contrast.
  */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("google-sans-flex.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --bg: #FFFFFF;
   --surface: #FFFFFF;
@@ -85,7 +92,7 @@ STYLE_CSS = """/* Nuclide Research Papers Archive (papers.nuclide-research.com)
   --pill-light-bg: #FFFFFF;
   --pill-light-ink: #121317;
   --shadow-soft: 0 2px 12px rgba(18, 19, 23, 0.06);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --radius-card: 24px;
   --radius-hero: 28px;
@@ -129,12 +136,12 @@ html[data-caustic-mood="disclosures"] { --caustic-a: #F59E0B; --caustic-b: #F43F
   height: auto;
   margin-left: calc(clamp(280px, 38vw, 460px) * -0.5);
   margin-top: calc(clamp(280px, 38vw, 460px) * -0.5);
-  opacity: 0.34;
+  opacity: 0.13;
   pointer-events: none;
-  filter: drop-shadow(0 0 24px var(--caustic-glow));
+  filter: drop-shadow(0 0 18px var(--caustic-glow));
   animation: causticBreath 13s ease-in-out infinite;
 }
-html[data-theme="dark"] .gemma-hero-caustic { opacity: 0.62; }
+html[data-theme="dark"] .gemma-hero-caustic { opacity: 0.56; }
 @media (prefers-reduced-motion: reduce) {
   .caustic-rings .cr, .gemma-hero-caustic { animation: none !important; }
 }
@@ -1980,6 +1987,8 @@ def main() -> int:
     if src_assets.is_dir():
         for img_path in sorted(src_assets.glob("dm-*.webp")):
             (assets_dir / img_path.name).write_bytes(img_path.read_bytes())
+        for font_path in sorted(src_assets.glob("*.woff2")):
+            (assets_dir / font_path.name).write_bytes(font_path.read_bytes())
     (DIST_DIR / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none" role="img" aria-label="Nuclide Research Master Mark">\n'
         '  <title>Nuclide Research Master Mark</title>\n'
