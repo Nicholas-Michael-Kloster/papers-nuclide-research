@@ -478,20 +478,23 @@ code, pre { font-family: var(--font-mono); }
 }
 .bt-visual {
   display: block;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-card);
-  background: var(--surface-alt);
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #0B0B10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   margin-bottom: 16px;
   overflow: hidden;
 }
-.bt-visual img {
+.bt-visual img,
+.bt-visual svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.24s ease;
 }
-.bt-visual:hover img { transform: scale(1.02); }
+.bt-visual:hover img,
+.bt-visual:hover svg { transform: scale(1.025); }
 .bt-card h3 {
   font-size: 1.18rem;
   font-weight: 500;
@@ -1430,6 +1433,72 @@ def render_paper_page(
             f'\n      <a class="btn-pill-light" href="{esc(main_url)}/equations">Interactive Solvers &rarr;</a>'
         )
 
+    def _bt_math_svg(kind: str, label: str) -> str:
+        mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        v_g = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="360"/>' for x in range(80, 640, 80))
+        h_g = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y}"/>' for y in range(60, 360, 60))
+        bg = (
+            f'<defs><radialGradient id="p-{kind}-bg" cx="54%" cy="46%" r="68%">'
+            '<stop offset="0%" stop-color="#4A0A3B" stop-opacity="0.72"/>'
+            '<stop offset="56%" stop-color="#1A0618" stop-opacity="0.88"/>'
+            '<stop offset="100%" stop-color="#0B0B10" stop-opacity="1"/></radialGradient>'
+            f'<linearGradient id="p-{kind}-m" x1="0%" y1="0%" x2="100%" y2="0%">'
+            '<stop offset="0%" stop-color="#961490"/><stop offset="55%" stop-color="#FF5DF9"/><stop offset="100%" stop-color="#FFFFFF"/>'
+            '</linearGradient>'
+            f'<linearGradient id="p-{kind}-a" x1="0%" y1="0%" x2="0%" y2="100%">'
+            '<stop offset="0%" stop-color="#FF5DF9" stop-opacity="0.34"/><stop offset="100%" stop-color="#961490" stop-opacity="0.02"/>'
+            '</linearGradient></defs>'
+            f'<rect width="640" height="360" fill="#0B0B10"/><rect width="640" height="360" fill="url(#p-{kind}-bg)"/>'
+            f'<g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">{v_g}{h_g}</g>'
+        )
+        if kind == "collapse":
+            inner = (
+                '<rect x="64" y="64" width="496" height="232" rx="8" fill="#FF5DF9" fill-opacity="0.045" stroke="#FF5DF9" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.1"/>'
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.46" stroke-width="1.4" stroke-dasharray="4 5">'
+                '<path d="M 72 140 C 190 144, 320 206, 536 226"/><path d="M 72 180 C 195 186, 330 218, 536 226"/><path d="M 72 222 C 195 224, 330 226, 536 226"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-linecap="round">'
+                '<path d="M 72 180 C 175 168, 290 92, 540 88" stroke-width="2.2"/><path d="M 72 180 C 185 172, 305 134, 540 132" stroke-width="1.9"/>'
+                '<path d="M 72 180 C 200 180, 340 178, 540 176" stroke-width="2.0"/><path d="M 72 180 C 185 190, 310 264, 540 272" stroke-width="2.1"/></g>'
+                '<circle cx="72" cy="180" r="6" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+                '<g fill="#FFFFFF"><circle cx="540" cy="88" r="4"/><circle cx="540" cy="132" r="3.6"/><circle cx="540" cy="176" r="3.8"/><circle cx="540" cy="272" r="4"/></g>'
+                f'<text x="76" y="54" fill="#FF9DF8" font-family="{mono}" font-size="11">BANDPASS KKT &middot; D_K &gt; 0</text>'
+                f'<text x="556" y="54" text-anchor="end" fill="#F8F9FA" font-family="{mono}" font-size="11">0.00% tail leak</text>'
+            )
+        elif kind == "simplex":
+            inner = (
+                '<polygon points="320,44 134,312 506,312" fill="#FFFFFF" fill-opacity="0.02" stroke="#F8F9FA" stroke-opacity="0.72" stroke-width="1.35"/>'
+                f'<polygon points="320,44 223,184 417,184" fill="url(#p-{kind}-a)" stroke="#FF5DF9" stroke-width="1.6"/>'
+                '<line x1="92" y1="184" x2="548" y2="184" stroke="#FF5DF9" stroke-width="1.8" stroke-dasharray="6 5"/>'
+                '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
+                '<circle cx="320" cy="88" r="5.5"/><circle cx="286" cy="126" r="4.5"/><circle cx="354" cy="138" r="4.5"/>'
+                '<circle cx="262" cy="158" r="3.8"/><circle cx="382" cy="162" r="3.8"/></g>'
+                f'<text x="92" y="94" fill="#F8F9FA" font-family="{mono}" font-size="12">A_&#964;(p) = 5</text>'
+                f'<text x="548" y="174" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11.5">p(x) &gt; &#964;</text>'
+            )
+        else:
+            inner = (
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3">'
+                '<path d="M 96 180 L 184 106 L 274 88"/><path d="M 96 180 L 184 180 L 274 166"/><path d="M 96 180 L 184 256 L 274 268"/></g>'
+                '<g fill="#161822" stroke="#94A3B8" stroke-opacity="0.52" stroke-width="1.3">'
+                '<rect x="74" y="164" width="44" height="32" rx="7"/><rect x="162" y="90" width="44" height="32" rx="7"/>'
+                '<rect x="162" y="164" width="44" height="32" rx="7"/><rect x="162" y="240" width="44" height="32" rx="7"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-width="2.1">'
+                '<path d="M 296 166 L 392 126 L 516 180"/><path d="M 296 166 L 392 224 L 516 180"/><path d="M 392 126 L 392 224"/></g>'
+                '<path d="M 358 34 C 334 140, 326 226, 302 326" fill="none" stroke="#FF5DF9" stroke-width="2.2" stroke-dasharray="7 6"/>'
+                '<g fill="#220A24" stroke="#FF5DF9" stroke-width="1.8">'
+                '<rect x="252" y="150" width="48" height="32" rx="7"/><rect x="370" y="110" width="52" height="32" rx="7"/>'
+                '<rect x="370" y="208" width="52" height="32" rx="7"/><rect x="494" y="164" width="58" height="32" rx="8" stroke="#FFFFFF"/></g>'
+                f'<text x="558" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">WHITE-BOX CFG SLICE</text>'
+            )
+        return (
+            f'<svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="{esc(label)}" '
+            f'focusable="false" xmlns="http://www.w3.org/2000/svg">{bg}{inner}</svg>'
+        )
+
+    bt_svg_collapse = _bt_math_svg("collapse", "Multi-agent divergence trajectories under Cluster Bandpass KKT")
+    bt_svg_simplex = _bt_math_svg("simplex", "Probability simplex superlevel set slice A_tau(p)")
+    bt_svg_cfg = _bt_math_svg("cfg", "Control-flow graph partitioned by Edmonds-Karp min-cut")
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-caustic-mood="{esc(paper['group'])}">
 <head>
@@ -1743,6 +1812,72 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
     p26 = by_id.get("26") or papers[1]
     r26 = pdf_records[p26["paper_id"]]
 
+    def _bt_math_svg(kind: str, label: str) -> str:
+        mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        v_g = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="360"/>' for x in range(80, 640, 80))
+        h_g = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y}"/>' for y in range(60, 360, 60))
+        bg = (
+            f'<defs><radialGradient id="p-{kind}-bg" cx="54%" cy="46%" r="68%">'
+            '<stop offset="0%" stop-color="#4A0A3B" stop-opacity="0.72"/>'
+            '<stop offset="56%" stop-color="#1A0618" stop-opacity="0.88"/>'
+            '<stop offset="100%" stop-color="#0B0B10" stop-opacity="1"/></radialGradient>'
+            f'<linearGradient id="p-{kind}-m" x1="0%" y1="0%" x2="100%" y2="0%">'
+            '<stop offset="0%" stop-color="#961490"/><stop offset="55%" stop-color="#FF5DF9"/><stop offset="100%" stop-color="#FFFFFF"/>'
+            '</linearGradient>'
+            f'<linearGradient id="p-{kind}-a" x1="0%" y1="0%" x2="0%" y2="100%">'
+            '<stop offset="0%" stop-color="#FF5DF9" stop-opacity="0.34"/><stop offset="100%" stop-color="#961490" stop-opacity="0.02"/>'
+            '</linearGradient></defs>'
+            f'<rect width="640" height="360" fill="#0B0B10"/><rect width="640" height="360" fill="url(#p-{kind}-bg)"/>'
+            f'<g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">{v_g}{h_g}</g>'
+        )
+        if kind == "collapse":
+            inner = (
+                '<rect x="64" y="64" width="496" height="232" rx="8" fill="#FF5DF9" fill-opacity="0.045" stroke="#FF5DF9" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.1"/>'
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.46" stroke-width="1.4" stroke-dasharray="4 5">'
+                '<path d="M 72 140 C 190 144, 320 206, 536 226"/><path d="M 72 180 C 195 186, 330 218, 536 226"/><path d="M 72 222 C 195 224, 330 226, 536 226"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-linecap="round">'
+                '<path d="M 72 180 C 175 168, 290 92, 540 88" stroke-width="2.2"/><path d="M 72 180 C 185 172, 305 134, 540 132" stroke-width="1.9"/>'
+                '<path d="M 72 180 C 200 180, 340 178, 540 176" stroke-width="2.0"/><path d="M 72 180 C 185 190, 310 264, 540 272" stroke-width="2.1"/></g>'
+                '<circle cx="72" cy="180" r="6" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+                '<g fill="#FFFFFF"><circle cx="540" cy="88" r="4"/><circle cx="540" cy="132" r="3.6"/><circle cx="540" cy="176" r="3.8"/><circle cx="540" cy="272" r="4"/></g>'
+                f'<text x="76" y="54" fill="#FF9DF8" font-family="{mono}" font-size="11">BANDPASS KKT &middot; D_K &gt; 0</text>'
+                f'<text x="556" y="54" text-anchor="end" fill="#F8F9FA" font-family="{mono}" font-size="11">0.00% tail leak</text>'
+            )
+        elif kind == "simplex":
+            inner = (
+                '<polygon points="320,44 134,312 506,312" fill="#FFFFFF" fill-opacity="0.02" stroke="#F8F9FA" stroke-opacity="0.72" stroke-width="1.35"/>'
+                f'<polygon points="320,44 223,184 417,184" fill="url(#p-{kind}-a)" stroke="#FF5DF9" stroke-width="1.6"/>'
+                '<line x1="92" y1="184" x2="548" y2="184" stroke="#FF5DF9" stroke-width="1.8" stroke-dasharray="6 5"/>'
+                '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
+                '<circle cx="320" cy="88" r="5.5"/><circle cx="286" cy="126" r="4.5"/><circle cx="354" cy="138" r="4.5"/>'
+                '<circle cx="262" cy="158" r="3.8"/><circle cx="382" cy="162" r="3.8"/></g>'
+                f'<text x="92" y="94" fill="#F8F9FA" font-family="{mono}" font-size="12">A_&#964;(p) = 5</text>'
+                f'<text x="548" y="174" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11.5">p(x) &gt; &#964;</text>'
+            )
+        else:
+            inner = (
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3">'
+                '<path d="M 96 180 L 184 106 L 274 88"/><path d="M 96 180 L 184 180 L 274 166"/><path d="M 96 180 L 184 256 L 274 268"/></g>'
+                '<g fill="#161822" stroke="#94A3B8" stroke-opacity="0.52" stroke-width="1.3">'
+                '<rect x="74" y="164" width="44" height="32" rx="7"/><rect x="162" y="90" width="44" height="32" rx="7"/>'
+                '<rect x="162" y="164" width="44" height="32" rx="7"/><rect x="162" y="240" width="44" height="32" rx="7"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-width="2.1">'
+                '<path d="M 296 166 L 392 126 L 516 180"/><path d="M 296 166 L 392 224 L 516 180"/><path d="M 392 126 L 392 224"/></g>'
+                '<path d="M 358 34 C 334 140, 326 226, 302 326" fill="none" stroke="#FF5DF9" stroke-width="2.2" stroke-dasharray="7 6"/>'
+                '<g fill="#220A24" stroke="#FF5DF9" stroke-width="1.8">'
+                '<rect x="252" y="150" width="48" height="32" rx="7"/><rect x="370" y="110" width="52" height="32" rx="7"/>'
+                '<rect x="370" y="208" width="52" height="32" rx="7"/><rect x="494" y="164" width="58" height="32" rx="8" stroke="#FFFFFF"/></g>'
+                f'<text x="558" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">WHITE-BOX CFG SLICE</text>'
+            )
+        return (
+            f'<svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="{esc(label)}" '
+            f'focusable="false" xmlns="http://www.w3.org/2000/svg">{bg}{inner}</svg>'
+        )
+
+    bt_svg_collapse = _bt_math_svg("collapse", "Multi-agent divergence trajectories under Cluster Bandpass KKT")
+    bt_svg_simplex = _bt_math_svg("simplex", "Probability simplex superlevel set slice A_tau(p)")
+    bt_svg_cfg = _bt_math_svg("cfg", "Control-flow graph partitioned by Edmonds-Karp min-cut")
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-caustic-mood="all">
 <head>
@@ -1792,7 +1927,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
     <div class="breakthrough-grid">
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r40['slug'])}/">
-          <img src="/assets/dm-bt-metacog.webp" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">
+          {bt_svg_collapse}
         </a>
         <h3><a href="/{esc(r40['slug'])}/">Cluster Bandpass KKT</a></h3>
         <p>Zero tail leak in multi-agent loops.</p>
@@ -1800,7 +1935,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r28['slug'])}/">
-          <img src="/assets/dm-bt-zoe.webp" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">
+          {bt_svg_simplex}
         </a>
         <h3><a href="/{esc(r28['slug'])}/">Accessible Volume</a></h3>
         <p>Quartic filtration replacing runtime Shannon entropy.</p>
@@ -1808,7 +1943,7 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
       </article>
       <article class="bt-card">
         <a class="bt-visual" href="/{esc(r26['slug'])}/">
-          <img src="/assets/dm-bt-ablation.webp" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">
+          {bt_svg_cfg}
         </a>
         <h3><a href="/{esc(r26['slug'])}/">Equation-Gated CFG Slicing</a></h3>
         <p>Deterministic binary slicing with white-box gates.</p>
@@ -1891,6 +2026,72 @@ def render_index_page(cfg: dict, papers: list[dict], pdf_records: dict[str, dict
 
 
 def render_404(cfg: dict) -> str:
+    def _bt_math_svg(kind: str, label: str) -> str:
+        mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        v_g = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="360"/>' for x in range(80, 640, 80))
+        h_g = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y}"/>' for y in range(60, 360, 60))
+        bg = (
+            f'<defs><radialGradient id="p-{kind}-bg" cx="54%" cy="46%" r="68%">'
+            '<stop offset="0%" stop-color="#4A0A3B" stop-opacity="0.72"/>'
+            '<stop offset="56%" stop-color="#1A0618" stop-opacity="0.88"/>'
+            '<stop offset="100%" stop-color="#0B0B10" stop-opacity="1"/></radialGradient>'
+            f'<linearGradient id="p-{kind}-m" x1="0%" y1="0%" x2="100%" y2="0%">'
+            '<stop offset="0%" stop-color="#961490"/><stop offset="55%" stop-color="#FF5DF9"/><stop offset="100%" stop-color="#FFFFFF"/>'
+            '</linearGradient>'
+            f'<linearGradient id="p-{kind}-a" x1="0%" y1="0%" x2="0%" y2="100%">'
+            '<stop offset="0%" stop-color="#FF5DF9" stop-opacity="0.34"/><stop offset="100%" stop-color="#961490" stop-opacity="0.02"/>'
+            '</linearGradient></defs>'
+            f'<rect width="640" height="360" fill="#0B0B10"/><rect width="640" height="360" fill="url(#p-{kind}-bg)"/>'
+            f'<g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">{v_g}{h_g}</g>'
+        )
+        if kind == "collapse":
+            inner = (
+                '<rect x="64" y="64" width="496" height="232" rx="8" fill="#FF5DF9" fill-opacity="0.045" stroke="#FF5DF9" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.1"/>'
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.46" stroke-width="1.4" stroke-dasharray="4 5">'
+                '<path d="M 72 140 C 190 144, 320 206, 536 226"/><path d="M 72 180 C 195 186, 330 218, 536 226"/><path d="M 72 222 C 195 224, 330 226, 536 226"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-linecap="round">'
+                '<path d="M 72 180 C 175 168, 290 92, 540 88" stroke-width="2.2"/><path d="M 72 180 C 185 172, 305 134, 540 132" stroke-width="1.9"/>'
+                '<path d="M 72 180 C 200 180, 340 178, 540 176" stroke-width="2.0"/><path d="M 72 180 C 185 190, 310 264, 540 272" stroke-width="2.1"/></g>'
+                '<circle cx="72" cy="180" r="6" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+                '<g fill="#FFFFFF"><circle cx="540" cy="88" r="4"/><circle cx="540" cy="132" r="3.6"/><circle cx="540" cy="176" r="3.8"/><circle cx="540" cy="272" r="4"/></g>'
+                f'<text x="76" y="54" fill="#FF9DF8" font-family="{mono}" font-size="11">BANDPASS KKT &middot; D_K &gt; 0</text>'
+                f'<text x="556" y="54" text-anchor="end" fill="#F8F9FA" font-family="{mono}" font-size="11">0.00% tail leak</text>'
+            )
+        elif kind == "simplex":
+            inner = (
+                '<polygon points="320,44 134,312 506,312" fill="#FFFFFF" fill-opacity="0.02" stroke="#F8F9FA" stroke-opacity="0.72" stroke-width="1.35"/>'
+                f'<polygon points="320,44 223,184 417,184" fill="url(#p-{kind}-a)" stroke="#FF5DF9" stroke-width="1.6"/>'
+                '<line x1="92" y1="184" x2="548" y2="184" stroke="#FF5DF9" stroke-width="1.8" stroke-dasharray="6 5"/>'
+                '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
+                '<circle cx="320" cy="88" r="5.5"/><circle cx="286" cy="126" r="4.5"/><circle cx="354" cy="138" r="4.5"/>'
+                '<circle cx="262" cy="158" r="3.8"/><circle cx="382" cy="162" r="3.8"/></g>'
+                f'<text x="92" y="94" fill="#F8F9FA" font-family="{mono}" font-size="12">A_&#964;(p) = 5</text>'
+                f'<text x="548" y="174" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11.5">p(x) &gt; &#964;</text>'
+            )
+        else:
+            inner = (
+                '<g fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3">'
+                '<path d="M 96 180 L 184 106 L 274 88"/><path d="M 96 180 L 184 180 L 274 166"/><path d="M 96 180 L 184 256 L 274 268"/></g>'
+                '<g fill="#161822" stroke="#94A3B8" stroke-opacity="0.52" stroke-width="1.3">'
+                '<rect x="74" y="164" width="44" height="32" rx="7"/><rect x="162" y="90" width="44" height="32" rx="7"/>'
+                '<rect x="162" y="164" width="44" height="32" rx="7"/><rect x="162" y="240" width="44" height="32" rx="7"/></g>'
+                f'<g fill="none" stroke="url(#p-{kind}-m)" stroke-width="2.1">'
+                '<path d="M 296 166 L 392 126 L 516 180"/><path d="M 296 166 L 392 224 L 516 180"/><path d="M 392 126 L 392 224"/></g>'
+                '<path d="M 358 34 C 334 140, 326 226, 302 326" fill="none" stroke="#FF5DF9" stroke-width="2.2" stroke-dasharray="7 6"/>'
+                '<g fill="#220A24" stroke="#FF5DF9" stroke-width="1.8">'
+                '<rect x="252" y="150" width="48" height="32" rx="7"/><rect x="370" y="110" width="52" height="32" rx="7"/>'
+                '<rect x="370" y="208" width="52" height="32" rx="7"/><rect x="494" y="164" width="58" height="32" rx="8" stroke="#FFFFFF"/></g>'
+                f'<text x="558" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">WHITE-BOX CFG SLICE</text>'
+            )
+        return (
+            f'<svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="{esc(label)}" '
+            f'focusable="false" xmlns="http://www.w3.org/2000/svg">{bg}{inner}</svg>'
+        )
+
+    bt_svg_collapse = _bt_math_svg("collapse", "Multi-agent divergence trajectories under Cluster Bandpass KKT")
+    bt_svg_simplex = _bt_math_svg("simplex", "Probability simplex superlevel set slice A_tau(p)")
+    bt_svg_cfg = _bt_math_svg("cfg", "Control-flow graph partitioned by Edmonds-Karp min-cut")
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
