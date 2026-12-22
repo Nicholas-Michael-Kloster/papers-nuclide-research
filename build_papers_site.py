@@ -1422,6 +1422,19 @@ def render_paper_page(
         )
     sidebar_html = "\n".join(side_groups)
 
+    main_url = cfg["main_site_url"].rstrip("/")
+    extra_pills = ""
+    if paper.get("paper_id") == "40":
+        extra_pills = (
+            '\n      <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse">Proof Repository (SymPy) &#8599;</a>'
+            f'\n      <a class="btn-pill-light" href="{esc(main_url)}/equations#lab-volume">Interactive Simulator &rarr;</a>'
+        )
+    elif paper.get("paper_id") in ("19", "20", "22", "23", "25"):
+        extra_pills = (
+            '\n      <a class="btn-pill-light" href="https://github.com/Nicholas-Michael-Kloster/next-token-predictability">19-Model Benchmark &#8599;</a>'
+            f'\n      <a class="btn-pill-light" href="{esc(main_url)}/equations">Interactive Solvers &rarr;</a>'
+        )
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-caustic-mood="{esc(paper['group'])}">
 <head>
@@ -1467,7 +1480,7 @@ def render_paper_page(
 
     <div class="pill-row-left">
       <a class="btn-pill-dark" href="/{esc(pdf_rec['web_pdf_rel'])}">Download PDF ({esc(pdf_mb)}) &rarr;</a>
-      <a class="btn-pill-light" href="{esc(paper['canonical_github_url'])}">View Source on GitHub &#8599;</a>
+      <a class="btn-pill-light" href="{esc(paper['canonical_github_url'])}">View Source on GitHub &#8599;</a>{extra_pills}
       <a class="btn-pill-light" href="/">All Publications</a>
     </div>
 
